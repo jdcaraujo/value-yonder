@@ -1,7 +1,8 @@
 name: Deploy to GitHub Pages
 
-# Temporary home while valueyonder.com is offline: https://jdcaraujo.github.io/value-yonder/
-# The NAS deploy (deploy_next.py) still works independently and builds without the sub-path.
+# Serves https://valueyonder.com (custom domain set in the repo's Pages settings, DNS at Namecheap).
+# The site is served from the domain root, so no NEXT_PUBLIC_BASE_PATH.
+# The NAS deploy (deploy_next.py) still works independently as a fallback.
 
 on:
   push:
@@ -28,8 +29,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /value-yonder
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

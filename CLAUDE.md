@@ -5,12 +5,14 @@
 Daniel's personal site: essays, thoughts, photo galleries and a reading log. Live at https://valueyonder.com.
 
 - **Stack:** Next.js 16 (App Router, TypeScript, static export) + Tailwind CSS v4 + Framer Motion
-- **Hosting (Oct 2026):** valueyonder.com (NAS) is offline until Daniel reconfigures his home network.
-  Meanwhile every push to `main` deploys to GitHub Pages at https://jdcaraujo.github.io/value-yonder/
-  (`.github/workflows/pages.yml`, built with `NEXT_PUBLIC_BASE_PATH=/value-yonder`). The repo
+- **Hosting:** GitHub Pages with the custom domain valueyonder.com. Every push to `main` deploys
+  (`.github/workflows/pages.yml`, served from the domain root, no base path). DNS is at Namecheap: apex
+  `A`/`AAAA` records to GitHub's Pages IPs, `www` CNAME to `jdcaraujo.github.io`. The custom domain is
+  set in the repo's Pages settings (no `CNAME` file needed with Actions builds). The repo
   (`jdcaraujo/value-yonder`) is public for this.
-- **NAS deploy:** static files on the Synology NAS (`/Solar6TB/ValueYonder`), uploaded by `deploy_next.py`
-  (builds without a sub-path). Canonical URLs and structured data always point at valueyonder.com.
+- **NAS deploy (fallback):** static files on the Synology NAS (`/Solar6TB/ValueYonder`), uploaded by
+  `deploy_next.py`. Only useful if DNS points back at the home network. Canonical URLs and structured
+  data always point at valueyonder.com.
 - **Content lives in this repo:** markdown with Hugo-style TOML frontmatter in `content/`
   (`essays/<section>/`, `thoughts/`, `seeing/`), plus `data/books.json`, `data/projects/`, `data/thinking.json`.
   The old Hugo site is retired; its full history is a git bundle in `~/Backups/2026-10-reorg/value-yonder-repos/`.
@@ -66,7 +68,8 @@ The build also writes redirect stubs for legacy essay URLs.
 
 - Read a feature's key file before touching it
 - Link hrefs have no basePath prefix (`/essays`) — Next adds it. Anything else pointing into `public/`
-  (img src, icons, gallery images) must use `withBase()` from `lib/base-path.ts`, or it breaks on Pages
+  (img src, icons, gallery images) must use `withBase()` from `lib/base-path.ts`, or it breaks under a sub-path build
+  (`NEXT_PUBLIC_BASE_PATH`, e.g. to serve from `jdcaraujo.github.io/value-yonder/` again)
 - Run `npm run dev` and check the change before deploying
 - Frontmatter format:
 

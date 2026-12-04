@@ -1,0 +1,154 @@
+/*
+ * Value Yonder UI kit: design tokens.
+ *
+ * Variable names follow the shadcn/ui convention, so the same file themes
+ * Basecoat (plain HTML) and shadcn/ui (React). Load it AFTER basecoat.css.
+ *
+ * Theme switching: light by default; dark when the system prefers it, unless
+ * <html data-theme="light"> forces light. <html data-theme="dark"> or class
+ * "dark" forces dark. Basecoat's component dark styles key off the .dark
+ * class, so pages should also run theme.js (or its inline snippet).
+ *
+ * Palette comes from valueyonder.com: deep navy space, cyan accent, Inter.
+ * Contrast (WCAG): body text ≥ 15:1, muted text ≥ 5.6:1, primary button
+ * text ≥ 5.3:1, in both themes.
+ */
+
+:root {
+  color-scheme: light;
+
+  --kit-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --kit-font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --kit-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --radius: 0.75rem;
+
+  --background: #f7f8fb;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #0e7490;
+  --primary-foreground: #ffffff;
+  --secondary: #eceef3;
+  --secondary-foreground: #18181b;
+  --muted: #eceef3;
+  --muted-foreground: #5b5c66;
+  --accent: #e3f4f8;
+  --accent-foreground: #0b5568;
+  --destructive: #dc2626;
+  --border: #e4e6eb;
+  --input: #c9ccd4;
+  --ring: #0891b2;
+
+  --chart-1: #0891b2;
+  --chart-2: #7c3aed;
+  --chart-3: #d97706;
+  --chart-4: #059669;
+  --chart-5: #e11d48;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #18181b;
+  --sidebar-primary: #0e7490;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eceef3;
+  --sidebar-accent-foreground: #18181b;
+  --sidebar-border: #e4e6eb;
+  --sidebar-ring: #0891b2;
+}
+
+/* Dark, forced by class or data-theme. The same values repeat below for system dark. */
+:root.dark,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0d0e17;
+  --foreground: #ededf0;
+  --card: #13141c;
+  --card-foreground: #ededf0;
+  --popover: #15161f;
+  --popover-foreground: #ededf0;
+  --primary: #22c3dd;
+  --primary-foreground: #0d0e17;
+  --secondary: #1c1d27;
+  --secondary-foreground: #ededf0;
+  --muted: #1c1d27;
+  --muted-foreground: #8d8e99;
+  --accent: #10303a;
+  --accent-foreground: #a5eefa;
+  --destructive: #f87171;
+  --border: #22232e;
+  --input: #3a3c4a;
+  --ring: #22c3dd;
+
+  --chart-1: #22d3ee;
+  --chart-2: #a78bfa;
+  --chart-3: #fbbf24;
+  --chart-4: #34d399;
+  --chart-5: #fb7185;
+
+  --sidebar: #11121a;
+  --sidebar-foreground: #ededf0;
+  --sidebar-primary: #22c3dd;
+  --sidebar-primary-foreground: #0d0e17;
+  --sidebar-accent: #1c1d27;
+  --sidebar-accent-foreground: #ededf0;
+  --sidebar-border: #22232e;
+  --sidebar-ring: #22c3dd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --background: #0d0e17;
+    --foreground: #ededf0;
+    --card: #13141c;
+    --card-foreground: #ededf0;
+    --popover: #15161f;
+    --popover-foreground: #ededf0;
+    --primary: #22c3dd;
+    --primary-foreground: #0d0e17;
+    --secondary: #1c1d27;
+    --secondary-foreground: #ededf0;
+    --muted: #1c1d27;
+    --muted-foreground: #8d8e99;
+    --accent: #10303a;
+    --accent-foreground: #a5eefa;
+    --destructive: #f87171;
+    --border: #22232e;
+    --input: #3a3c4a;
+    --ring: #22c3dd;
+
+    --chart-1: #22d3ee;
+    --chart-2: #a78bfa;
+    --chart-3: #fbbf24;
+    --chart-4: #34d399;
+    --chart-5: #fb7185;
+
+    --sidebar: #11121a;
+    --sidebar-foreground: #ededf0;
+    --sidebar-primary: #22c3dd;
+    --sidebar-primary-foreground: #0d0e17;
+    --sidebar-accent: #1c1d27;
+    --sidebar-accent-foreground: #ededf0;
+    --sidebar-border: #22232e;
+    --sidebar-ring: #22c3dd;
+  }
+}
+
+/* Base: the few element defaults every kit page wants. */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--kit-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+:where(textarea, input, select) { max-width: 100%; }
+:where(h1, h2, h3) { text-wrap: balance; letter-spacing: -0.02em; }
+.serif { font-family: var(--kit-font-serif); }
+.mono  { font-family: var(--kit-font-mono); }

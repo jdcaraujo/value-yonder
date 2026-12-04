@@ -90,21 +90,23 @@ https://valueyonder.com/kit/ (demo page with every component, light/dark).
 
 | File | What |
 |------|------|
+| `basecoat.css` | Vendored Basecoat 1.1.0 CSS (claude.ai artifacts can only load stylesheets from Google Fonts) |
 | `tokens.css` | The design tokens (shadcn/ui variable names), light + dark, plus base element styles. Source of truth |
-| `theme.js` | Keeps Basecoat's `.dark` class in sync with `<html data-theme>` / the system; `vyTheme.set("light"\|"dark"\|"system")` |
+| `theme.js` | Keeps Basecoat's `.dark` class in sync with `<html data-theme>` / the system (also when a host changes it later); `vyTheme.set("light"\|"dark"\|"system")` |
 | `tailwind.css` | `@theme inline` mapping for Tailwind v4 / shadcn/ui projects |
 | `index.html` | Demo page; update it when tokens or patterns change |
 
 How to use it:
-- **Single-file pages (claude.ai artifacts, Orca visuals):** load
-  `https://cdn.jsdelivr.net/npm/basecoat-css@1.1.0/dist/basecoat.cdn.min.css`, then **inline** `tokens.css`
-  and `theme.js` (artifacts can't load from valueyonder.com). Inter from Google Fonts.
+- **claude.ai artifacts:** publish `basecoat.css`, `tokens.css` and `theme.js` as supporting files under `kit/`
+  (the Artifact tool's `files`) and reference them relatively; artifacts block other hosts' stylesheets.
+  Inter from Google Fonts. Example: Daniel's task list artifact.
+- **Orca chat visuals:** link Basecoat from jsdelivr (allowed there) and inline `tokens.css` + `theme.js`.
 - **Other static HTML:** link Basecoat, then `https://valueyonder.com/kit/tokens.css` and `/kit/theme.js`.
 - **Next.js / React:** shadcn/ui components; copy `tokens.css` + `tailwind.css` into the project and import
   them after `tailwindcss` in `globals.css`.
 - Components use Basecoat's markup (`class="btn"`, `data-variant="outline"`, `class="card"` with
   `header/section/footer`, `class="input"`, `class="badge"`...). Keep page CSS to layout; colours always
   come from tokens.
-- Basecoat is pinned to 1.1.0 (artifact CDN rule: versions at least two weeks old). Bump deliberately and
+- Basecoat is pinned to 1.1.0 (vendored here; jsdelivr links use the same version). Bump deliberately and
   check the demo page.
 - The main site (`app/globals.css`) still has its own tokens; it isn't on the kit yet.

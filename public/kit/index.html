@@ -6,16 +6,16 @@
 <title>UI Kit · Value Yonder</title>
 <meta name="robots" content="noindex">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <link rel="stylesheet" href="basecoat.css">
 <link rel="stylesheet" href="tokens.css">
 <style>
   /* Demo-page layout only */
   .wrap { max-width: 880px; margin: 0 auto; padding: 40px 16px 80px; display: grid; gap: 48px; }
   .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
-  .top h1 { margin: 0; font-size: 2rem; font-weight: 600; }
+  .top h1 { margin: 0; font-size: 2.25rem; }
   .top p { margin: 6px 0 0; color: var(--muted-foreground); max-width: 52ch; }
-  section > h2 { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-foreground); margin: 0 0 16px; }
+  section > h2 { font-family: var(--kit-font-sans); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-foreground); margin: 0 0 16px; }
   .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
   .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
   .sw { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--card); }
@@ -50,7 +50,8 @@
   <section class="type">
     <h2>Type</h2>
     <div class="stack">
-      <h1 style="margin:0;font-size:2.25rem;font-weight:600">Inter for interfaces</h1>
+      <h1 style="margin:0;font-size:2.25rem">Cal Sans for titles</h1>
+      <p style="margin:0;font-size:1.125rem">Inter for interface text, labels and buttons.</p>
       <p class="serif">Newsreader for reading: essays, long notes, anything meant to be savoured.</p>
       <p style="margin:0;color:var(--muted-foreground)">Muted text for secondary details. <code class="mono">mono</code> for code, ids and numbers.</p>
     </div>

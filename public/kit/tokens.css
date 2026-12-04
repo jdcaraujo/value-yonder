@@ -9,7 +9,8 @@
  * "dark" forces dark. Basecoat's component dark styles key off the .dark
  * class, so pages should also run theme.js (or its inline snippet).
  *
- * Palette comes from valueyonder.com: deep navy space, cyan accent, Inter.
+ * Palette comes from valueyonder.com: deep navy space, cyan accent, Cal Sans titles,
+ * Inter text. Pages load both: family=Cal+Sans&family=Inter:wght@400;500;600 (Google Fonts).
  * Contrast (WCAG): body text ≥ 15:1, muted text ≥ 5.6:1, primary button
  * text ≥ 5.3:1, in both themes.
  */
@@ -17,6 +18,7 @@
 :root {
   color-scheme: light;
 
+  --kit-font-display: "Cal Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --kit-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --kit-font-serif: "Newsreader", ui-serif, Georgia, serif;
   --kit-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
@@ -149,6 +151,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 :where(textarea, input, select) { max-width: 100%; }
-:where(h1, h2, h3) { text-wrap: balance; letter-spacing: -0.02em; }
+/* Titles: Cal Sans ships one (bold-looking) weight; never fake a bolder one. */
+:where(h1, h2, h3) { font-family: var(--kit-font-display); font-synthesis: none; text-wrap: balance; letter-spacing: -0.01em; }
 .serif { font-family: var(--kit-font-serif); }
 .mono  { font-family: var(--kit-font-mono); }

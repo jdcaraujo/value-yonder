@@ -99,14 +99,14 @@ https://valueyonder.com/kit/ (demo page with every component, light/dark).
 How to use it:
 - **claude.ai artifacts:** publish `basecoat.css`, `tokens.css` and `theme.js` as supporting files under `kit/`
   (the Artifact tool's `files`) and reference them relatively; artifacts block other hosts' stylesheets.
-  Inter from Google Fonts. Example: Daniel's task list artifact.
+  Fonts from Google Fonts: `family=Cal+Sans&family=Inter:wght@400;500;600`. Example: Daniel's task list artifact.
 - **Orca chat visuals:** link Basecoat from jsdelivr (allowed there) and inline `tokens.css` + `theme.js`.
 - **Other static HTML:** link Basecoat, then `https://valueyonder.com/kit/tokens.css` and `/kit/theme.js`.
 - **Next.js / React:** shadcn/ui components; copy `tokens.css` + `tailwind.css` into the project and import
   them after `tailwindcss` in `globals.css`.
 - Components use Basecoat's markup (`class="btn"`, `data-variant="outline"`, `class="card"` with
   `header/section/footer`, `class="input"`, `class="badge"`...). Keep page CSS to layout; colours always
-  come from tokens.
+  come from tokens. Titles (h1-h3) are Cal Sans (one weight; don't set font-weight on them), everything else Inter.
 - Basecoat is pinned to 1.1.0 (vendored here; jsdelivr links use the same version). Bump deliberately and
   check the demo page.
 - The main site (`app/globals.css`) still has its own tokens; it isn't on the kit yet.

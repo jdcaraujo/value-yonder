@@ -109,4 +109,6 @@ How to use it:
   come from tokens. Titles (h1-h3) are Cal Sans (one weight; don't set font-weight on them), everything else Inter.
 - Basecoat is pinned to 1.1.0 (vendored here; jsdelivr links use the same version). Bump deliberately and
   check the demo page.
+- In claude.ai artifacts the host forces `[hidden]` to `display:none !important`, so never use the `hidden`
+  attribute for anything a media query must show again (e.g. mobile tabs); toggle a class instead.
 - The main site (`app/globals.css`) still has its own tokens; it isn't on the kit yet.

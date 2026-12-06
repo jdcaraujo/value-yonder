@@ -25,6 +25,22 @@
 
   --radius: 0.75rem;
 
+  /* Spacing: 8-point grid. Every margin, padding and gap is one of these (4 only for tight inner gaps). */
+  --kit-space-0-5: 4px;
+  --kit-space-1: 8px;
+  --kit-space-2: 16px;
+  --kit-space-3: 24px;
+  --kit-space-4: 32px;
+  --kit-space-6: 48px;
+  --kit-space-8: 64px;
+
+  /* Type scale: five sizes, ratio 1.25 from a 16px base. Use nothing else. */
+  --kit-text-sm: 0.8rem;     /* 12.8px  meta, badges, captions */
+  --kit-text-base: 1rem;     /* 16px    body, inputs, buttons */
+  --kit-text-lg: 1.25rem;    /* 20px    section and card titles */
+  --kit-text-xl: 1.5625rem;  /* 25px    page subtitles */
+  --kit-text-2xl: 1.953rem;  /* 31.25px page title */
+
   --background: #f7f8fb;
   --foreground: #18181b;
   --card: #ffffff;
@@ -155,3 +171,21 @@ body {
 :where(h1, h2, h3) { font-family: var(--kit-font-display); font-synthesis: none; text-wrap: balance; letter-spacing: -0.01em; }
 .serif { font-family: var(--kit-font-serif); }
 .mono  { font-family: var(--kit-font-mono); }
+
+/* Components on the type scale: Basecoat's own sizes (14px etc.) would add extra steps. */
+.btn, .input, .textarea, .select, .label { font-size: var(--kit-text-base); }
+.badge, .kbd { font-size: var(--kit-text-sm); }
+
+/* One micro-interaction: buttons press in, 150ms ease-out. */
+.btn { transition: transform 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+
+/* Skeleton: grey shapes of the real content while it loads (instead of a spinner). */
+.skeleton { display: block; background: var(--muted); border-radius: calc(var(--radius) - 4px); animation: kit-pulse 1.6s ease-in-out infinite; }
+@keyframes kit-pulse { 50% { opacity: 0.55; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .btn:active:not(:disabled) { transform: none; }
+  .skeleton { animation: none; }
+}

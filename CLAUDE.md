@@ -112,3 +112,23 @@ How to use it:
 - In claude.ai artifacts the host forces `[hidden]` to `display:none !important`, so never use the `hidden`
   attribute for anything a media query must show again (e.g. mobile tabs); toggle a class instead.
 - The main site (`app/globals.css`) still has its own tokens; it isn't on the kit yet.
+
+### Design rules (follow on every kit page)
+
+1. **Hierarchy:** one headline and one primary (filled) button per view; everything else outline, ghost or plain.
+2. **Whitespace:** space is part of the design. Generous gaps between sections (`--kit-space-3`/`-4`+); never
+   push cards edge to edge.
+3. **8-point grid:** every margin, padding and gap is a `--kit-space-*` token (8, 16, 24, 32, 48, 64; 4 only
+   for tight inner gaps). No 6, 10, 13, 14px.
+4. **Type scale:** only the five `--kit-text-*` sizes (12.8 / 16 / 20 / 25 / 31.25px, ratio 1.25). The kit
+   already puts buttons, inputs and badges on it.
+5. **One accent colour:** neutrals everywhere; cyan (`--primary`) only on actions (primary buttons, links,
+   focus). Counts, tags, selected filters and status tints stay neutral.
+6. **Contrast:** text passes WCAG AA (4.5:1). The tokens do; don't fade text with opacity or lighter greys.
+7. **Optical alignment:** align by eye (icons, play triangles, numbers in pills), not just by box maths.
+8. **Empty states:** say what goes here plus one action to start; it's the real welcome screen.
+9. **Loading:** skeletons shaped like the real content (`.skeleton`), never a spinner or bare "Loading…".
+10. **Motion:** one micro-interaction (the kit's 150ms button press); nothing bounces, slides or fades for show.
+    Always off under `prefers-reduced-motion`.
+11. **Affordance:** anything clickable looks clickable (Basecoat buttons: filled/outlined, rounded, pressed state).
+12. **Restraint:** no gradients, glows or big shadows; when in doubt remove one effect per component.

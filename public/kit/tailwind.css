@@ -17,6 +17,12 @@
   --font-serif: var(--kit-font-serif);
   --font-mono: var(--kit-font-mono);
 
+  --text-sm: var(--kit-text-sm);
+  --text-base: var(--kit-text-base);
+  --text-lg: var(--kit-text-lg);
+  --text-xl: var(--kit-text-xl);
+  --text-2xl: var(--kit-text-2xl);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

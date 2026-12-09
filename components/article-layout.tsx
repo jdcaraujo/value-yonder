@@ -3,6 +3,9 @@ import type { ReactNode } from "react";
 import { T } from "@/components/t";
 import { ReadingProgress } from "@/components/reading-progress";
 import { withHeadingIds, formatDate } from "@/lib/site";
+import { withBase } from "@/lib/base-path";
+import { BookSourceTile } from "@/components/book-source";
+import type { Book } from "@/lib/content";
 
 export interface RelatedTile {
   href: string;
@@ -25,6 +28,7 @@ export function ArticleLayout({
   html,
   related,
   jsonLd,
+  book,
 }: {
   back: { href: string; en: string; pt: string };
   kicker: ReactNode;
@@ -35,6 +39,8 @@ export function ArticleLayout({
   html: string;
   related: RelatedTile[];
   jsonLd: object[];
+  /** The book the essay comes from (data/essay-books.json). */
+  book?: Book | null;
 }) {
   const { html: body, toc } = withHeadingIds(html);
 
@@ -62,6 +68,7 @@ export function ArticleLayout({
               <ReadingProgress />
             </nav>
           )}
+          {book && <BookSourceTile book={book} className="hidden md:flex" />}
         </aside>
 
         <article className="tile min-w-0 flex-[999_1_560px] items-center px-6 py-12 md:px-12 md:py-16" style={{ justifyContent: "flex-start", background: "var(--color-card)" /* opaque: no stars behind reading text */ }}>
@@ -83,13 +90,20 @@ export function ArticleLayout({
 
             <footer className="flex flex-wrap items-center justify-between gap-4 pt-8" style={{ borderTop: "1px solid var(--color-border)" }}>
               <span className="muted text-[15px]">Daniel Araújo · Portugal</span>
-              <Link href={back.href} className="btn">
-                <T en={back.en} pt={back.pt} />
-              </Link>
+              <span className="flex flex-wrap gap-2">
+                <a href={withBase("/index.xml")} className="btn">
+                  <T en="Follow via RSS" pt="Seguir por RSS" />
+                </a>
+                <Link href={back.href} className="btn">
+                  <T en={back.en} pt={back.pt} />
+                </Link>
+              </span>
             </footer>
           </div>
         </article>
       </div>
+
+      {book && <BookSourceTile book={book} className="mt-4 md:hidden" />}
 
       {related.length > 0 && (
         <>

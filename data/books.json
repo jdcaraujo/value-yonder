@@ -16,7 +16,7 @@
       {
         "title": "A Lua e as Fogueiras",
         "author": "Cesare Pavese",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1534860138i/3492917.jpg",
         "rating": 3,
         "dateRead": "2026-02-03",
         "tags": [],
@@ -27,7 +27,7 @@
       {
         "title": "Os Séculos Otomanos: Ascensão e Queda do Império Turco",
         "author": "John Patrick Douglas Balfour",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1661305167i/62067542.jpg",
         "rating": 4,
         "dateRead": "2026-01-29",
         "tags": [],
@@ -65,7 +65,7 @@
       {
         "title": "Governar no Século XXI",
         "author": "António Costa Silva",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1785860057i/256357380.jpg",
         "rating": 2,
         "dateRead": "2025-12-11",
         "tags": [],
@@ -98,7 +98,7 @@
       {
         "title": "King Lear (No Fear Shakespeare)",
         "author": "SparkNotes",
-        "cover": "",
+        "cover": "https://covers.openlibrary.org/b/isbn/9781586638535-L.jpg",
         "rating": 4,
         "dateRead": "2025-11-16",
         "tags": [],
@@ -175,7 +175,7 @@
       {
         "title": "Prufrock e Outras Observações",
         "author": "T.S. Eliot",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1459913906i/29808067.jpg",
         "rating": 2,
         "dateRead": "2025-09-17",
         "tags": [],
@@ -208,7 +208,7 @@
       {
         "title": "Uma Coney Island da Mente",
         "author": "Lawrence Ferlinghetti",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1716388467i/213767359.jpg",
         "rating": 5,
         "dateRead": "2025-08-25",
         "tags": [],
@@ -241,7 +241,7 @@
       {
         "title": "embriagai-vos",
         "author": "Regina Guimarães",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1606559217i/56069536.jpg",
         "rating": 3,
         "dateRead": "2025-08-04",
         "tags": [],
@@ -252,7 +252,7 @@
       {
         "title": "A Mulher-Sem-Cabeça e o Homem-do-Mau-Olhado",
         "author": "Gonçalo M. Tavares",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1492114120i/34853129.jpg",
         "rating": 4,
         "dateRead": "2025-07-31",
         "tags": [],
@@ -274,7 +274,7 @@
       {
         "title": "Ecofagias, Volume 1",
         "author": "André Corrêa de Sá",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1700497650i/202451418.jpg",
         "rating": 3,
         "dateRead": "2025-07-21",
         "tags": [],
@@ -318,7 +318,7 @@
       {
         "title": "O Dever de Deslumbrar",
         "author": "Filipa Martins",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1678982533i/123255619.jpg",
         "rating": 2,
         "dateRead": "2025-06-08",
         "tags": [],
@@ -362,7 +362,7 @@
       {
         "title": "Divisão da alegria",
         "author": "Raquel Nobre Guerra",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1648029533i/60676972.jpg",
         "rating": 2,
         "dateRead": "2025-03-31",
         "tags": [],
@@ -428,7 +428,7 @@
       {
         "title": "O Cânone Ocidental",
         "author": "Manuel Frias Martins",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1496829607i/12770382.jpg",
         "rating": 4,
         "dateRead": "2025-01-22",
         "tags": [],
@@ -455,7 +455,7 @@
       {
         "title": "Trevo",
         "author": "Amalia Bautista",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1635176103i/59448209.jpg",
         "rating": 3,
         "dateRead": "2024-12-20",
         "tags": [],
@@ -532,7 +532,7 @@
       {
         "title": "Alguém Falou sobre Nós",
         "author": "Irene Vallejo",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1703507059i/204333857.jpg",
         "rating": 2,
         "dateRead": "2024-10-23",
         "tags": [],
@@ -598,7 +598,7 @@
       {
         "title": "Firmamento",
         "author": "Rui Lage",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1660843522i/60767239.jpg",
         "rating": 2,
         "dateRead": "2024-07-24",
         "tags": [],
@@ -631,7 +631,7 @@
       {
         "title": "O Homem que Comia Tudo",
         "author": "Ricardo Dias Felner",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1583578446i/52182940.jpg",
         "rating": 3,
         "dateRead": "2024-06-24",
         "tags": [],
@@ -708,7 +708,7 @@
       {
         "title": "Beyond Flavour: Wine Tasting by Structure",
         "author": "Nick Jackson",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1578805047i/50401344.jpg",
         "rating": 3,
         "dateRead": "2024-03-07",
         "tags": [],
@@ -757,7 +757,7 @@
       {
         "title": "Clavicórdio",
         "author": "Andreia C. Faria",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1584138401i/52355875.jpg",
         "rating": 2,
         "dateRead": "2023-12-12",
         "tags": [],
@@ -779,7 +779,7 @@
       {
         "title": "A Vingança da Geografia",
         "author": "Robert D. Kaplan",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1670199916i/63932297.jpg",
         "rating": 3,
         "dateRead": "2023-11-26",
         "tags": [],
@@ -823,7 +823,7 @@
       {
         "title": "O Que É A Filosofia?",
         "author": "António de Castro Caeiro",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1718202736i/199225591.jpg",
         "rating": 2,
         "dateRead": "2023-10-20",
         "tags": [],
@@ -834,7 +834,7 @@
       {
         "title": "Antilha",
         "author": "Amandio Reis",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1672078756i/75316717.jpg",
         "rating": 3,
         "dateRead": "2023-10-15",
         "tags": [],
@@ -856,7 +856,7 @@
       {
         "title": "Um espelho para reproduzir as mutações da vida",
         "author": "Fernando Machado Silva",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1694863057i/111457439.jpg",
         "rating": 1,
         "dateRead": "2023-10-06",
         "tags": [],
@@ -889,7 +889,7 @@
       {
         "title": "Andanças Do Demónio",
         "author": "Jorge de Sena",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1679446293i/123411923.jpg",
         "rating": 2,
         "dateRead": "2023-09-18",
         "tags": [],
@@ -900,7 +900,7 @@
       {
         "title": "Viti, Vini, Vici",
         "author": "Thomaz Vieira da Cruz",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1674553214i/84284178.jpg",
         "rating": 4,
         "dateRead": "2023-08-29",
         "tags": [],
@@ -922,7 +922,7 @@
       {
         "title": "Azul e verde",
         "author": "Isabel Milhanas Machado",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1681634470i/121863152.jpg",
         "rating": 2,
         "dateRead": "2023-08-22",
         "tags": [],
@@ -977,7 +977,7 @@
       {
         "title": "Ensaios Sobre Fotografia",
         "author": "José Afonso Furtado",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1351108043i/16107618.jpg",
         "rating": 3,
         "dateRead": "2023-07-11",
         "tags": [],
@@ -1021,7 +1021,7 @@
       {
         "title": "O Infinito num Junco. A invenção do livro na Antiguidade e o nascer da sede de leitura",
         "author": "Irene Vallejo",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1603459446i/55772666.jpg",
         "rating": 3,
         "dateRead": "2023-06-16",
         "tags": [],
@@ -1032,7 +1032,7 @@
       {
         "title": "Solo à Luz",
         "author": "Luísa Costa Macedo",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1684084302i/155226044.jpg",
         "rating": 2,
         "dateRead": "2023-06-14",
         "tags": [],
@@ -1054,7 +1054,7 @@
       {
         "title": "Arte Nenhuma",
         "author": "Carlos Poças Falcão",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1360788373i/17372415.jpg",
         "rating": 2,
         "dateRead": "2023-06-04",
         "tags": [],
@@ -1065,7 +1065,7 @@
       {
         "title": "Como perder uma eleição: manual de comunicação eleitoral do consultor das maiorias absolutas",
         "author": "Luís Paixão Martins",
-        "cover": "",
+        "cover": "https://covers.openlibrary.org/b/isbn/9789895364732-L.jpg",
         "rating": 2,
         "dateRead": "2023-05-29",
         "tags": [],
@@ -1109,7 +1109,7 @@
       {
         "title": "Virá a morte e terá os teus olhos",
         "author": "Cesare Pavese",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1621500975i/57894822.jpg",
         "rating": 2,
         "dateRead": "2023-05-08",
         "tags": [],
@@ -1131,7 +1131,7 @@
       {
         "title": "Breve História Mundial da Esquerda",
         "author": "Shlomo Sand",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1686251534i/123222569.jpg",
         "rating": 3,
         "dateRead": "2023-04-16",
         "tags": [],
@@ -1197,7 +1197,7 @@
       {
         "title": "Poesia Reunida",
         "author": "Maria do Rosário Pedreira",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1353853013i/16169962.jpg",
         "rating": 2,
         "dateRead": "2023-02-15",
         "tags": [],
@@ -1246,7 +1246,7 @@
       {
         "title": "A Torre dos Segredos: os mundos paralelos de Camões e Damião de Góis",
         "author": "Edward Wilson-Lee",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1669372680i/63838323.jpg",
         "rating": 2,
         "dateRead": "2022-12-29",
         "tags": [],
@@ -1257,7 +1257,7 @@
       {
         "title": "Pelos nossos corações passa a linha de fogo",
         "author": "Various",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1609511202i/56502805.jpg",
         "rating": 2,
         "dateRead": "2022-12-18",
         "tags": [],
@@ -1312,7 +1312,7 @@
       {
         "title": "Porque Falham as Nações",
         "author": "Daron Acemoğlu",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1360538989i/17346670.jpg",
         "rating": 2,
         "dateRead": "2022-11-13",
         "tags": [],
@@ -1334,7 +1334,7 @@
       {
         "title": "Pedra filosofal",
         "author": "Jorge de Sena",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1647855122i/60659812.jpg",
         "rating": 4,
         "dateRead": "2022-11-05",
         "tags": [],
@@ -1367,7 +1367,7 @@
       {
         "title": "Para Quê Tudo Isto? : Biografia de Manuel António Pina",
         "author": "Álvaro Magalhães",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1635932424i/59344141.jpg",
         "rating": 4,
         "dateRead": "2022-10-04",
         "tags": [],
@@ -1378,7 +1378,7 @@
       {
         "title": "أورشليم",
         "author": "Gonçalo M. Tavares",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1496393378i/3786877.jpg",
         "rating": 4,
         "dateRead": "2022-09-21",
         "tags": [],
@@ -1411,7 +1411,7 @@
       {
         "title": "Trabalho Poético",
         "author": "Carlos de Oliveira",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1699176802i/79240042.jpg",
         "rating": 5,
         "dateRead": "2022-08-25",
         "tags": [],
@@ -1422,7 +1422,7 @@
       {
         "title": "Correios",
         "author": "Gerald Locklin",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1581034310i/9557060.jpg",
         "rating": 4,
         "dateRead": "2022-08-15",
         "tags": [],
@@ -1455,7 +1455,7 @@
       {
         "title": "Miracle and Wonder: Conversations with Paul Simon",
         "author": "Bruce Headlam",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1693148911i/198020830.jpg",
         "rating": 4,
         "dateRead": "2022-08-05",
         "tags": [],
@@ -1609,7 +1609,7 @@
       {
         "title": "Finisterra: Paisagem e Povoamento",
         "author": "Carlos de Oliveira",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1573587307i/2433539.jpg",
         "rating": 3,
         "dateRead": "2022-03-31",
         "tags": [],
@@ -1620,7 +1620,7 @@
       {
         "title": "Coroa da terra",
         "author": "Jorge de Sena",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1621538854i/58106195.jpg",
         "rating": 4,
         "dateRead": "2022-03-29",
         "tags": [],
@@ -1697,7 +1697,7 @@
       {
         "title": "No Sonho Selvagem do Alquimista",
         "author": "Mariana Mortágua",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1637234990i/59648552.jpg",
         "rating": 2,
         "dateRead": "2022-01-13",
         "tags": [],
@@ -1735,7 +1735,7 @@
       {
         "title": "Fósforos e Metal sobre Imitação de Ser Humano",
         "author": "Filipa Leal",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1553449861i/44584127.jpg",
         "rating": 3,
         "dateRead": "2021-12-03",
         "tags": [],
@@ -1767,7 +1767,7 @@
       },
       {
         "title": "Tarzan Economics: Eight Principles for Pivoting Through Disruption",
-        "author": "",
+        "author": "Will Page",
         "cover": "https://books.google.com/books/content?id=zvfXzQEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
         "rating": 2,
         "dateRead": "2021-11-22",
@@ -1779,7 +1779,7 @@
       {
         "title": "POESIA DE JOÃO DE DEUS Livro + Cd-Audio",
         "author": "Unknown",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1697994656i/6976556.jpg",
         "rating": 2,
         "dateRead": "2021-11-18",
         "tags": [],
@@ -1790,7 +1790,7 @@
       {
         "title": "O Apelo da Tribo",
         "author": "Mario Vargas Llosa",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1572077217i/48581904.jpg",
         "rating": 3,
         "dateRead": "2021-11-13",
         "tags": [],
@@ -1845,7 +1845,7 @@
       {
         "title": "Perseguição",
         "author": "Jorge de Sena",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1621538434i/58106144.jpg",
         "rating": 4,
         "dateRead": "2021-09-21",
         "tags": [],
@@ -1878,7 +1878,7 @@
       {
         "title": "Alegria para o fim do mundo",
         "author": "Andreia C. Faria",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1550072943i/44002543.jpg",
         "rating": 2,
         "dateRead": "2021-09-11",
         "tags": [],
@@ -1889,7 +1889,7 @@
       {
         "title": "Ciência, tecnologia e medicina na construção de Portugal, Volume 1: Novos Horizontes (Sécs. XV a XVII),",
         "author": "Ana Simões",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1625778848i/58402292.jpg",
         "rating": 3,
         "dateRead": "2021-09-01",
         "tags": [],
@@ -1911,7 +1911,7 @@
       {
         "title": "Essa palavra liberdade… : revolução liberal e contrarrevolução absolutista",
         "author": "Luís Reis Torgal",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1623341084i/58309443.jpg",
         "rating": 1,
         "dateRead": "2021-07-25",
         "tags": [],
@@ -1955,7 +1955,7 @@
       {
         "title": "Cães de Chuva",
         "author": "Daniel Jonas",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1618400243i/57737012.jpg",
         "rating": 4,
         "dateRead": "2021-06-21",
         "tags": [],
@@ -2010,7 +2010,7 @@
       {
         "title": "Os Passos em Volta",
         "author": "Herberto Helder",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1430076554i/25433065.jpg",
         "rating": 2,
         "dateRead": "2021-05-26",
         "tags": [],
@@ -2087,7 +2087,7 @@
       {
         "title": "Três retratos : Salazar, Cunhal, Soares",
         "author": "António Barreto",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1593131548i/54269622.jpg",
         "rating": 3,
         "dateRead": "2021-02-28",
         "tags": [],
@@ -2098,7 +2098,7 @@
       {
         "title": "Jóquei",
         "author": "Matilde Campilho",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1719848465i/22473605.jpg",
         "rating": 2,
         "dateRead": "2021-02-18",
         "tags": [],
@@ -2131,7 +2131,7 @@
       {
         "title": "História Global de Portugal",
         "author": "Carlos Fiolhais",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1603735625i/55461131.jpg",
         "rating": 4,
         "dateRead": "2021-01-27",
         "tags": [],
@@ -2142,7 +2142,7 @@
       {
         "title": "Product-Led Growth: How to Build a Product That Sells Itself",
         "author": "Wes Bush",
-        "cover": "",
+        "cover": "https://covers.openlibrary.org/b/id/12445239-L.jpg",
         "rating": 3,
         "dateRead": "2021-01-20",
         "tags": [],
@@ -2202,7 +2202,7 @@
       {
         "title": "O Cânone",
         "author": "António M. Feijó",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1602860508i/55690065.jpg",
         "rating": 4,
         "dateRead": "2020-12-30",
         "tags": [],
@@ -2257,7 +2257,7 @@
       {
         "title": "Antologia Dialogante de Poesia Portuguesa",
         "author": "Rosa Maria Martelo",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1597234394i/54811627.jpg",
         "rating": 3,
         "dateRead": "2020-10-22",
         "tags": [],
@@ -2290,7 +2290,7 @@
       {
         "title": "O Que Eu Ouvi na Barrica das Maçãs",
         "author": "Mário de Carvalho",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1554763608i/44816934.jpg",
         "rating": 3,
         "dateRead": "2020-09-22",
         "tags": [],
@@ -2301,7 +2301,7 @@
       {
         "title": "A Torre da Barbela",
         "author": "Ruben A.",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1590234542i/53465611.jpg",
         "rating": 2,
         "dateRead": "2020-09-01",
         "tags": [],
@@ -2488,7 +2488,7 @@
       {
         "title": "Clepsidra e Poemas Dispersos",
         "author": "Camilo Pessanha",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1499895472i/35662510.jpg",
         "rating": 4,
         "dateRead": "2020-03-07",
         "tags": [],
@@ -2581,7 +2581,7 @@
       {
         "title": "História do Pensamento Político Ocidental",
         "author": "Diogo Freitas do Amaral",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1340991757i/13419227.jpg",
         "rating": 4,
         "dateRead": "2019-12-10",
         "tags": [],
@@ -2768,7 +2768,7 @@
       {
         "title": "A Educação do Estóico",
         "author": "Fernando Pessoa",
-        "cover": "",
+        "cover": "https://covers.openlibrary.org/b/id/925006-L.jpg",
         "rating": 4,
         "dateRead": "2019-07-12",
         "tags": [],
@@ -2790,7 +2790,7 @@
       {
         "title": "O Lado B da Europa",
         "author": "Bernardo Pires de Lima",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1528817672i/40517325.jpg",
         "rating": 4,
         "dateRead": "2019-06-23",
         "tags": [],
@@ -3147,7 +3147,7 @@
       {
         "title": "Uma Grande Razão: Os Poemas Maiores",
         "author": "Mário Cesariny",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1559687229i/13632699.jpg",
         "rating": 3,
         "dateRead": "2018-05-06",
         "tags": [],
@@ -3169,7 +3169,7 @@
       {
         "title": "Food: A Cultural Culinary History",
         "author": "Ken Albala",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1525050715i/39996107.jpg",
         "rating": 4,
         "dateRead": "2018-04-04",
         "tags": [],
@@ -3202,7 +3202,7 @@
       {
         "title": "Customs of the World: Using Cultural Intelligence to Adapt, Wherever You Are",
         "author": "David Livermore",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1379037880i/18484988.jpg",
         "rating": 4,
         "dateRead": "2018-02-06",
         "tags": [],
@@ -4042,7 +4042,7 @@
       {
         "title": "História de Portugal",
         "author": "Rui Ramos",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1261943117i/7429071.jpg",
         "rating": 5,
         "dateRead": "2015-08-28",
         "tags": [],
@@ -4174,7 +4174,7 @@
       {
         "title": "Uma Introdução à Política",
         "author": "Diogo Freitas do Amaral",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1528543440i/22927495.jpg",
         "rating": 4,
         "dateRead": "2015-03-06",
         "tags": [],
@@ -4431,7 +4431,7 @@
       {
         "title": "Blog to Win Business: How to Enchant Readers and Woo Customers",
         "author": "Henneke Duistermaat",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1393521473i/20930934.jpg",
         "rating": 4,
         "dateRead": "",
         "tags": [],
@@ -4563,7 +4563,7 @@
       {
         "title": "E agora? : a crise do euro, as falsas reformas e o futuro de Portugal",
         "author": "Pedro Adão e Silva",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1372582786i/18139819.jpg",
         "rating": 2,
         "dateRead": "",
         "tags": [],
@@ -4574,7 +4574,7 @@
       {
         "title": "Egoscopia ou A Mecânica Geral de Si Mesmo",
         "author": "Leonel Barbosa",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1692703525i/197568844.jpg",
         "rating": 5,
         "dateRead": "",
         "tags": [],
@@ -4717,7 +4717,7 @@
       {
         "title": "How to Write Seductive Web Copy: An Easy Guide to Picking Up More Customers",
         "author": "Henneke Duistermaat",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1375957292i/18301200.jpg",
         "rating": 4,
         "dateRead": "",
         "tags": [],
@@ -5014,7 +5014,7 @@
       {
         "title": "Technological Revolutions and Financial Capital: The Dynamics of Bubbles and Golden Ages",
         "author": "Carlota Pérez",
-        "cover": "",
+        "cover": "https://covers.openlibrary.org/b/isbn/9781843763314-L.jpg",
         "rating": 4,
         "dateRead": "",
         "tags": [],
@@ -5135,7 +5135,7 @@
       {
         "title": "The Elements of User Onboarding",
         "author": "Samuel Hulick",
-        "cover": "",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1409612242i/23148805.jpg",
         "rating": 4,
         "dateRead": "",
         "tags": [],

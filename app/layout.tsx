@@ -121,6 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="https://app.thestorygraph.com/profile/danielaraujopt" target="_blank" rel="noopener noreferrer" className="hover:underline">StoryGraph</a>
               <a href="https://www.linkedin.com/in/danielaraujopt/" target="_blank" rel="noopener noreferrer" className="hover:underline">LinkedIn</a>
               <a href="https://x.com/JDanielAraujo" target="_blank" rel="noopener noreferrer" className="hover:underline">X</a>
+              <a href={withBase("/index.xml")} className="hover:underline">RSS</a>
             </span>
           </div>
         </footer>

@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { T } from "@/components/t";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -274,6 +276,19 @@ function BookDialog({
               <p className="mt-6 text-base leading-relaxed text-neutral-300 border-l-2 pl-4" style={{ borderColor: "var(--color-cyan)" }}>
                 {book.review}
               </p>
+            )}
+
+            {book.essays && book.essays.length > 0 && (
+              <div className="mt-6 flex flex-col gap-2">
+                <span className="text-sm uppercase tracking-wider text-neutral-500">
+                  <T en="Essays" pt="Ensaios" />
+                </span>
+                {book.essays.map((e) => (
+                  <Link key={e.href} href={e.href} className="text-base font-semibold hover:underline" style={{ color: "var(--color-cyan)" }}>
+                    → {e.title}
+                  </Link>
+                ))}
+              </div>
             )}
           </div>
         </div>

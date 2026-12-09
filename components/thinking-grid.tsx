@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { T } from "@/components/t";
+import { withBase } from "@/lib/base-path";
 
 export interface ThinkingItem {
   kind: "essay" | "thought";
@@ -72,7 +73,8 @@ export function ThinkingGrid({
             <T en={active.intro.en} pt={active.intro.pt} />
           </p>
         </div>
-        <div role="group" aria-label="Filter by section" className="flex flex-wrap gap-2">
+        <div className="flex w-full flex-wrap items-center justify-between gap-4">
+          <div role="group" aria-label="Filter by section" className="flex flex-wrap gap-2">
           {filters.map((f) => (
             <button
               key={f.id}
@@ -87,6 +89,10 @@ export function ThinkingGrid({
               <T en={f.en} pt={f.pt} /> {f.count}
             </button>
           ))}
+          </div>
+          <a className="btn" href={withBase("/index.xml")}>
+            <T en="Follow via RSS" pt="Seguir por RSS" />
+          </a>
         </div>
       </section>
 

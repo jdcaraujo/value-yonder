@@ -28,6 +28,14 @@ npm run build                                 # static export to out/
 .venv/bin/python deploy_next.py --no-build    # upload the existing out/
 ```
 
+**Reading log** (`data/books.json`): StoryGraph has no API and every list needs a login, so it is synced from
+its CSV export (StoryGraph → Manage Account → Export StoryGraph Library):
+
+```bash
+node scripts/import-storygraph.mjs <export.csv> [--dry-run]   # merge read books (keeps covers/reviews)
+node scripts/fill-covers.mjs [--dry-run]                      # covers: Open Library, Goodreads, Google Books
+```
+
 `deploy_next.py` reads `NAS_HOST`, `NAS_PORT`, `NAS_USER`, `NAS_PASS`, `NAS_DEST` from `.env.local`
 (gitignored, never commit it). It clears the destination folder and re-uploads `out/` through the Synology
 FileStation API. If `.venv` is missing: `python3 -m venv .venv && .venv/bin/pip install requests python-dotenv`.
@@ -61,6 +69,9 @@ The build also writes redirect stubs for legacy essay URLs.
 | `components/nav.tsx` | Glass pill nav (desktop), glass bottom bar (phone), EN/PT + theme toggles |
 | `components/theme-toggle.tsx` | Light/dark mode, follows the system by default |
 | `components/bookshelf.tsx` | 3D bookshelf on `/reading` |
+| `data/essay-books.json` | Essay slug → source book title (must match `books.json` exactly, or the build fails). Drives the "Source" tile on essays, "Behind the essays" on /reading and the bookshelf panel links. Only add books an essay names as its source |
+| `app/og/[section]/[file]/route.tsx` | Per-essay/thought share image (`/og/<section>/<slug>.png`); fonts in `assets/fonts/` |
+| `app/not-found.tsx` | 404 page (exported as `404.html`) |
 | `deploy_next.py` | Deploy to the NAS |
 
 ## Design

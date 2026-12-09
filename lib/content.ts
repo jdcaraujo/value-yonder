@@ -69,6 +69,8 @@ export interface Book {
   review: string;
   format: string;
   isbn: string;
+  /** Essays that cite this book (added on /reading for the bookshelf panel). */
+  essays?: { title: string; href: string }[];
 }
 
 export interface BookYear {
@@ -334,4 +336,36 @@ export function getBooks(): BookYear[] {
   if (!fs.existsSync(filePath)) return [];
   const raw = JSON.parse(fs.readFileSync(filePath, "utf-8")) as BookYear[];
   return raw.sort((a, b) => Number(b.year) - Number(a.year));
+}
+
+// ─── Books behind the essays ─────────────────────────────────────────────────
+
+export interface EssayBookLink {
+  book: Book;
+  essay: { title: string; href: string; section: EssaySection; slug: string };
+}
+
+/**
+ * Essays that name a book as their source (data/essay-books.json), joined with
+ * the book's record in books.json. Throws on a title that isn't in books.json,
+ * so a typo fails the build instead of silently dropping the link.
+ */
+export function getEssayBookLinks(): EssayBookLink[] {
+  const map = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "essay-books.json"), "utf-8")) as Record<string, string>;
+  const books = getBooks().flatMap((y) => y.books);
+  const essays = getAllEssays();
+  return Object.entries(map)
+    .filter(([slug]) => !slug.startsWith("_"))
+    .flatMap(([slug, title]) => {
+      const book = books.find((b) => b.title === title);
+      if (!book) throw new Error(`essay-books.json: "${title}" is not in books.json`);
+      const essay = essays.find((e) => e.slug === slug);
+      if (!essay) return []; // draft or removed essay
+      return [{ book, essay: { title: essay.title, href: `/essays/${essay.section}/${essay.slug}`, section: essay.section, slug } }];
+    })
+    .sort((a, b) => (a.book.dateRead < b.book.dateRead ? 1 : -1));
+}
+
+export function getBookForEssay(slug: string): Book | null {
+  return getEssayBookLinks().find((l) => l.essay.slug === slug)?.book ?? null;
 }

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Bookshelf } from "@/components/bookshelf";
 import { T } from "@/components/t";
-import { getBooks } from "@/lib/content";
+import { getBooks, getEssayBookLinks } from "@/lib/content";
+import { BookCover, shortTitle } from "@/components/book-source";
 import { getReadingStats, bookColor, formatDate } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 
@@ -12,7 +13,15 @@ export const metadata = buildMetadata({
 });
 
 export default function ReadingPage() {
-  const years = getBooks();
+  const links = getEssayBookLinks();
+  // The bookshelf panel lists the essays each book led to.
+  const years = getBooks().map((y) => ({
+    ...y,
+    books: y.books.map((b) => {
+      const essays = links.filter((l) => l.book === b || l.book.title === b.title).map((l) => ({ title: l.essay.title, href: l.essay.href }));
+      return essays.length ? { ...b, essays } : b;
+    }),
+  }));
   const s = getReadingStats();
   const max = Math.max(1, ...s.perYear.map((p) => p.count));
   const maxRating = Math.max(1, ...s.ratings.map((r) => r.count));
@@ -144,6 +153,26 @@ export default function ReadingPage() {
           ))}
         </section>
       </div>
+
+      {links.length > 0 && (
+        <section id="behind-the-essays" className="tile span-all mt-4" style={{ justifyContent: "flex-start", scrollMarginTop: 96 }}>
+          <h2 className="title title--lg m-0">
+            <T en="Behind the essays" pt="Por trás dos ensaios" />
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {links.map((l) => (
+              <Link key={l.essay.slug} href={l.essay.href} className="book-link flex items-center gap-4 rounded-2xl p-4" style={{ background: "var(--surface-hover)" }}>
+                <BookCover book={l.book} />
+                <span className="flex min-w-0 flex-col gap-1">
+                  <span className="font-semibold">{shortTitle(l.book.title)}</span>
+                  {l.book.author && <span className="muted small">{l.book.author}</span>}
+                  <span className="book-link__essay small">→ {l.essay.title}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section id="shelf" className="tile span-all mt-4" style={{ justifyContent: "flex-start", scrollMarginTop: 96 }}>
         <div className="flex flex-wrap items-end justify-between gap-4">

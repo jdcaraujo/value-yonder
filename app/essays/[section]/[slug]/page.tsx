@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getEssay, getAllEssaySlugs, getEssaysBySlug, getSectionEssays, EssaySection, ESSAY_SECTIONS, stripAndExcerpt } from "@/lib/content";
+import { getEssay, getAllEssaySlugs, getEssaysBySlug, getSectionEssays, EssaySection, ESSAY_SECTIONS, stripAndExcerpt, getBookForEssay } from "@/lib/content";
 import { ArticleLayout } from "@/components/article-layout";
 import { buildMetadata } from "@/lib/seo";
 
@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: Props) {
     description,
     path: `/essays/${section}/${slug}`,
     ogType: "article",
+    images: [`/og/${section}/${slug}.png`],
     publishedTime: essay.date,
   });
 }
@@ -77,6 +78,7 @@ export default async function EssayPage({ params }: Props) {
       html={essay.contentHtml}
       related={related}
       jsonLd={jsonLd}
+      book={getBookForEssay(slug)}
     />
   );
 }

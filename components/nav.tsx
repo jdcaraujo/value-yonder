@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRef, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LangToggle } from "@/components/lang-toggle";
 import { T } from "@/components/t";
 import { withBase } from "@/lib/base-path";
+import { useSlidingPill } from "@/components/sliding-pill";
 
 const links = [
   { href: "/", en: "Home", pt: "Início", match: (p: string) => p === "/" },
@@ -18,6 +20,21 @@ const links = [
 export function Nav() {
   const raw = usePathname() || "/";
   const pathname = raw.length > 1 ? raw.replace(/\/$/, "") : raw;
+  const current = links.findIndex((l) => l.match(pathname));
+
+  // A click moves the pill right away instead of waiting for the next page to load.
+  const [clicked, setClicked] = useState<{ index: number; from: string } | null>(null);
+  const active = clicked && clicked.from === pathname ? clicked.index : current;
+
+  const deskRef = useRef<HTMLElement>(null);
+  const deskPill = useRef<HTMLSpanElement>(null);
+  const phoneRef = useRef<HTMLElement>(null);
+  const phonePill = useRef<HTMLSpanElement>(null);
+  useSlidingPill(deskRef, deskPill, active);
+  useSlidingPill(phoneRef, phonePill, active);
+  const go = (i: number) => () => {
+    if (i !== current) setClicked({ index: i, from: pathname });
+  };
 
   return (
     <>
@@ -27,15 +44,18 @@ export function Nav() {
           <img src={withBase("/logo.svg")} alt="Value Yonder" style={{ height: 22, filter: "var(--logo-filter)" }} />
         </Link>
 
-        <nav aria-label="Main" className="glass hidden gap-1 rounded-full p-1 text-[15px] font-medium md:flex">
-          {links.map((l) => {
-            const active = l.match(pathname);
+        <nav ref={deskRef} aria-label="Main" className="glass relative hidden gap-1 rounded-full p-1 text-[15px] font-medium md:flex">
+          <span ref={deskPill} aria-hidden="true" className="nav-pill" />
+          {links.map((l, i) => {
             return (
               <Link
                 key={l.href}
                 href={l.href}
-                aria-current={active ? "page" : undefined}
-                className="chip min-h-10 border-0 text-[15px]"
+                data-tab
+                data-on={i === active ? "" : undefined}
+                aria-current={i === current ? "page" : undefined}
+                onClick={go(i)}
+                className="nav-tab chip min-h-10 border-0 text-[15px]"
               >
                 <T en={l.en} pt={l.pt} />
               </Link>
@@ -51,19 +71,23 @@ export function Nav() {
 
       {/* Phone: section bar pinned to the bottom of the screen */}
       <nav
+        ref={phoneRef}
         aria-label="Sections"
         className="glass-ink fixed inset-x-4 bottom-4 z-50 flex justify-between rounded-full p-1 text-[13px] font-medium md:hidden"
       >
-        {links.map((l) => {
-          const active = l.match(pathname);
+        {/* Fixed colours: the bar is dark glass in both themes. */}
+        <span ref={phonePill} aria-hidden="true" className="nav-pill" style={{ background: "#fafaf9" }} />
+        {links.map((l, i) => {
           return (
             <Link
               key={l.href}
               href={l.href}
-              aria-current={active ? "page" : undefined}
-              className="rounded-full px-3 py-3"
-              // Fixed colours: the bar is dark glass in both themes.
-              style={active ? { background: "#fafaf9", color: "#18181b" } : { color: "#fafaf9" }}
+              data-tab
+              aria-current={i === current ? "page" : undefined}
+              onClick={go(i)}
+              data-on={i === active ? "" : undefined}
+              className="nav-tab nav-tab--phone relative rounded-full px-3 py-3"
+              style={{ color: i === active ? "#18181b" : "#fafaf9" }}
             >
               <T en={l.en} pt={l.pt} />
             </Link>

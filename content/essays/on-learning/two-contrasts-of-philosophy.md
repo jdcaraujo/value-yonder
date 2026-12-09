@@ -1,5 +1,5 @@
 +++
-title = "'Two contrasts of philosophy '"
+title = "Two contrasts of philosophy"
 date = '2023-10-11T07:26:41Z'
 draft = false
 +++

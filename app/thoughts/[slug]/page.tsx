@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: Props) {
     description,
     path: `/thoughts/${slug}`,
     ogType: "article",
+    images: [`/og/thoughts/${slug}.png`],
     publishedTime: thought.date,
   });
 }

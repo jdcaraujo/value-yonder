@@ -37,12 +37,11 @@ export async function GET() {
         <div
           style={{
             position: "absolute",
-            top: -200,
-            right: -100,
-            width: 600,
-            height: 600,
-            borderRadius: 300,
-            background: "radial-gradient(circle, rgba(6,182,212,0.16) 0%, rgba(6,182,212,0) 70%)",
+            top: 0,
+            left: 0,
+            width: 1200,
+            height: 630,
+            background: "radial-gradient(circle at 85% 5%, rgba(6,182,212,0.18) 0%, rgba(6,182,212,0) 45%)",
           }}
         />
         {stars.map((s, i) => (

@@ -16,7 +16,9 @@ export const metadata = buildMetadata({
   path: "/lab",
 });
 
-function Card({ item, n }: { item: LabItem; n: number }) {
+function Card({ item, n, wide }: { item: LabItem; n: number; wide?: boolean }) {
+  // An odd last tile spans the row, like on Seeing.
+  const cls = `tile ${wide ? "span-all" : "span-2"}`;
   const inner = (
     <>
       <span className="label flex justify-between gap-4">
@@ -39,14 +41,33 @@ function Card({ item, n }: { item: LabItem; n: number }) {
           ))}
         </span>
       )}
+      {item.id === "wine-radar" && (
+        // A radar scope: rings, a sweep and a few blips.
+        <svg aria-hidden="true" viewBox="0 0 96 96" className="h-24 w-24" fill="none" stroke="currentColor" style={{ color: "var(--color-muted)" }}>
+          <circle cx="48" cy="48" r="46" strokeWidth="1.5" />
+          <circle cx="48" cy="48" r="30" strokeWidth="1" opacity=".6" />
+          <circle cx="48" cy="48" r="14" strokeWidth="1" opacity=".6" />
+          <path d="M48 48 L80 15" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="66" cy="34" r="3.5" fill="#7a2e22" stroke="none" />
+          <circle cx="30" cy="62" r="3" fill="#c9a24a" stroke="none" />
+          <circle cx="62" cy="70" r="2.5" fill="#7a2e22" stroke="none" />
+        </svg>
+      )}
       <span className="title title--lg">
         <T en={item.title.en} pt={item.title.pt} />
+        {item.offsite && <span aria-hidden="true"> ↗</span>}
       </span>
     </>
   );
 
-  if (item.external) return <a href={withBase(item.href)} className="tile span-2">{inner}</a>;
-  return <Link href={item.href} className="tile span-2">{inner}</Link>;
+  if (item.offsite)
+    return (
+      <a href={item.href} target="_blank" rel="noopener noreferrer" className={cls}>
+        {inner}
+      </a>
+    );
+  if (item.external) return <a href={withBase(item.href)} className={cls}>{inner}</a>;
+  return <Link href={item.href} className={cls}>{inner}</Link>;
 }
 
 export default function LabPage() {
@@ -61,7 +82,7 @@ export default function LabPage() {
         </section>
 
         {LAB.map((item, i) => (
-          <Card key={item.id} item={item} n={i + 1} />
+          <Card key={item.id} item={item} n={i + 1} wide={i === LAB.length - 1 && LAB.length % 2 === 0} />
         ))}
       </div>
     </div>

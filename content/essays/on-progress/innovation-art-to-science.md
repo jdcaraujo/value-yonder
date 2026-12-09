@@ -4,7 +4,7 @@ date = '2022-08-29T16:30:39Z'
 draft = false
 +++
 
-**Link**: Components of Creativity, Innovation happens in big corporates
+**Link**: [Components of Creativity](/essays/on-learning/components-of-creativity/), [Innovation happens in big corporates](/essays/on-progress/innovation-in-big-corporates/)
 Written on: 11/01/2010
 
 Like management methods before it, innovation is turning from an art into a science: “What matters gets measured”.

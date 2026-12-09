@@ -4,7 +4,7 @@ date = '2022-05-21T15:40:54Z'
 draft = false
 +++
 
-Link:  Importance of Libraries
+Link: [Importance of Libraries](/essays/on-learning/importance-of-libraries/)
 
 For several years, there has been a multitude of doom sayers about the future of universities. That fear, as been, mostly, [overstated](https://monitor.icef.com/2018/10/study-projects-dramatic-growth-global-higher-education-2040/). In this Bloomberg Article, Tyler Cowen gives an initial proposal for what an University designed today would look like: 
 

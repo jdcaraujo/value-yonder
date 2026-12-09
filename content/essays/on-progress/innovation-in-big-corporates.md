@@ -6,7 +6,7 @@ draft = false
 
 **Mind The Product Session with Tendayi Viki, author of “Pirates in the Navy”.**
 
-**Link**:  Builders and Farmers in Tech Companies
+**Link**: [Builders and Farmers in Tech Companies](/essays/on-progress/builders-and-farmers/)
 
 The difference between creativity and innovation is that innovation needs to deliver value to someone - most commonly the customer. In this sense, if what you build doesn’t have an impact, you can be creative, but you won’t be an innovator.
 

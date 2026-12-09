@@ -4,8 +4,6 @@ date = '2021-07-22T11:05:18Z'
 draft = false
 +++
 
-Link: Smile Curve
-
 Most important quality of a business? Pricing power. Not market share, not branding. Price power - power is the most important piece here: it means being able to raise prices without losing business. How do you get there? Increased added value via your product and service on top of it. Overtime, you build your brand asset, and you can use it to enforce your pricing power.
 
 See Apple's pricing power. Their seemingly capability of raising prices without affecting sales.

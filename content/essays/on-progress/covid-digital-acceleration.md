@@ -4,8 +4,6 @@ date = '2023-05-08T10:28:26Z'
 draft = false
 +++
 
-**Link: ** Country Interdependence
-
 *Written on September 22, 2020.*
 
 Before I move on to explain why I think there's a silver lining for our society that comes from this pandemic, let me state the obvious: No silver lining would make up for the disenhartening death toll worldwide, the suffering, and the eventual economic downturn.

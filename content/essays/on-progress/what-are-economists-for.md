@@ -5,8 +5,6 @@ draft = false
 description = "I'm a big fan of economics. It's probably not the most popular thing be a fan of these days, with so many failed predictions, opposite interpretations on the same subject and so on and so forth."
 +++
 
-**Link**: Good Economics for Hard Times
-
 I'm a big fan of economics. It's probably not the most popular thing be a fan of these days, with so many failed predictions, opposite interpretations on the same subject and so on and so forth.
 
 There are a ton of economist jokes going around (most of them true, most of them funny), like:

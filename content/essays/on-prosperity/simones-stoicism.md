@@ -56,4 +56,3 @@ As with any piece of art, we’re invited to read it and re-read it with differe
 > 
 > *Got life, I got my life*
 
-Link: Intensity in art

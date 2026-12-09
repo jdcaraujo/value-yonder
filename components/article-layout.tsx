@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { T } from "@/components/t";
 import { ReadingProgress } from "@/components/reading-progress";
-import { withHeadingIds, formatDate, type Belief } from "@/lib/site";
+import { withHeadingIds, formatDate } from "@/lib/site";
 
 export interface RelatedTile {
   href: string;
@@ -12,8 +12,8 @@ export interface RelatedTile {
 }
 
 /**
- * Bento article page: a back link, "On this page" menu with reading progress
- * and a belief on the left; the article in a wide tile; related tiles below.
+ * Bento article page: a back link and an "On this page" menu with reading
+ * progress on the left; the article in a wide tile; related tiles below.
  */
 export function ArticleLayout({
   back,
@@ -24,7 +24,6 @@ export function ArticleLayout({
   readingTime,
   html,
   related,
-  belief,
   jsonLd,
 }: {
   back: { href: string; en: string; pt: string };
@@ -35,7 +34,6 @@ export function ArticleLayout({
   readingTime: number;
   html: string;
   related: RelatedTile[];
-  belief?: Belief;
   jsonLd: object[];
 }) {
   const { html: body, toc } = withHeadingIds(html);
@@ -63,14 +61,6 @@ export function ArticleLayout({
               ))}
               <ReadingProgress />
             </nav>
-          )}
-          {belief && (
-            <div className="tile tile--inv hidden md:flex">
-              <span className="label">
-                <T en="Related belief" pt="Crença relacionada" />
-              </span>
-              <span className="title title--sm" style={{ lineHeight: 1.2 }}>{belief.thesis}</span>
-            </div>
           )}
         </aside>
 

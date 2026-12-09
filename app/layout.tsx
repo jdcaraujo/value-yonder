@@ -113,12 +113,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <i className="live" aria-hidden="true" />
               Portugal · <LiveClock />
             </span>
-            <span>
-              <T
-                en="This site is itself an experiment — designed and built with AI."
-                pt="Este site é, ele próprio, uma experiência — desenhado e construído com IA."
-              />
-            </span>
             <span className="flex items-center gap-4">
               <Link href="/about" className="hover:underline"><T en="About" pt="Sobre" /></Link>
               <a href="https://app.thestorygraph.com/profile/danielaraujopt" target="_blank" rel="noopener noreferrer" className="hover:underline">StoryGraph</a>

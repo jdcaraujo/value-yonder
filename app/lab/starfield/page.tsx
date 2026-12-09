@@ -19,10 +19,7 @@ export default function StarfieldPage() {
           <T en="Starfield" pt="Céu estrelado" />
         </h1>
         <p className="lead">
-          <T
-            en="The sky from the old homepage: a canvas of stars with the odd shooting star. Wait a few seconds."
-            pt="O céu da antiga página inicial: um canvas de estrelas com uma ou outra estrela cadente. Espera uns segundos."
-          />
+          <T en="The sky from the old homepage." pt="O céu da antiga página inicial." />
         </p>
         <Link href="/lab" className="btn self-start">
           ← <T en="Back to the Lab" pt="Voltar ao Lab" />

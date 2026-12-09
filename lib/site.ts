@@ -2,45 +2,29 @@ import fs from "fs";
 import path from "path";
 import { getBooks, type Book } from "./content";
 
-// ─── Beliefs (data/thinking.json) ─────────────────────────────────────────────
+// ─── Quotes (data/quotes.json) ────────────────────────────────────────────────
+// Verbatim lines from Daniel's own essays. The site never shows copy he didn't write,
+// so the build fails if a quote isn't found word for word in its essay.
 
-export interface Belief {
-  id: string;
-  domain: string;
-  thesis: string;
+export interface Quote {
+  text: string;
+  title: string;
+  href: string;
 }
 
-export function getBeliefs(): Belief[] {
-  const filePath = path.join(process.cwd(), "data", "thinking.json");
+export function getQuotes(): Quote[] {
+  const filePath = path.join(process.cwd(), "data", "quotes.json");
   if (!fs.existsSync(filePath)) return [];
-  const raw = JSON.parse(fs.readFileSync(filePath, "utf-8")) as Array<{
-    domain: string;
-    entries: Array<{ id: string; thesis: string }>;
-  }>;
-  return raw.flatMap((d) => d.entries.map((e) => ({ id: e.id, domain: d.domain, thesis: e.thesis })));
-}
-
-/** One belief from each of the first `n` domains, for rotating tiles. */
-export function getBeliefSampler(n = 3): Belief[] {
-  const all = getBeliefs();
-  const seen = new Set<string>();
-  const picked: Belief[] = [];
-  for (const b of all) {
-    if (seen.has(b.domain)) continue;
-    seen.add(b.domain);
-    picked.push(b);
-    if (picked.length === n) break;
-  }
-  return picked;
-}
-
-/** A stable belief for a page, so each article shows the same one every build. */
-export function pickBelief(seed: string): Belief | undefined {
-  const all = getBeliefs();
-  if (all.length === 0) return undefined;
-  let h = 0;
-  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
-  return all[h % all.length];
+  const raw = JSON.parse(fs.readFileSync(filePath, "utf-8")) as Array<{ essay: string; text: string }>;
+  return raw.map(({ essay, text }) => {
+    const src = path.join(process.cwd(), "content", "essays", `${essay}.md`);
+    if (!fs.existsSync(src)) throw new Error(`quotes.json: no essay at content/essays/${essay}.md`);
+    const body = fs.readFileSync(src, "utf-8");
+    const needle = text.replace(/^…|…$/g, "");
+    if (!body.includes(needle)) throw new Error(`quotes.json: quote not found verbatim in ${essay}: "${text.slice(0, 60)}…"`);
+    const title = /^title\s*=\s*["'](.*)["']\s*$/m.exec(body)?.[1] ?? essay;
+    return { text, title, href: `/essays/${essay}` };
+  });
 }
 
 // ─── Reading stats ────────────────────────────────────────────────────────────
@@ -96,84 +80,20 @@ export function bookColor(title: string): string {
 
 // ─── Lab ──────────────────────────────────────────────────────────────────────
 
-export type LabStatus = "live" | "progress" | "idea";
-
+// Real, shipped experiments only. Titles and tech are facts; no invented blurbs.
 export interface LabItem {
   id: string;
   title: { en: string; pt: string };
-  blurb: { en: string; pt: string };
-  status: LabStatus;
   tech: string;
-  href?: string;
+  href: string;
   /** Plain <a> for files in public/ (not a Next route). */
   external?: boolean;
 }
 
 export const LAB: LabItem[] = [
-  {
-    id: "bookshelf",
-    title: { en: "3D Bookshelf", pt: "Estante 3D" },
-    blurb: {
-      en: "Every book I’ve logged, as shelves you can browse book by book.",
-      pt: "Todos os livros que registei, em prateleiras que se exploram livro a livro.",
-    },
-    status: "live",
-    tech: "CSS 3D",
-    href: "/reading#shelf",
-  },
-  {
-    id: "starfield",
-    title: { en: "Starfield", pt: "Céu estrelado" },
-    blurb: {
-      en: "The old homepage sky, shooting stars included. Kept as a piece of the archive.",
-      pt: "O céu da antiga página inicial, com estrelas cadentes. Guardado como peça do arquivo.",
-    },
-    status: "live",
-    tech: "Canvas",
-    href: "/lab/starfield",
-  },
-  {
-    id: "kit",
-    title: { en: "UI kit", pt: "Kit de interface" },
-    blurb: {
-      en: "The components and tokens behind my small apps.",
-      pt: "Os componentes e tokens por trás das minhas pequenas apps.",
-    },
-    status: "live",
-    tech: "CSS",
-    href: "/kit/",
-    external: true,
-  },
-  {
-    id: "redesign",
-    title: { en: "This redesign", pt: "Este redesign" },
-    blurb: {
-      en: "Ten directions in an afternoon, one picked, built with Claude.",
-      pt: "Dez direções numa tarde, uma escolhida, construída com o Claude.",
-    },
-    status: "progress",
-    tech: "Claude",
-  },
-  {
-    id: "photo-map",
-    title: { en: "Photo map", pt: "Mapa de fotografias" },
-    blurb: {
-      en: "Every Seeing photo pinned where it was taken.",
-      pt: "Cada fotografia do Ver, marcada onde foi tirada.",
-    },
-    status: "idea",
-    tech: "Maps",
-  },
-  {
-    id: "ask",
-    title: { en: "Ask the site", pt: "Pergunta ao site" },
-    blurb: {
-      en: "Questions answered from my essays and reading notes, with sources.",
-      pt: "Respostas a partir dos meus ensaios e notas de leitura, com fontes.",
-    },
-    status: "idea",
-    tech: "LLM",
-  },
+  { id: "bookshelf", title: { en: "3D Bookshelf", pt: "Estante 3D" }, tech: "CSS 3D", href: "/reading#shelf" },
+  { id: "starfield", title: { en: "Starfield", pt: "Céu estrelado" }, tech: "Canvas", href: "/lab/starfield" },
+  { id: "kit", title: { en: "UI kit", pt: "Kit de interface" }, tech: "CSS", href: "/kit/", external: true },
 ];
 
 // ─── Article helpers ──────────────────────────────────────────────────────────

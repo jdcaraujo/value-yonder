@@ -28,14 +28,14 @@ export default async function SeeingPage() {
   return (
     <div className="page">
       <div className="bento bento--tall stagger">
-        <section className="tile tile--lg">
+        <section className="tile tile--lg tall-2">
           <h1 className="h1">
             <T en="Seeing" pt="Ver" />
           </h1>
           <p className="muted m-0 text-base leading-normal">
             <T
-              en={`Cities through glass: windows, reflections and vitrines. ${totalPhotos} photographs from ${galleries.length} places.`}
-              pt={`Cidades através do vidro: janelas, reflexos e montras. ${totalPhotos} fotografias de ${galleries.length} lugares.`}
+              en={`${totalPhotos} photographs from ${galleries.length} places.`}
+              pt={`${totalPhotos} fotografias de ${galleries.length} lugares.`}
             />
           </p>
         </section>
@@ -51,18 +51,6 @@ export default async function SeeingPage() {
             </span>
           </Link>
         )}
-
-        <Link href="/lab" className="tile tile--inv">
-          <span className="label">
-            <T en="Lab idea" pt="Ideia do Lab" />
-          </span>
-          <span className="title">
-            <T en="A map of every place, pinned where the photo was taken." pt="Um mapa de cada lugar, marcado onde a fotografia foi tirada." />
-          </span>
-          <span className="small muted">
-            <T en="See the Lab ▸" pt="Ver o Lab ▸" />
-          </span>
-        </Link>
 
         {others.map((g, i) => (
           <Link

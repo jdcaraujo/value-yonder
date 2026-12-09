@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { T } from "@/components/t";
 import { getAllEssays, getEssay, getGalleries, getGallery, ESSAY_SECTIONS } from "@/lib/content";
-import { getBeliefSampler, getReadingStats, bookColor, formatDate, teaser } from "@/lib/site";
+import { getQuotes, getReadingStats, bookColor, formatDate, teaser } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -20,7 +20,7 @@ export default async function HomePage() {
   const slides = featured?.images.slice(0, 3) ?? [];
   const second = galleries[1];
 
-  const beliefs = getBeliefSampler(3);
+  const quotes = getQuotes().slice(0, 3);
   const reading = getReadingStats();
   const chart = reading.perYear.filter((p) => p.year <= reading.lastFullYear).slice(-7);
   const chartMax = Math.max(1, ...chart.map((c) => c.count));
@@ -28,28 +28,32 @@ export default async function HomePage() {
   return (
     <div className="page">
       <div className="bento bento--tall stagger">
-        {/* Hero */}
+        {/* Hero — Daniel's own words from the previous site */}
         <section className="tile tile--lg span-2" style={{ gap: 32 }}>
-          <h1 className="h1">
+          <div className="flex flex-col gap-4">
+            <h1 className="h1">Daniel Araújo</h1>
+            <p className="lead">
+              <T
+                en="Former founder. Senior PM at Zendesk. Writing about what I’m learning."
+                pt="Ex-fundador. Senior PM na Zendesk. A escrever sobre o que vou aprendendo."
+              />
+            </p>
+          </div>
+          <p className="m-0 max-w-[560px] text-base leading-relaxed">
             <T
-              en="Hi, I’m Daniel. I think, read and look around — then build with AI."
-              pt="Olá, sou o Daniel. Penso, leio e observo — e depois construo com IA."
+              en="I’m most interested in the moment AI moves from automating tasks to orchestrating workflows — when it becomes an org design question, not a productivity one."
+              pt="O que mais me interessa é o momento em que a IA passa de automatizar tarefas a orquestrar fluxos de trabalho — quando se torna uma questão de desenho organizacional, e não de produtividade."
             />
-          </h1>
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="muted text-[15px]">
-              <T en="Product manager, ex-founder · Portugal" pt="Product manager, ex-fundador · Portugal" />
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {latest && (
-                <Link href={`/essays/${latest.section}/${latest.slug}`} className="btn btn--primary">
-                  <T en="Read the latest essay" pt="Ler o último ensaio" />
-                </Link>
-              )}
-              <Link href="/about" className="btn">
-                <T en="About me" pt="Sobre mim" />
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {latest && (
+              <Link href={`/essays/${latest.section}/${latest.slug}`} className="btn btn--primary">
+                <T en="Read the latest essay" pt="Ler o último ensaio" />
               </Link>
-            </div>
+            )}
+            <Link href="/about" className="btn">
+              <T en="About me" pt="Sobre mim" />
+            </Link>
           </div>
         </section>
 
@@ -99,10 +103,10 @@ export default async function HomePage() {
             ))}
           </span>
           <span className="title">
-            <T en="A 3D bookshelf of everything I’ve read" pt="Uma estante 3D com tudo o que li" />
+            <T en="3D Bookshelf" pt="Estante 3D" />
           </span>
           <span className="small muted">
-            <T en="Built with Claude · Open ▸" pt="Feito com o Claude · Abrir ▸" />
+            <T en={`${reading.total} books ▸`} pt={`${reading.total} livros ▸`} />
           </span>
         </Link>
 
@@ -152,19 +156,17 @@ export default async function HomePage() {
           </span>
         </Link>
 
-        {/* Rotating beliefs */}
-        {beliefs.length > 0 && (
+        {/* Rotating quotes from the essays (verbatim, data/quotes.json) */}
+        {quotes.length > 0 && (
           <Link href="/thinking" className="tile tile--lg span-2 relative overflow-hidden" style={{ minHeight: 240, display: "block" }}>
-            {beliefs.map((b, i) => (
+            {quotes.map((q, i) => (
               <span
-                key={b.id}
+                key={q.href}
                 className={`xf ${i === 0 ? "xf--keep" : ""} absolute flex flex-col justify-between gap-6`}
-                style={{ ["--i" as string]: i === 0 ? 0 : beliefs.length - i, inset: 32, background: "var(--color-card)" }}
+                style={{ ["--i" as string]: i === 0 ? 0 : quotes.length - i, inset: 32, background: "var(--color-card)" }}
               >
-                <span className="label">
-                  <T en="Something I believe" pt="Algo em que acredito" /> · {b.domain}
-                </span>
-                <span className="title title--lg" style={{ lineHeight: 1.15 }}>{b.thesis}</span>
+                <span className="label">{q.title}</span>
+                <span className="title" style={{ lineHeight: 1.25 }}>“{q.text}”</span>
               </span>
             ))}
           </Link>

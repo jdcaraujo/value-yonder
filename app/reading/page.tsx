@@ -67,10 +67,10 @@ export default function ReadingPage() {
         <a href="#shelf" className="tile tile--inv">
           <span className="label">Lab · 01</span>
           <span className="title">
-            <T en="Browse the shelf in 3D" pt="Explorar a estante em 3D" />
+            <T en="3D Bookshelf" pt="Estante 3D" />
           </span>
           <span className="small muted">
-            <T en="Every book, spine by spine ▾" pt="Cada livro, lombada a lombada ▾" />
+            <T en={`${s.total} books ▾`} pt={`${s.total} livros ▾`} />
           </span>
         </a>
 

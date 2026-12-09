@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { getEssay, getAllEssaySlugs, getEssaysBySlug, getSectionEssays, EssaySection, ESSAY_SECTIONS, stripAndExcerpt } from "@/lib/content";
-import { pickBelief } from "@/lib/site";
 import { ArticleLayout } from "@/components/article-layout";
 import { buildMetadata } from "@/lib/seo";
 
@@ -77,7 +76,6 @@ export default async function EssayPage({ params }: Props) {
       readingTime={essay.readingTime}
       html={essay.contentHtml}
       related={related}
-      belief={pickBelief(slug)}
       jsonLd={jsonLd}
     />
   );

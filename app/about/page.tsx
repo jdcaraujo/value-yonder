@@ -65,13 +65,20 @@ export default function AboutPage() {
         {/* Intro */}
         <section className="tile tile--lg span-2 span-3 tall-2" style={{ gap: 32 }}>
           <span className="label"><T en="About" pt="Sobre" /></span>
-          <h1 className="h1" style={{ maxWidth: 720 }}>
+          {/* All About copy is Daniel's own, from the previous site. */}
+          <h1 className="h1" style={{ maxWidth: 760 }}>
             <T
-              en="Product manager working on what AI actually does for people."
-              pt="Product manager a trabalhar no que a IA faz, de facto, pelas pessoas."
+              en="I’m a principal product manager specialising in AI, based in Portugal."
+              pt="Sou principal product manager especializado em IA, a viver em Portugal."
             />
           </h1>
           <div className="flex flex-col gap-4" style={{ maxWidth: 640 }}>
+            <p className="lead">
+              <T
+                en="Currently at Zendesk, where I lead the Admin Copilot — an AI-powered product that helps support teams configure and manage their operations. It sits at the intersection of LLMs, enterprise workflow, and the messiness of real support organisations."
+                pt="Atualmente na Zendesk, onde lidero o Admin Copilot — um produto com IA que ajuda equipas de suporte a configurar e gerir as suas operações. Fica na interseção entre LLMs, fluxos de trabalho empresariais e a desarrumação das organizações de suporte reais."
+              />
+            </p>
             <p className="lead">
               <T
                 en="No ML degree. Product-first, not engineering-first. I care about what AI actually does for people, not what it theoretically could."
@@ -93,10 +100,7 @@ export default function AboutPage() {
           <div className="flex flex-col gap-2">
             <span className="title">Zendesk · Admin Copilot</span>
             <span className="small muted">
-              <T
-                en="An AI assistant for the people who run support teams."
-                pt="Um assistente de IA para quem gere equipas de suporte."
-              />
+              <T en="Since March 2025" pt="Desde março de 2025" />
             </span>
           </div>
         </section>
@@ -141,8 +145,8 @@ export default function AboutPage() {
         <section className="tile tile--lg span-all md:flex-row md:items-center" style={{ gap: 24 }}>
           <p className="lead" style={{ maxWidth: 640 }}>
             <T
-              en="Working on the org design questions that come with AI — or just want to compare notes?"
-              pt="Está a lidar com as questões de organização que a IA traz — ou só quer trocar ideias?"
+              en="If you’re working on the org design questions that come with AI — or just want to compare notes — get in touch."
+              pt="Se está a trabalhar nas questões de desenho organizacional que vêm com a IA — ou só quer trocar ideias — fale comigo."
             />
           </p>
           <div className="flex flex-wrap gap-2">

@@ -1,28 +1,26 @@
 import Link from "next/link";
 import { T } from "@/components/t";
-import { LAB, type LabItem, type LabStatus } from "@/lib/site";
+import { LAB, type LabItem } from "@/lib/site";
 import { withBase } from "@/lib/base-path";
 import { buildMetadata } from "@/lib/seo";
 
+// Daniel's own words for what the Lab is (from his redesign brief).
+const INTRO = {
+  en: "A place to experiment with AI to build and craft beautiful web experiences.",
+  pt: "Um lugar para experimentar com IA, a construir e a criar experiências web bonitas.",
+};
+
 export const metadata = buildMetadata({
   title: "Lab — Value Yonder",
-  description: "Small web experiments, designed and built with AI.",
+  description: INTRO.en,
   path: "/lab",
 });
 
-const STATUS: Record<LabStatus, { en: string; pt: string }> = {
-  live: { en: "Live", pt: "Ativo" },
-  progress: { en: "In progress", pt: "Em curso" },
-  idea: { en: "Idea", pt: "Ideia" },
-};
-
-function Card({ item, n, wide }: { item: LabItem; n: number; wide?: boolean }) {
+function Card({ item, n }: { item: LabItem; n: number }) {
   const inner = (
     <>
       <span className="label flex justify-between gap-4">
-        <span>
-          {String(n).padStart(2, "0")} · <T en={STATUS[item.status].en} pt={STATUS[item.status].pt} />
-        </span>
+        <span>{String(n).padStart(2, "0")}</span>
         <span>{item.tech}</span>
       </span>
       {item.id === "bookshelf" && (
@@ -41,21 +39,14 @@ function Card({ item, n, wide }: { item: LabItem; n: number; wide?: boolean }) {
           ))}
         </span>
       )}
-      <span className="flex flex-col gap-1">
-        <span className={`title ${wide ? "title--lg" : ""}`}>
-          <T en={item.title.en} pt={item.title.pt} />
-        </span>
-        <span className="muted text-[15px] leading-normal">
-          <T en={item.blurb.en} pt={item.blurb.pt} />
-        </span>
+      <span className="title title--lg">
+        <T en={item.title.en} pt={item.title.pt} />
       </span>
     </>
   );
 
-  const cls = `tile ${wide ? "span-2" : ""}`;
-  if (!item.href) return <div className={cls}>{inner}</div>;
-  if (item.external) return <a href={withBase(item.href)} className={cls}>{inner}</a>;
-  return <Link href={item.href} className={cls}>{inner}</Link>;
+  if (item.external) return <a href={withBase(item.href)} className="tile span-2">{inner}</a>;
+  return <Link href={item.href} className="tile span-2">{inner}</Link>;
 }
 
 export default function LabPage() {
@@ -65,31 +56,13 @@ export default function LabPage() {
         <section className="tile tile--lg tile--inv span-2">
           <h1 className="h1">Lab</h1>
           <p className="lead max-w-[520px]" style={{ color: "inherit", opacity: 0.9 }}>
-            <T
-              en="Small web experiments, designed and built with AI. Each one ships with how it was made: the model, the prompts, and what went wrong."
-              pt="Pequenas experiências web, desenhadas e construídas com IA. Cada uma vem com a forma como foi feita: o modelo, os prompts e o que correu mal."
-            />
+            <T en={INTRO.en} pt={INTRO.pt} />
           </p>
         </section>
 
         {LAB.map((item, i) => (
-          <Card key={item.id} item={item} n={i + 1} wide={item.id === "bookshelf" || item.id === "redesign"} />
+          <Card key={item.id} item={item} n={i + 1} />
         ))}
-
-        <div className="tile tile--dashed span-2">
-          <span className="title">
-            <T en={`Experiment ${String(LAB.length + 1).padStart(2, "0")} goes here.`} pt={`A experiência ${String(LAB.length + 1).padStart(2, "0")} vem aqui.`} />
-          </span>
-          <span className="muted text-[15px] leading-normal">
-            <T
-              en="Have an idea for something worth building with AI? I read every suggestion."
-              pt="Tens uma ideia de algo que valha a pena construir com IA? Leio todas as sugestões."
-            />
-          </span>
-          <a href="https://x.com/JDanielAraujo" target="_blank" rel="noopener noreferrer" className="btn">
-            <T en="Suggest an experiment" pt="Sugerir uma experiência" />
-          </a>
-        </div>
       </div>
     </div>
   );

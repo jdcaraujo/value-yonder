@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { getThought, getThoughts, getAllEssays, ESSAY_SECTIONS, stripAndExcerpt } from "@/lib/content";
-import { pickBelief } from "@/lib/site";
 import { ArticleLayout } from "@/components/article-layout";
 import { buildMetadata } from "@/lib/seo";
 
@@ -76,7 +75,6 @@ export default async function ThoughtPage({ params }: Props) {
       readingTime={thought.readingTime}
       html={thought.contentHtml}
       related={related}
-      belief={pickBelief(slug)}
       jsonLd={jsonLd}
     />
   );

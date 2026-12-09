@@ -15,10 +15,10 @@ export interface ThinkingItem {
   excerpt?: string;
 }
 
-export interface Belief {
-  id: string;
-  domain: string;
-  thesis: string;
+export interface Quote {
+  text: string;
+  title: string;
+  href: string;
 }
 
 export interface Filter {
@@ -26,18 +26,20 @@ export interface Filter {
   en: string;
   pt: string;
   count: number;
+  /** Daniel's own intro line for this filter. */
+  intro: { en: string; pt: string };
 }
 
 const PAGE = 11;
 
 export function ThinkingGrid({
   items,
-  beliefs,
+  quotes,
   filters,
   initial = "all",
 }: {
   items: ThinkingItem[];
-  beliefs: Belief[];
+  quotes: Quote[];
   filters: Filter[];
   initial?: string;
 }) {
@@ -48,12 +50,14 @@ export function ThinkingGrid({
   const visible = showAll ? filtered : filtered.slice(0, PAGE);
   const [lead, ...rest] = visible;
 
-  // Interleave a couple of beliefs into the "All" view.
-  const cells: Array<{ type: "item"; item: ThinkingItem } | { type: "belief"; belief: Belief; inv: boolean }> = [];
+  const active = filters.find((f) => f.id === filter) ?? filters[0];
+
+  // Interleave a couple of quotes from the essays into the "All" view.
+  const cells: Array<{ type: "item"; item: ThinkingItem } | { type: "quote"; quote: Quote; inv: boolean }> = [];
   rest.forEach((item, i) => {
     cells.push({ type: "item", item });
-    if (filter === "all" && (i === 0 || i === 4) && beliefs[i === 0 ? 0 : 1]) {
-      cells.push({ type: "belief", belief: beliefs[i === 0 ? 0 : 1], inv: i === 0 });
+    if (filter === "all" && (i === 0 || i === 4) && quotes[i === 0 ? 0 : 1]) {
+      cells.push({ type: "quote", quote: quotes[i === 0 ? 0 : 1], inv: i === 0 });
     }
   });
 
@@ -65,10 +69,7 @@ export function ThinkingGrid({
             <T en="Thinking" pt="Pensar" />
           </h1>
           <p className="muted m-0 text-base leading-normal">
-            <T
-              en={`${items.length} essays and thoughts on learning, progress and prosperity.`}
-              pt={`${items.length} ensaios e pensamentos sobre aprendizagem, progresso e prosperidade.`}
-            />
+            <T en={active.intro.en} pt={active.intro.pt} />
           </p>
         </div>
         <div role="group" aria-label="Filter by section" className="flex flex-wrap gap-2">
@@ -115,12 +116,10 @@ export function ThinkingGrid({
               <span className="muted small">{c.item.dateLabel}</span>
             </Link>
           ) : (
-            <div key={c.belief.id} className={`tile ${c.inv ? "tile--inv" : ""}`}>
-              <span className="label">
-                <T en="I believe" pt="Acredito" /> · {c.belief.domain}
-              </span>
-              <span className="title" style={{ lineHeight: 1.15 }}>{c.belief.thesis}</span>
-            </div>
+            <Link key={`q-${c.quote.href}`} href={c.quote.href} className={`tile ${c.inv ? "tile--inv" : ""}`}>
+              <span className="label">{c.quote.title}</span>
+              <span className="title title--sm" style={{ lineHeight: 1.3 }}>“{c.quote.text}”</span>
+            </Link>
           ),
         )}
       </div>

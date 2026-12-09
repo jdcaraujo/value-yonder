@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { FadeIn } from "@/components/fade-in";
-import { getGalleries } from "@/lib/content";
+import { T } from "@/components/t";
+import { getGalleries, getGallery } from "@/lib/content";
+import { formatDate } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -9,52 +10,92 @@ export const metadata = buildMetadata({
   path: "/seeing",
 });
 
-export default function SeeingPage() {
+export default async function SeeingPage() {
   const galleries = getGalleries();
+  const totalPhotos = galleries.reduce((n, g) => n + g.imageCount, 0);
+  const [first, ...others] = galleries;
+
+  // A strip of photos from every gallery, a few each, newest first.
+  const strip = (
+    await Promise.all(
+      galleries.map(async (g) => {
+        const full = await getGallery(g.slug);
+        return (full?.images ?? []).slice(1, 5).map((img) => ({ ...img, gallery: g.slug }));
+      }),
+    )
+  ).flat().slice(0, 12);
 
   return (
-    <div className="px-6 pt-28 pb-24 max-w-5xl mx-auto">
-      <FadeIn>
-        <p className="text-sm font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--color-cyan)" }}>
-          Seeing
-        </p>
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
-          Through glass
-        </h1>
-        <p className="text-neutral-400 text-lg max-w-xl mb-16">
-          Places, moments, and the light that made them worth keeping.
-        </p>
-      </FadeIn>
+    <div className="page">
+      <div className="bento bento--tall stagger">
+        <section className="tile tile--lg">
+          <h1 className="h1">
+            <T en="Seeing" pt="Ver" />
+          </h1>
+          <p className="muted m-0 text-base leading-normal">
+            <T
+              en={`Cities through glass: windows, reflections and vitrines. ${totalPhotos} photographs from ${galleries.length} places.`}
+              pt={`Cidades através do vidro: janelas, reflexos e montras. ${totalPhotos} fotografias de ${galleries.length} lugares.`}
+            />
+          </p>
+        </section>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {galleries.map((gallery, i) => (
-          <FadeIn key={gallery.slug} delay={i * 0.1}>
-            <Link href={`/seeing/${gallery.slug}`} className="group block">
-              <article className="rounded-3xl overflow-hidden border border-transparent hover:border-neutral-800 transition-all duration-300" style={{ background: "var(--color-card)" }}>
-                {/* Cover image */}
-                <div className="relative overflow-hidden aspect-[16/9]">
-                  <img
-                    src={gallery.coverImage}
-                    alt={gallery.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%)" }} />
-                  <span className="absolute bottom-3 right-3 text-xs text-neutral-400 bg-black/50 px-2 py-1 rounded-full">
-                    {gallery.imageCount} photos
-                  </span>
-                </div>
-                {/* Info */}
-                <div className="p-5">
-                  <h2 className="text-base font-semibold text-white group-hover:text-cyan-400 transition-colors mb-1">
-                    {gallery.title}
-                  </h2>
-                  <p className="text-sm text-neutral-500 line-clamp-2">{gallery.description}</p>
-                </div>
-              </article>
-            </Link>
-          </FadeIn>
+        {first && (
+          <Link href={`/seeing/${first.slug}`} className="tile tile--photo span-2 span-3 tall-2" style={{ minHeight: 496 }}>
+            <img src={first.coverImage} alt={first.title} className="kb" />
+            <span className="photo-caption glass" style={{ right: "auto", left: 24, bottom: 24, padding: "16px 24px" }}>
+              <span className="label">
+                {formatDate(first.date, { month: "short", year: "numeric" })} · <T en={`${first.imageCount} photos`} pt={`${first.imageCount} fotografias`} />
+              </span>
+              <span className="title title--lg">{first.title}</span>
+            </span>
+          </Link>
+        )}
+
+        <Link href="/lab" className="tile tile--inv">
+          <span className="label">
+            <T en="Lab idea" pt="Ideia do Lab" />
+          </span>
+          <span className="title">
+            <T en="A map of every place, pinned where the photo was taken." pt="Um mapa de cada lugar, marcado onde a fotografia foi tirada." />
+          </span>
+          <span className="small muted">
+            <T en="See the Lab ▸" pt="Ver o Lab ▸" />
+          </span>
+        </Link>
+
+        {others.map((g, i) => (
+          <Link
+            key={g.slug}
+            href={`/seeing/${g.slug}`}
+            // Pairs of galleries fill a row; an odd one out takes the whole row.
+            className={`tile tile--photo ${others.length % 2 && i === others.length - 1 ? "span-all" : "span-2"}`}
+            style={{ minHeight: 320 }}
+          >
+            <img src={g.coverImage} alt={g.title} className="kb" loading="lazy" />
+            <span className="photo-caption glass" style={{ right: "auto", left: 24, bottom: 24, padding: "16px 24px" }}>
+              <span className="label">
+                {formatDate(g.date, { month: "short", year: "numeric" })} · <T en={`${g.imageCount} photos`} pt={`${g.imageCount} fotografias`} />
+              </span>
+              <span className="title title--lg">{g.title}</span>
+            </span>
+          </Link>
         ))}
+
+        {strip.length > 0 && (
+          <section className="tile span-all" style={{ justifyContent: "flex-start" }}>
+            <h2 className="title m-0">
+              <T en="From the galleries" pt="Das galerias" />
+            </h2>
+            <div className="grid grid-cols-3 gap-2 md:grid-cols-6">
+              {strip.map((img) => (
+                <Link key={img.thumbSrc} href={`/seeing/${img.gallery}`} className="block overflow-hidden rounded-xl">
+                  <img src={img.thumbSrc} alt={img.alt} loading="lazy" className="aspect-square w-full object-cover transition-transform duration-300 hover:scale-105" />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

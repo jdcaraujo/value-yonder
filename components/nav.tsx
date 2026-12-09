@@ -2,112 +2,73 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LangToggle } from "@/components/lang-toggle";
+import { T } from "@/components/t";
 import { withBase } from "@/lib/base-path";
 
 const links = [
-  { label: "Essays", href: "/essays" },
-  { label: "Thoughts", href: "/thoughts" },
-  { label: "Seeing", href: "/seeing" },
-  { label: "Reading", href: "/reading" },
-  { label: "About", href: "/about" },
+  { href: "/", en: "Home", pt: "Início", match: (p: string) => p === "/" },
+  { href: "/thinking", en: "Thinking", pt: "Pensar", match: (p: string) => /^\/(thinking|essays|thoughts)(\/|$)/.test(p) },
+  { href: "/reading", en: "Reading", pt: "Ler", match: (p: string) => p.startsWith("/reading") },
+  { href: "/seeing", en: "Seeing", pt: "Ver", match: (p: string) => p.startsWith("/seeing") },
+  { href: "/lab", en: "Lab", pt: "Lab", match: (p: string) => p.startsWith("/lab") },
 ];
 
 export function Nav() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const raw = usePathname() || "/";
+  const pathname = raw.length > 1 ? raw.replace(/\/$/, "") : raw;
 
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-      style={{
-        background: scrolled ? "var(--nav-bg)" : "transparent",
-        backdropFilter: scrolled ? "blur(16px)" : "none",
-        WebkitBackdropFilter: scrolled ? "blur(16px)" : "none",
-        borderBottom: scrolled ? "1px solid var(--nav-border)" : "1px solid transparent",
-        boxShadow: scrolled ? "var(--nav-shadow)" : "none",
-      }}
-    >
-      <div
-        className="mx-auto max-w-5xl px-6 flex items-center justify-between transition-all duration-300"
-        style={{ paddingTop: scrolled ? "12px" : "20px", paddingBottom: scrolled ? "12px" : "20px" }}
-      >
-        {/* Logo */}
-        <Link href="/" className="flex items-center opacity-90 hover:opacity-100 transition-opacity">
-          <img src={withBase("/logo.svg")} alt="Value Yonder" style={{ height: scrolled ? "24px" : "30px", transition: "height 0.3s ease", filter: "var(--logo-filter)" }} />
+    <>
+      <header className="sticky top-4 z-50 mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-2 md:px-12">
+        <Link href="/" className="flex shrink-0 items-center" aria-label="Value Yonder — home">
+          <img src={withBase("/logo.svg")} alt="Value Yonder" style={{ height: 24, filter: "var(--logo-filter)" }} />
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-1">
-          {links.map((link) => {
-            const active = pathname === link.href || pathname?.startsWith(link.href + "/");
+        <nav aria-label="Main" className="glass hidden gap-1 rounded-full p-1 text-[15px] font-medium md:flex">
+          {links.map((l) => {
+            const active = l.match(pathname);
             return (
               <Link
-                key={link.href}
-                href={link.href}
-                className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
-                  active
-                    ? "text-white bg-[var(--surface-active)]"
-                    : "text-neutral-400 hover:text-white hover:bg-[var(--surface-hover)]"
-                }`}
+                key={l.href}
+                href={l.href}
+                aria-current={active ? "page" : undefined}
+                className="chip min-h-10 border-0 text-[15px]"
               >
-                {link.label}
+                <T en={l.en} pt={l.pt} />
               </Link>
             );
           })}
-          <ThemeToggle className="ml-1" />
         </nav>
 
-        {/* Mobile controls */}
-        <div className="md:hidden flex items-center gap-1">
-        <ThemeToggle />
-        <button
-          className="p-2 text-neutral-400 hover:text-white transition-colors"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-        >
-          <div className="w-5 flex flex-col gap-1">
-            <span className={`block h-px bg-current transition-all duration-200 ${open ? "rotate-45 translate-y-1.5" : ""}`} />
-            <span className={`block h-px bg-current transition-all duration-200 ${open ? "opacity-0" : ""}`} />
-            <span className={`block h-px bg-current transition-all duration-200 ${open ? "-rotate-45 -translate-y-1.5" : ""}`} />
-          </div>
-        </button>
+        <div className="flex items-center gap-2">
+          <LangToggle />
+          <ThemeToggle />
         </div>
-      </div>
+      </header>
 
-      {/* Mobile menu */}
-      {open && (
-        <div
-          className="md:hidden px-6 pb-4 flex flex-col gap-1"
-          style={{ background: "var(--nav-menu-bg)", borderBottom: "1px solid var(--nav-border)" }}
-        >
-          {links.map((link) => {
-            const active = pathname === link.href || pathname?.startsWith(link.href + "/");
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className={`px-3 py-2 text-sm rounded-lg transition-colors ${
-                  active
-                    ? "text-white bg-[var(--surface-active)]"
-                    : "text-neutral-400 hover:text-white hover:bg-[var(--surface-hover)]"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </div>
-      )}
-    </header>
+      {/* Phone: section bar pinned to the bottom of the screen */}
+      <nav
+        aria-label="Sections"
+        className="glass-ink fixed inset-x-4 bottom-4 z-50 flex justify-between rounded-full p-1 text-[13px] font-medium md:hidden"
+      >
+        {links.map((l) => {
+          const active = l.match(pathname);
+          return (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={active ? "page" : undefined}
+              className="rounded-full px-3 py-3"
+              // Fixed colours: the bar is dark glass in both themes.
+              style={active ? { background: "#fafaf9", color: "#18181b" } : { color: "#fafaf9" }}
+            >
+              <T en={l.en} pt={l.pt} />
+            </Link>
+          );
+        })}
+      </nav>
+    </>
   );
 }

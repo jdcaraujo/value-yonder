@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getGallery, getAllGallerySlugs, GalleryWithContent } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
-import { FadeIn } from "@/components/fade-in";
+import { T } from "@/components/t";
 import { GalleryViewer } from "@/components/gallery-viewer";
 
 
@@ -121,26 +121,30 @@ export default async function GalleryPage({ params }: Props) {
   ];
 
   return (
-    <div className="pt-28 pb-24">
+    <div className="page">
       {jsonLd.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
-      {/* Header */}
-      <div className="px-6 max-w-3xl mx-auto mb-14">
-        <Link href="/seeing" className="inline-flex items-center gap-2 text-sm mb-8 text-neutral-500 hover:text-cyan-400 transition-colors">
-          ← Seeing
-        </Link>
-        <FadeIn>
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-4" style={{ background: "var(--color-border)", color: "var(--color-cyan)" }}>
-            {new Date(data.date).getFullYear()}
-          </span>
-          <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-3">{data.title}</h1>
-          <p className="text-neutral-500 text-sm italic">{data.imageCount} photographs</p>
-        </FadeIn>
+
+      <div className="bento bento--tall stagger">
+        <section className="tile tile--lg">
+          <Link href="/seeing" className="btn self-start">
+            ← <T en="Seeing" pt="Ver" />
+          </Link>
+          <div className="flex flex-col gap-2">
+            <span className="label">
+              {new Date(data.date).getFullYear()} · <T en={`${data.imageCount} photographs`} pt={`${data.imageCount} fotografias`} />
+            </span>
+            <h1 className="h1">{data.title}</h1>
+          </div>
+        </section>
+        <div className="tile tile--photo span-2" style={{ minHeight: 320 }}>
+          <img src={data.coverImage} alt="" className="kb" />
+        </div>
       </div>
 
-      {/* Interleaved segments */}
-      <div className="px-6 max-w-3xl mx-auto">
+      {/* Interleaved text and photos; click a photo to open it full-screen */}
+      <div className="tile mx-auto w-full max-w-3xl px-6 py-8 md:px-12" style={{ justifyContent: "flex-start" }}>
         <GalleryViewer segments={segments} images={data.images} />
       </div>
     </div>

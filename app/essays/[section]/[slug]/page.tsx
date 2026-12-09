@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import { getEssay, getAllEssaySlugs, EssaySection, ESSAY_SECTIONS, stripAndExcerpt } from "@/lib/content";
+import { getEssay, getAllEssaySlugs, getEssaysBySlug, getSectionEssays, EssaySection, ESSAY_SECTIONS, stripAndExcerpt } from "@/lib/content";
+import { pickBelief } from "@/lib/site";
+import { ArticleLayout } from "@/components/article-layout";
 import { buildMetadata } from "@/lib/seo";
-import { RelatedEssays } from "@/components/related-essays";
 
 interface Props {
   params: Promise<{ section: string; slug: string }>;
@@ -57,57 +57,28 @@ export default async function EssayPage({ params }: Props) {
     },
   ];
 
+  const relatedEssays = essay.relatedEssays?.length
+    ? getEssaysBySlug(essay.relatedEssays)
+    : getSectionEssays(essay.section, essay.slug, 3);
+  const related = relatedEssays.map((e) => ({
+    href: `/essays/${e.section}/${e.slug}`,
+    label: ESSAY_SECTIONS.find((s) => s.slug === e.section)?.label || e.section,
+    title: e.title,
+    date: e.date,
+  }));
+
   return (
-    <div className="px-6 pt-28 pb-24 max-w-4xl mx-auto">
-      {jsonLd.map((schema, i) => (
-        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      ))}
-
-      {/* Back */}
-      <Link
-        href={`/essays/${section}`}
-        className="inline-flex items-center gap-2 text-sm mb-10 text-neutral-500 hover:text-cyan-400 transition-colors"
-      >
-        ← {sectionLabel}
-      </Link>
-
-      <article>
-      {/* Header */}
-      <header className="mb-10">
-        <span
-          className="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-4"
-          style={{ background: "var(--color-border)", color: "var(--color-cyan)" }}
-        >
-          {sectionLabel}
-        </span>
-        <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-4">
-          {essay.title}
-        </h1>
-        <div className="flex items-center gap-4 text-sm text-neutral-500">
-          {essay.date && (
-            <time dateTime={essay.date}>
-              {new Date(essay.date).toLocaleDateString("en-GB", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </time>
-          )}
-          <span>{essay.readingTime} min read</span>
-        </div>
-      </header>
-
-      {/* Divider */}
-      <div className="mb-10 h-px" style={{ background: "var(--color-border)" }} />
-
-      {/* Content */}
-      <div
-        className="prose"
-        dangerouslySetInnerHTML={{ __html: essay.contentHtml }}
-      />
-      </article>
-
-      <RelatedEssays current={essay} />
-    </div>
+    <ArticleLayout
+      back={{ href: "/thinking", en: "All essays", pt: "Todos os ensaios" }}
+      kicker={sectionLabel}
+      title={essay.title}
+      description={essay.description}
+      date={essay.date}
+      readingTime={essay.readingTime}
+      html={essay.contentHtml}
+      related={related}
+      belief={pickBelief(slug)}
+      jsonLd={jsonLd}
+    />
   );
 }

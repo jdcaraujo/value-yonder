@@ -30,6 +30,6 @@ Shopify acknowledges the value of data and metrics but prioritizes a balanced ap
 
 **Key Takeaways:**
 
-*      Metrics are tools, not goals in themselves.
-*      Don't let easily quantifiable data overshadow the importance of qualitative factors.
-*      Strive for a holistic understanding of your business, beyond just the numbers.
+*   Metrics are tools, not goals in themselves.
+*   Don't let easily quantifiable data overshadow the importance of qualitative factors.
+*   Strive for a holistic understanding of your business, beyond just the numbers.

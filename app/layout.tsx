@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import Link from "next/link";
+import { Inter, Newsreader, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
-import { SpaceBackground } from "@/components/space-background";
 import { Analytics } from "@/components/analytics";
+import { T } from "@/components/t";
+import { LiveClock } from "@/components/live-clock";
 import { withBase } from "@/lib/base-path";
 
 const inter = Inter({
@@ -17,6 +19,13 @@ const newsreader = Newsreader({
   variable: "--font-newsreader",
   display: "swap",
   style: ["normal", "italic"],
+});
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+  weight: ["400", "600"],
 });
 
 export const metadata: Metadata = {
@@ -46,13 +55,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0d0e17" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f8fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0f10" },
+    { media: "(prefers-color-scheme: light)", color: "#ecebe6" },
   ],
 };
 
-// Runs before paint to set the theme, avoiding a flash of the wrong colours.
-const themeInit = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
+// Runs before paint to set the theme and UI language (EN/PT), avoiding a flash
+// of the wrong colours or copy. Language: saved choice, else the browser's.
+const themeInit = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','dark');}try{var l=localStorage.getItem('lang');if(l!=='en'&&l!=='pt'){l=(navigator.language||'').toLowerCase().indexOf('pt')===0?'pt':'en';}d.setAttribute('data-lang',l);}catch(e){d.setAttribute('data-lang','en');}})();`;
 
 const jsonLdWebSite = {
   "@context": "https://schema.org",
@@ -77,7 +87,7 @@ const jsonLdPerson = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${newsreader.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${newsreader.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <body>
         <script
           // Runs synchronously as the first thing in <body>, before any content
@@ -94,32 +104,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdPerson) }}
         />
-        <SpaceBackground />
         <Nav />
-        <main>{children}</main>
-        <footer
-          className="mt-24 py-10 text-center text-xs text-neutral-500"
-          style={{ borderTop: "1px solid var(--color-border)" }}
-        >
-          <div className="flex items-center justify-center gap-5 mb-3">
-            <a
-              href="https://www.linkedin.com/in/danielaraujopt/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-400 transition-colors"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://x.com/JDanielAraujo"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-400 transition-colors"
-            >
-              X / Twitter
-            </a>
+        <main className="pt-4">{children}</main>
+        <footer className="page muted small" style={{ paddingBottom: 112 }}>
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
+            <span className="flex items-center gap-2">
+              <i className="live" aria-hidden="true" />
+              Portugal · <LiveClock />
+            </span>
+            <span>
+              <T
+                en="This site is itself an experiment — designed and built with AI."
+                pt="Este site é, ele próprio, uma experiência — desenhado e construído com IA."
+              />
+            </span>
+            <span className="flex items-center gap-4">
+              <Link href="/about" className="hover:underline"><T en="About" pt="Sobre" /></Link>
+              <a href="https://www.linkedin.com/in/danielaraujopt/" target="_blank" rel="noopener noreferrer" className="hover:underline">LinkedIn</a>
+              <a href="https://x.com/JDanielAraujo" target="_blank" rel="noopener noreferrer" className="hover:underline">X</a>
+            </span>
           </div>
-          © Daniel Araújo · Lisbon
         </footer>
         <Analytics />
       </body>

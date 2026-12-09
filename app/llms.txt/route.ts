@@ -26,7 +26,7 @@ export async function GET() {
 
 ## About
 
-Daniel Araújo is a Principal Product Manager with 15+ years of experience across Google, two startups (Attentive — conversational AI, Techstars Boulder; NovaWeb.pt), OutSystems, and Zendesk. Currently leading Admin Copilot at Zendesk — an AI assistant that helps support teams configure and manage their operations. Based in Lisbon, Portugal.
+Daniel Araújo is a Principal Product Manager with 15+ years of experience across Google, two startups (Attentive — conversational AI, Techstars Boulder; NovaWeb.pt), OutSystems, and Zendesk. Currently leading Admin Copilot at Zendesk — an AI assistant that helps support teams configure and manage their operations. Based in Portugal.
 
 No ML degree. Product-first, not engineering-first. Writes about what AI actually does for people, not what it theoretically could.
 

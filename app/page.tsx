@@ -27,19 +27,19 @@ export default async function HomePage() {
 
   return (
     <div className="page">
-      <div className="bento bento--tall stagger">
+      <div className="bento stagger">
         {/* Hero — Daniel's own words from the previous site */}
-        <section className="tile tile--lg span-2" style={{ gap: 32 }}>
-          <div className="flex flex-col gap-4">
+        <section className="tile tile--lg span-2" style={{ gap: 24 }}>
+          <div className="flex flex-col gap-2">
             <h1 className="h1">Daniel Araújo</h1>
             <p className="lead">
               <T
-                en="Former founder. Senior PM at Zendesk. Writing about what I’m learning."
-                pt="Ex-fundador. Senior PM na Zendesk. A escrever sobre o que vou aprendendo."
+                en="Former founder. Principal PM at Zendesk. Writing about what I’m learning."
+                pt="Ex-fundador. Principal PM na Zendesk. A escrever sobre o que vou aprendendo."
               />
             </p>
           </div>
-          <p className="m-0 max-w-[560px] text-base leading-relaxed">
+          <p className="m-0 max-w-[560px] text-base leading-normal">
             <T
               en="I’m most interested in the moment AI moves from automating tasks to orchestrating workflows — when it becomes an org design question, not a productivity one."
               pt="O que mais me interessa é o momento em que a IA passa de automatizar tarefas a orquestrar fluxos de trabalho — quando se torna uma questão de desenho organizacional, e não de produtividade."
@@ -93,8 +93,8 @@ export default async function HomePage() {
         {/* Lab */}
         <Link href="/reading#shelf" className="tile tile--inv">
           <span className="label">Lab · 01</span>
-          <span aria-hidden="true" className="flex h-16 items-end gap-1">
-            {[56, 48, 64, 52, 60].map((h, i) => (
+          <span aria-hidden="true" className="flex h-12 items-end gap-1">
+            {[42, 36, 48, 39, 45].map((h, i) => (
               <i
                 key={i}
                 className="bar rounded-sm"
@@ -134,7 +134,7 @@ export default async function HomePage() {
           <span className="label">
             <T en={`Books read in ${reading.lastFullYear}`} pt={`Livros lidos em ${reading.lastFullYear}`} />
           </span>
-          <span className="display">{reading.lastFullYearCount}</span>
+          <span className="h1">{reading.lastFullYearCount}</span>
           <span className="flex flex-col gap-2">
             <span aria-hidden="true" className="flex h-10 items-end gap-1">
               {chart.map((c, i) => (
@@ -158,7 +158,7 @@ export default async function HomePage() {
 
         {/* Rotating quotes from the essays (verbatim, data/quotes.json) */}
         {quotes.length > 0 && (
-          <Link href="/thinking" className="tile tile--lg span-2 relative overflow-hidden" style={{ minHeight: 240, display: "block" }}>
+          <Link href="/thinking" className="tile tile--lg span-2 relative overflow-hidden" style={{ minHeight: 200, display: "block" }}>
             {quotes.map((q, i) => (
               <span
                 key={q.href}
@@ -166,7 +166,7 @@ export default async function HomePage() {
                 style={{ ["--i" as string]: i === 0 ? 0 : quotes.length - i, inset: 32, background: "var(--color-card)" }}
               >
                 <span className="label">{q.title}</span>
-                <span className="title" style={{ lineHeight: 1.25 }}>“{q.text}”</span>
+                <span className="title title--sm" style={{ lineHeight: 1.3 }}>“{q.text}”</span>
               </span>
             ))}
           </Link>
@@ -174,7 +174,7 @@ export default async function HomePage() {
 
         {/* Second gallery */}
         {second && (
-          <Link href={`/seeing/${second.slug}`} className="tile tile--photo span-2">
+          <Link href={`/seeing/${second.slug}`} className="tile tile--photo span-2" style={{ minHeight: 200 }}>
             <img src={second.coverImage} alt={second.title} className="kb" loading="lazy" />
             <span className="photo-chip glass">
               <T en="Seeing" pt="Ver" /> · {second.title}

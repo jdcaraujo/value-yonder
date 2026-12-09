@@ -107,8 +107,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <Nav />
         <main className="pt-4">{children}</main>
-        <footer className="page muted small" style={{ paddingBottom: 112 }}>
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
+        {/* Bottom padding clears the phone's fixed nav bar; desktop keeps it tight so Home fits one screen. */}
+        <footer className="page muted small pb-28 md:pb-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <span className="flex items-center gap-2">
               <i className="live" aria-hidden="true" />
               Portugal · <LiveClock />

@@ -162,8 +162,8 @@ html:not([data-lang="pt"]) .l-pt { display: none; }
 
 @layer components {
 /* ─── Bento layout ─────────────────────────────────────────────────────── */
-.page { max-width: 1184px; margin: 0 auto; padding: 0 16px 48px; display: flex; flex-direction: column; gap: 16px; }
-@media (min-width: 768px) { .page { padding: 0 48px 48px; max-width: 1280px; } }
+.page { max-width: 1184px; margin: 0 auto; padding: 0 16px 24px; display: flex; flex-direction: column; gap: 16px; }
+@media (min-width: 768px) { .page { padding: 0 48px 24px; max-width: 1280px; } }
 
 .bento {
   display: grid;

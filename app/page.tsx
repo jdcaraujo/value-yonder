@@ -164,7 +164,7 @@ export default async function HomePage() {
               <span
                 key={q.href}
                 className={`xf ${i === 0 ? "xf--keep" : ""} flex flex-col justify-between gap-6`}
-                style={{ ["--i" as string]: i === 0 ? 0 : quotes.length - i, gridArea: "1 / 1", background: "var(--color-card)" }}
+                style={{ ["--i" as string]: i === 0 ? 0 : quotes.length - i, gridArea: "1 / 1" }}
               >
                 <span className="label">{q.title}</span>
                 <span className="title title--sm" style={{ lineHeight: 1.3 }}>“{q.text}”</span>

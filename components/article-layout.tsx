@@ -64,7 +64,7 @@ export function ArticleLayout({
           )}
         </aside>
 
-        <article className="tile min-w-0 flex-[999_1_560px] items-center px-6 py-12 md:px-12 md:py-16" style={{ justifyContent: "flex-start" }}>
+        <article className="tile min-w-0 flex-[999_1_560px] items-center px-6 py-12 md:px-12 md:py-16" style={{ justifyContent: "flex-start", background: "var(--color-card)" /* opaque: no stars behind reading text */ }}>
           <div className="flex w-full max-w-[680px] flex-col gap-8">
             <header className="flex flex-col gap-6 pb-8" style={{ borderBottom: "1px solid var(--color-border)" }}>
               <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium">

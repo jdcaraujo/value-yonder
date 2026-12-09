@@ -28,9 +28,14 @@ export default function ReadingPage() {
     <div className="page">
       <div className="bento stagger">
         <section className="tile tile--lg span-2">
-          <h1 className="h1">
-            <T en="Reading" pt="Ler" />
-          </h1>
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <h1 className="h1">
+              <T en="Reading" pt="Ler" />
+            </h1>
+            <a className="btn" href="https://app.thestorygraph.com/profile/danielaraujopt" target="_blank" rel="noopener noreferrer">
+              <T en="Follow on StoryGraph ↗" pt="Seguir no StoryGraph ↗" />
+            </a>
+          </div>
           <div className="flex flex-wrap gap-12">
             {stats.map((st) => (
               <span key={st.en} className="flex flex-col gap-1">

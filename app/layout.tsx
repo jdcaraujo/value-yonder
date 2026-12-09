@@ -82,6 +82,7 @@ const jsonLdPerson = {
   "sameAs": [
     "https://www.linkedin.com/in/danielaraujopt/",
     "https://x.com/JDanielAraujo",
+    "https://app.thestorygraph.com/profile/danielaraujopt",
   ],
 };
 
@@ -120,6 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </span>
             <span className="flex items-center gap-4">
               <Link href="/about" className="hover:underline"><T en="About" pt="Sobre" /></Link>
+              <a href="https://app.thestorygraph.com/profile/danielaraujopt" target="_blank" rel="noopener noreferrer" className="hover:underline">StoryGraph</a>
               <a href="https://www.linkedin.com/in/danielaraujopt/" target="_blank" rel="noopener noreferrer" className="hover:underline">LinkedIn</a>
               <a href="https://x.com/JDanielAraujo" target="_blank" rel="noopener noreferrer" className="hover:underline">X</a>
             </span>

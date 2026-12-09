@@ -39,7 +39,7 @@
   --link-hover:     #67e8f9;
 
   /* Glass */
-  --glass-bg:     rgba(26, 26, 28, 0.55);
+  --glass-bg:     rgba(26, 26, 28, 0.68);
   --glass-border: rgba(255, 255, 255, 0.10);
   --glass-hi:     rgba(255, 255, 255, 0.08);
   --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.30);
@@ -105,7 +105,7 @@
   --btn-primary-fg: #ffffff;
   --link-hover:     #0e7490;
 
-  --glass-bg:     rgba(255, 255, 255, 0.62);
+  --glass-bg:     rgba(255, 255, 255, 0.72);
   --glass-border: rgba(255, 255, 255, 0.60);
   --glass-hi:     rgba(255, 255, 255, 0.70);
   --glass-shadow: 0 8px 24px rgba(24, 24, 27, 0.08);

@@ -22,8 +22,9 @@ export function Nav() {
   return (
     <>
       <header className="sticky top-4 z-50 mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-2 md:px-12">
-        <Link href="/" className="flex shrink-0 items-center" aria-label="Value Yonder — home">
-          <img src={withBase("/logo.svg")} alt="Value Yonder" style={{ height: 24, filter: "var(--logo-filter)" }} />
+        {/* Every pinned element sits on glass, so content scrolling underneath never collides with it. */}
+        <Link href="/" className="glass flex h-12 shrink-0 items-center rounded-full px-5" aria-label="Value Yonder — home">
+          <img src={withBase("/logo.svg")} alt="Value Yonder" style={{ height: 22, filter: "var(--logo-filter)" }} />
         </Link>
 
         <nav aria-label="Main" className="glass hidden gap-1 rounded-full p-1 text-[15px] font-medium md:flex">

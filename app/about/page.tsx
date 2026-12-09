@@ -151,6 +151,7 @@ export default function AboutPage() {
             </a>
             <a className="btn" href="https://www.linkedin.com/in/danielaraujopt/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a className="btn" href="https://x.com/JDanielAraujo" target="_blank" rel="noopener noreferrer">X</a>
+            <a className="btn" href="https://app.thestorygraph.com/profile/danielaraujopt" target="_blank" rel="noopener noreferrer">StoryGraph</a>
           </div>
         </section>
       </div>

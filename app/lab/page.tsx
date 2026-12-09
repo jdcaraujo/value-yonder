@@ -52,7 +52,7 @@ function Card({ item, n }: { item: LabItem; n: number }) {
 export default function LabPage() {
   return (
     <div className="page">
-      <div className="bento bento--tall stagger">
+      <div className="bento stagger">
         <section className="tile tile--lg tile--inv span-2">
           <h1 className="h1">Lab</h1>
           <p className="lead max-w-[520px]" style={{ color: "inherit", opacity: 0.9 }}>

@@ -294,6 +294,7 @@ a.tile:hover .title { color: var(--link-hover); }
   margin: 48px 0 0;
   scroll-margin-top: 112px;
 }
+.prose > :first-child { margin-top: 0; }
 .prose h2 { font-size: 25px; }
 .prose h3 { font-size: 20px; }
 .prose p { margin-bottom: 0; }

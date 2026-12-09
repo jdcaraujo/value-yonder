@@ -156,14 +156,15 @@ export default async function HomePage() {
           </span>
         </Link>
 
-        {/* Rotating quotes from the essays (verbatim, data/quotes.json) */}
+        {/* Rotating quotes from the essays (verbatim, data/quotes.json). All quotes share one
+            grid cell, so the tile grows to fit the longest (no clipping on phones). */}
         {quotes.length > 0 && (
-          <Link href="/thinking" className="tile tile--lg span-2 relative overflow-hidden" style={{ minHeight: 200, display: "block" }}>
+          <Link href="/thinking" className="tile tile--lg span-2 overflow-hidden" style={{ minHeight: 200, display: "grid" }}>
             {quotes.map((q, i) => (
               <span
                 key={q.href}
-                className={`xf ${i === 0 ? "xf--keep" : ""} absolute flex flex-col justify-between gap-6`}
-                style={{ ["--i" as string]: i === 0 ? 0 : quotes.length - i, inset: 32, background: "var(--color-card)" }}
+                className={`xf ${i === 0 ? "xf--keep" : ""} flex flex-col justify-between gap-6`}
+                style={{ ["--i" as string]: i === 0 ? 0 : quotes.length - i, gridArea: "1 / 1", background: "var(--color-card)" }}
               >
                 <span className="label">{q.title}</span>
                 <span className="title title--sm" style={{ lineHeight: 1.3 }}>“{q.text}”</span>

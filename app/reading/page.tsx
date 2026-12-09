@@ -36,7 +36,7 @@ export default function ReadingPage() {
               <T en="Follow on StoryGraph ↗" pt="Seguir no StoryGraph ↗" />
             </a>
           </div>
-          <div className="flex flex-wrap gap-12">
+          <div className="flex flex-wrap gap-x-6 gap-y-4 md:gap-x-12">
             {stats.map((st) => (
               <span key={st.en} className="flex flex-col gap-1">
                 <span className="h1">{st.n}</span>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Inter, Newsreader, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
+import { SiteStars } from "@/components/site-stars";
 import { Analytics } from "@/components/analytics";
 import { T } from "@/components/t";
 import { LiveClock } from "@/components/live-clock";
@@ -105,6 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdPerson) }}
         />
+        <SiteStars />
         <Nav />
         <main className="pt-4">{children}</main>
         {/* Bottom padding clears the phone's fixed nav bar; desktop keeps it tight so Home fits one screen. */}

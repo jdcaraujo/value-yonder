@@ -25,7 +25,7 @@ interface Meteor {
 
 export function SpaceBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { theme } = useTheme();
+  const { theme, mounted } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -34,7 +34,8 @@ export function SpaceBackground() {
     if (!ctx) return;
 
     // Light mode has a plain background — no stars, no shooting stars.
-    if (theme === "light") {
+    // Wait for `mounted` so light-mode visitors never see a frame of the dark sky.
+    if (!mounted || theme === "light") {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       return;
     }
@@ -173,7 +174,7 @@ export function SpaceBackground() {
       cancelAnimationFrame(animationId);
       window.removeEventListener("resize", resize);
     };
-  }, [theme]);
+  }, [theme, mounted]);
 
   return (
     <canvas

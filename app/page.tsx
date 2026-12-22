@@ -36,8 +36,8 @@ export default async function HomePage() {
             <h1 className="h1">Daniel Araújo</h1>
             <p className="lead">
               <T
-                en="Former founder. Principal PM at Zendesk. Writing about what I’m learning."
-                pt="Ex-fundador. Principal PM na Zendesk. A escrever sobre o que vou aprendendo."
+                en="Former founder. Group PM at Zendesk. Writing about what I’m learning."
+                pt="Ex-fundador. Group PM na Zendesk. A escrever sobre o que vou aprendendo."
               />
             </p>
           </div>

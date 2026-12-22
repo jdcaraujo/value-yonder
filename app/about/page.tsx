@@ -5,7 +5,7 @@ import { EMAIL, MAILTO } from "@/lib/contact";
 
 export const metadata = buildMetadata({
   title: "About — Value Yonder",
-  description: "Principal PM specialising in AI, based in Portugal.",
+  description: "Group PM specialising in AI, based in Portugal.",
   path: "/about",
 });
 
@@ -14,7 +14,7 @@ type Bi = { en: string; pt: string };
 const timeline: { year: Bi; role: Bi; company: string; body: Bi }[] = [
   {
     year: { en: "Today", pt: "Hoje" },
-    role: { en: "Principal Product Manager", pt: "Principal Product Manager" },
+    role: { en: "Group Product Manager", pt: "Group Product Manager" },
     company: "Zendesk",
     body: {
       en: "Since March 2025. Leading Admin Copilot — an AI assistant that helps support teams configure and manage Zendesk without needing to become experts in it. The question I keep coming back to: when AI moves from answering questions to executing changes, does it still need a human in the loop — and if so, where exactly?",
@@ -69,8 +69,8 @@ export default function AboutPage() {
           {/* All About copy is Daniel's own, from the previous site. */}
           <h1 className="h1" style={{ maxWidth: 760 }}>
             <T
-              en="I’m a principal product manager specialising in AI, based in Portugal."
-              pt="Sou principal product manager especializado em IA, a viver em Portugal."
+              en="I’m a group product manager specialising in AI, based in Portugal."
+              pt="Sou group product manager especializado em IA, a viver em Portugal."
             />
           </h1>
           <div className="flex flex-col gap-4" style={{ maxWidth: 640 }}>

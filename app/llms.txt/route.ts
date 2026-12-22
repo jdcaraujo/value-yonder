@@ -22,11 +22,11 @@ export async function GET() {
 
   const body = `# Value Yonder — Daniel Araújo
 
-> Personal site of Daniel Araújo, Principal Product Manager at Zendesk specialising in AI product. Essays and thoughts on product strategy, org design, AI, and learning. Photography galleries from Lisbon, Israel, and San Francisco.
+> Personal site of Daniel Araújo, Group Product Manager at Zendesk specialising in AI product. Essays and thoughts on product strategy, org design, AI, and learning. Photography galleries from Lisbon, Israel, and San Francisco.
 
 ## About
 
-Daniel Araújo is a Principal Product Manager with 15+ years of experience across Google, two startups (Attentive — conversational AI, Techstars Boulder; NovaWeb.pt), OutSystems, and Zendesk. Currently leading Admin Copilot at Zendesk — an AI assistant that helps support teams configure and manage their operations. Based in Portugal.
+Daniel Araújo is a Group Product Manager with 15+ years of experience across Google, two startups (Attentive — conversational AI, Techstars Boulder; NovaWeb.pt), OutSystems, and Zendesk. Currently leading Admin Copilot at Zendesk — an AI assistant that helps support teams configure and manage their operations. Based in Portugal.
 
 No ML degree. Product-first, not engineering-first. Writes about what AI actually does for people, not what it theoretically could.
 

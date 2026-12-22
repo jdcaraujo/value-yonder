@@ -78,7 +78,7 @@ const jsonLdPerson = {
   "@type": "Person",
   "name": "Daniel Araújo",
   "url": "https://valueyonder.com",
-  "jobTitle": "Principal Product Manager",
+  "jobTitle": "Group Product Manager",
   "email": EMAIL,
   "knowsAbout": ["AI product management", "product strategy", "org design", "startups"],
   "sameAs": [

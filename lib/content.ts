@@ -69,7 +69,7 @@ export interface Book {
   review: string;
   format: string;
   isbn: string;
-  /** Essays that cite this book (added on /reading for the bookshelf panel). */
+  /** Essays that cite this book (added on /reading for the book panel). */
   essays?: { title: string; href: string }[];
 }
 

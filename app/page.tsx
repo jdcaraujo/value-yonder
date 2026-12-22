@@ -94,22 +94,16 @@ export default async function HomePage() {
         )}
 
         {/* Lab */}
-        <Link href="/reading#shelf" className="tile tile--inv">
+        <Link href="/lab/starfield" className="tile tile--inv">
           <span className="label">Lab · 01</span>
-          <span aria-hidden="true" className="flex h-12 items-end gap-1">
-            {[42, 36, 48, 39, 45].map((h, i) => (
-              <i
-                key={i}
-                className="bar rounded-sm"
-                style={{ width: [14, 10, 18, 12, 14][i], height: h, background: ["#7a2e22", "#c9a24a", "#24324a", "#e6dcc6", "#5c6b4a"][i], animationDelay: `${0.3 + i * 0.06}s` }}
-              />
+          <svg aria-hidden="true" viewBox="0 0 96 48" className="h-12 w-24" fill="currentColor">
+            {[[8, 34, 1.5], [22, 12, 2], [36, 28, 1], [50, 8, 1.5], [60, 38, 2], [76, 20, 1], [88, 36, 1.5]].map(([cx, cy, r]) => (
+              <circle key={cx} cx={cx} cy={cy} r={r} />
             ))}
-          </span>
+            <path d="M58 24 L84 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
           <span className="title">
-            <T en="3D Bookshelf" pt="Estante 3D" />
-          </span>
-          <span className="small muted">
-            <T en={`${reading.total} books ▸`} pt={`${reading.total} livros ▸`} />
+            <T en="Starfield" pt="Céu estrelado" />
           </span>
         </Link>
 

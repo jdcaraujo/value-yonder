@@ -2,6 +2,7 @@ import Link from "next/link";
 import { T } from "@/components/t";
 import type { Book } from "@/lib/content";
 import { bookColor } from "@/lib/site";
+import featured from "@/data/featured-books.json";
 
 /** "Play Bigger: How Pirates…" -> "Play Bigger" */
 export function shortTitle(title: string): string {
@@ -19,7 +20,7 @@ export function BookCover({ book, className = "h-24 w-16" }: { book: Book; class
 /** Essay page tile: the book the essay comes from, linking to it on /reading. */
 export function BookSourceTile({ book, className = "" }: { book: Book; className?: string }) {
   return (
-    <Link href="/reading#behind-the-essays" className={`tile ${className}`} style={{ justifyContent: "flex-start" }}>
+    <Link href={featured.includes(book.title) ? "/reading#behind-the-essays" : "/reading#shelf"} className={`tile ${className}`} style={{ justifyContent: "flex-start" }}>
       <span className="label">
         <T en="Source" pt="Fonte" />
       </span>

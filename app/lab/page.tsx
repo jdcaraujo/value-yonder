@@ -25,22 +25,6 @@ function Card({ item, n, wide }: { item: LabItem; n: number; wide?: boolean }) {
         <span>{String(n).padStart(2, "0")}</span>
         <span>{item.tech}</span>
       </span>
-      {item.id === "bookshelf" && (
-        <span aria-hidden="true" className="flex h-24 items-end gap-1" style={{ borderBottom: "8px solid #3b2c20" }}>
-          {[84, 72, 96, 78, 90, 70, 88, 80].map((h, i) => (
-            <i
-              key={i}
-              className="bar rounded-sm"
-              style={{
-                width: [20, 14, 26, 16, 20, 12, 22, 16][i],
-                height: h,
-                background: ["#7a2e22", "#c9a24a", "#24324a", "#e6dcc6", "#5c6b4a", "#a7552f", "#1f3b2d", "#7a2e22"][i],
-                animationDelay: `${0.2 + i * 0.05}s`,
-              }}
-            />
-          ))}
-        </span>
-      )}
       {item.id === "wine-radar" && (
         // A radar scope: rings, a sweep and a few blips.
         <svg aria-hidden="true" viewBox="0 0 96 96" className="h-24 w-24" fill="none" stroke="currentColor" style={{ color: "var(--color-muted)" }}>

@@ -51,7 +51,7 @@ FileStation API. If `.venv` is missing: `python3 -m venv .venv && .venv/bin/pip 
 | `/essays/[section]/[slug]` | Essay |
 | `/thoughts`, `/thoughts/[slug]` | Thoughts |
 | `/seeing`, `/seeing/[gallery]` | Photo galleries |
-| `/reading` | Reading log with a 3D bookshelf (`data/books.json`) |
+| `/reading` | Chosen books as large covers + searchable list of every book (`data/books.json`) |
 | `/lab`, `/lab/starfield` | AI experiments (list in `lib/site.ts` `LAB`); the old starfield background |
 | `/about` | About + career timeline |
 
@@ -70,8 +70,9 @@ The build also writes redirect stubs for legacy essay URLs.
 | `components/space-background.tsx` | Canvas starfield + shooting stars (only on `/lab/starfield` now) |
 | `components/nav.tsx` | Glass pill nav (desktop), glass bottom bar (phone; no Home, the logo goes there), EN/PT + theme toggles |
 | `components/theme-toggle.tsx` | Light/dark mode, follows the system by default |
-| `components/bookshelf.tsx` | 3D bookshelf on `/reading` |
-| `data/essay-books.json` | Essay slug → source book title (must match `books.json` exactly, or the build fails). Drives the "Source" tile on essays, "Behind the essays" on /reading and the bookshelf panel links. Only add books an essay names as its source |
+| `components/library.tsx` | `/reading`: chosen covers, searchable list, book panel |
+| `data/featured-books.json` | The chosen books, in order (exact `books.json` titles). After editing run `node scripts/save-covers.mjs`, then look at the new files in `public/covers/` (replace a bad cover by hand; existing files are kept) |
+| `data/essay-books.json` | Essay slug → source book title (must match `books.json` exactly, or the build fails). Drives the "Source" tile on essays, and the essay links on /reading. Only add books an essay names as its source |
 | `app/og/[section]/[file]/route.tsx` | Per-essay/thought share image (`/og/<section>/<slug>.png`); fonts in `assets/fonts/` |
 | `app/not-found.tsx` | 404 page (exported as `404.html`) |
 | `deploy_next.py` | Deploy to the NAS |

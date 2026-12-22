@@ -93,7 +93,6 @@ export interface LabItem {
 }
 
 export const LAB: LabItem[] = [
-  { id: "bookshelf", title: { en: "3D Bookshelf", pt: "Estante 3D" }, tech: "CSS 3D", href: "/reading#shelf" },
   { id: "starfield", title: { en: "Starfield", pt: "Céu estrelado" }, tech: "Canvas", href: "/lab/starfield" },
   { id: "kit", title: { en: "UI kit", pt: "Kit de interface" }, tech: "CSS", href: "/kit/", external: true },
   { id: "wine-radar", title: { en: "Wine Radar", pt: "Wine Radar" }, tech: "Django · HTMX", href: "https://radar.wine", offsite: true },

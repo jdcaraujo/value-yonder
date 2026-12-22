@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { T } from "@/components/t";
+import { Photo } from "@/components/photo";
 import { getGalleries, getGallery } from "@/lib/content";
 import { formatDate } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
@@ -42,7 +43,7 @@ export default async function SeeingPage() {
 
         {first && (
           <Link href={`/seeing/${first.slug}`} className="tile tile--photo span-2 span-3 tall-2" style={{ minHeight: 496 }}>
-            <img src={first.coverImage} alt={first.title} className="kb" />
+            <Photo src={first.coverImage} alt={first.title} className="kb" priority />
             <span className="photo-caption glass" style={{ right: "auto", left: 24, bottom: 24, padding: "16px 24px" }}>
               <span className="label">
                 {formatDate(first.date, { month: "short", year: "numeric" })} · <T en={`${first.imageCount} photos`} pt={`${first.imageCount} fotografias`} />
@@ -60,7 +61,7 @@ export default async function SeeingPage() {
             className={`tile tile--photo ${others.length % 2 && i === others.length - 1 ? "span-all" : "span-2"}`}
             style={{ minHeight: 320 }}
           >
-            <img src={g.coverImage} alt={g.title} className="kb" loading="lazy" />
+            <Photo src={g.coverImage} alt={g.title} className="kb" loading="lazy" />
             <span className="photo-caption glass" style={{ right: "auto", left: 24, bottom: 24, padding: "16px 24px" }}>
               <span className="label">
                 {formatDate(g.date, { month: "short", year: "numeric" })} · <T en={`${g.imageCount} photos`} pt={`${g.imageCount} fotografias`} />
@@ -78,7 +79,7 @@ export default async function SeeingPage() {
             <div className="grid grid-cols-3 gap-2 md:grid-cols-6">
               {strip.map((img) => (
                 <Link key={img.thumbSrc} href={`/seeing/${img.gallery}`} className="block overflow-hidden rounded-xl">
-                  <img src={img.thumbSrc} alt={img.alt} loading="lazy" className="aspect-square w-full object-cover transition-transform duration-300 hover:scale-105" />
+                  <Photo mini src={img.thumbSrc} alt={img.alt} loading="lazy" className="aspect-square w-full object-cover transition-transform duration-300 hover:scale-105" />
                 </Link>
               ))}
             </div>

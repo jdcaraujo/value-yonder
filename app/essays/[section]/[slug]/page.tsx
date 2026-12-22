@@ -79,6 +79,7 @@ export default async function EssayPage({ params }: Props) {
       related={related}
       jsonLd={jsonLd}
       book={getBookForEssay(slug)}
+      handwritten
     />
   );
 }

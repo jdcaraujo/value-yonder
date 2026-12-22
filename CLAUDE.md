@@ -63,10 +63,12 @@ The build also writes redirect stubs for legacy essay URLs.
 |------|---------|
 | `lib/content.ts` | All content reading (essays, thoughts, galleries, books) — extend it rather than duplicating logic |
 | `app/layout.tsx` | Root layout: nav, footer (live clock), theme + language pre-paint script |
+| `lib/contact.ts` | Contact email (`EMAIL`, `MAILTO`): home, About, essay ends and footer use it |
+| `components/photo.tsx` | Gallery photos at phone/grid sizes. After adding photos run `node scripts/make-photo-sizes.mjs` (makes `small/` and `mini/` from `thumb/`) |
 | `lib/site.ts` | Beliefs, reading stats, Lab list, teaser/heading helpers for the bento pages |
 | `components/t.tsx` | `<T en pt/>` bilingual text; `html[data-lang]` picks which shows (`lang-toggle.tsx`) |
 | `components/space-background.tsx` | Canvas starfield + shooting stars (only on `/lab/starfield` now) |
-| `components/nav.tsx` | Glass pill nav (desktop), glass bottom bar (phone), EN/PT + theme toggles |
+| `components/nav.tsx` | Glass pill nav (desktop), glass bottom bar (phone; no Home, the logo goes there), EN/PT + theme toggles |
 | `components/theme-toggle.tsx` | Light/dark mode, follows the system by default |
 | `components/bookshelf.tsx` | 3D bookshelf on `/reading` |
 | `data/essay-books.json` | Essay slug → source book title (must match `books.json` exactly, or the build fails). Drives the "Source" tile on essays, "Behind the essays" on /reading and the bookshelf panel links. Only add books an essay names as its source |

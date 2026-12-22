@@ -4,6 +4,7 @@ import { T } from "@/components/t";
 import { ReadingProgress } from "@/components/reading-progress";
 import { withHeadingIds, formatDate } from "@/lib/site";
 import { withBase } from "@/lib/base-path";
+import { MAILTO } from "@/lib/contact";
 import { BookSourceTile } from "@/components/book-source";
 import type { Book } from "@/lib/content";
 
@@ -29,6 +30,7 @@ export function ArticleLayout({
   related,
   jsonLd,
   book,
+  handwritten = false,
 }: {
   back: { href: string; en: string; pt: string };
   kicker: ReactNode;
@@ -41,6 +43,8 @@ export function ArticleLayout({
   jsonLd: object[];
   /** The book the essay comes from (data/essay-books.json). */
   book?: Book | null;
+  /** Shows the "written by hand, no AI" note at the end of the article. */
+  handwritten?: boolean;
 }) {
   const { html: body, toc } = withHeadingIds(html);
 
@@ -82,15 +86,27 @@ export function ArticleLayout({
                   <T en={`${readingTime} min read`} pt={`${readingTime} min de leitura`} />
                 </span>
               </div>
-              <h1 className="display">{title}</h1>
-              {description && <p className="lead" style={{ fontSize: 25, lineHeight: 1.35 }}>{description}</p>}
+              <h1 className="display" lang="en">{title}</h1>
+              {description && <p className="lead" lang="en" style={{ fontSize: 25, lineHeight: 1.35 }}>{description}</p>}
             </header>
 
-            <div className="prose" dangerouslySetInnerHTML={{ __html: body }} />
+            <div className="prose" lang="en" dangerouslySetInnerHTML={{ __html: body }} />
+
+            {handwritten && (
+              <p className="muted m-0 text-[15px] leading-normal">
+                <T
+                  en="I write these essays by hand, without any AI. AI is only used to build this site itself."
+                  pt="Escrevo estes ensaios à mão, sem qualquer IA. A IA só é usada para construir este site."
+                />
+              </p>
+            )}
 
             <footer className="flex flex-wrap items-center justify-between gap-4 pt-8" style={{ borderTop: "1px solid var(--color-border)" }}>
               <span className="muted text-[15px]">Daniel Araújo · Portugal</span>
               <span className="flex flex-wrap gap-2">
+                <a href={MAILTO} className="btn">
+                  <T en="Get in touch" pt="Fale comigo" />
+                </a>
                 <a href={withBase("/index.xml")} className="btn">
                   <T en="Follow via RSS" pt="Seguir por RSS" />
                 </a>

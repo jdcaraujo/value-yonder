@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getGallery, getAllGallerySlugs, GalleryWithContent } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { T } from "@/components/t";
+import { Photo } from "@/components/photo";
 import { GalleryViewer } from "@/components/gallery-viewer";
 
 
@@ -139,7 +140,7 @@ export default async function GalleryPage({ params }: Props) {
           </div>
         </section>
         <div className="tile tile--photo span-2" style={{ minHeight: 320 }}>
-          <img src={data.coverImage} alt="" className="kb" />
+          <Photo src={data.coverImage} alt="" className="kb" priority />
         </div>
       </div>
 

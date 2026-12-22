@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import { T } from "@/components/t";
 import { withBase } from "@/lib/base-path";
 
@@ -33,6 +33,25 @@ export interface Filter {
 
 const PAGE = 11;
 
+// The filter lives in the URL (?section=…&all=1), so Back from an essay restores it.
+const CHANGE = "vy-thinking-filter";
+const subscribe = (cb: () => void) => {
+  window.addEventListener(CHANGE, cb);
+  window.addEventListener("popstate", cb);
+  return () => {
+    window.removeEventListener(CHANGE, cb);
+    window.removeEventListener("popstate", cb);
+  };
+};
+function setQuery(section: string | null, all: boolean) {
+  const q = new URLSearchParams();
+  if (section) q.set("section", section);
+  if (all) q.set("all", "1");
+  const s = q.toString();
+  window.history.replaceState(null, "", window.location.pathname + (s ? `?${s}` : ""));
+  window.dispatchEvent(new Event(CHANGE));
+}
+
 export function ThinkingGrid({
   items,
   quotes,
@@ -44,8 +63,10 @@ export function ThinkingGrid({
   filters: Filter[];
   initial?: string;
 }) {
-  const [filter, setFilter] = useState(initial);
-  const [showAll, setShowAll] = useState(false);
+  const query = new URLSearchParams(useSyncExternalStore(subscribe, () => window.location.search, () => ""));
+  const wanted = query.get("section");
+  const filter = filters.some((f) => f.id === wanted) ? wanted! : initial;
+  const showAll = query.get("all") === "1";
 
   const filtered = filter === "all" ? items : items.filter((i) => i.group === filter);
   const visible = showAll ? filtered : filtered.slice(0, PAGE);
@@ -81,10 +102,7 @@ export function ThinkingGrid({
               type="button"
               className="chip"
               aria-pressed={filter === f.id}
-              onClick={() => {
-                setFilter(f.id);
-                setShowAll(false);
-              }}
+              onClick={() => setQuery(f.id === initial ? null : f.id, false)}
             >
               <T en={f.en} pt={f.pt} /> {f.count}
             </button>
@@ -98,7 +116,7 @@ export function ThinkingGrid({
 
       <div className="bento" key={filter}>
         {lead && (
-          <Link href={lead.href} className="tile tile--lg span-2 tall-2">
+          <Link href={lead.href} lang="en" className="tile tile--lg span-2 tall-2">
             <span className="label">
               <T en="Latest" pt="Mais recente" /> · {lead.groupLabel}
             </span>
@@ -116,13 +134,13 @@ export function ThinkingGrid({
         )}
         {cells.map((c) =>
           c.type === "item" ? (
-            <Link key={c.item.href} href={c.item.href} className="tile">
+            <Link key={c.item.href} href={c.item.href} lang="en" className="tile">
               <span className="label">{c.item.groupLabel}</span>
               <span className="title">{c.item.title}</span>
               <span className="muted small">{c.item.dateLabel}</span>
             </Link>
           ) : (
-            <Link key={`q-${c.quote.href}`} href={c.quote.href} className={`tile ${c.inv ? "tile--inv" : ""}`}>
+            <Link key={`q-${c.quote.href}`} href={c.quote.href} lang="en" className={`tile ${c.inv ? "tile--inv" : ""}`}>
               <span className="label">{c.quote.title}</span>
               <span className="title title--sm" style={{ lineHeight: 1.3 }}>“{c.quote.text}”</span>
             </Link>
@@ -132,7 +150,7 @@ export function ThinkingGrid({
 
       {!showAll && filtered.length > PAGE && (
         <div className="flex justify-center pt-4">
-          <button type="button" className="btn btn--card" onClick={() => setShowAll(true)}>
+          <button type="button" className="btn btn--card" onClick={() => setQuery(filter === initial ? null : filter, true)}>
             <T en={`Show ${filtered.length - PAGE} more`} pt={`Mostrar mais ${filtered.length - PAGE}`} />
           </button>
         </div>

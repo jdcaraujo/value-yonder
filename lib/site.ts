@@ -116,7 +116,8 @@ export function slugify(text: string): string {
 export function withHeadingIds(html: string): { html: string; toc: Array<{ id: string; text: string }> } {
   const toc: Array<{ id: string; text: string }> = [];
   const used = new Set<string>();
-  const out = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
+  // The page title is the only h1; a "# Heading" in the markdown becomes a section.
+  const out = html.replace(/<(\/?)h1>/g, "<$1h2>").replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
     const text = inner.replace(/<[^>]+>/g, "").trim();
     let id = slugify(text) || "section";
     while (used.has(id)) id += "-2";

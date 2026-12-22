@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FadeIn } from "@/components/fade-in";
+import { Portal } from "@/components/portal";
+import { useDialogFocus } from "@/components/use-dialog-focus";
 
 interface ImageData {
   src: string;
@@ -30,11 +32,12 @@ function Photo({
 }) {
   return (
     <figure
-      className="rounded-2xl overflow-hidden cursor-zoom-in"
+      className="rounded-2xl overflow-hidden"
       style={{ background: "var(--color-card)" }}
-      onClick={onClick}
     >
+      <button type="button" onClick={onClick} aria-label={`Open photo: ${img.alt}`} className="block w-full cursor-zoom-in p-0 focus-visible:-outline-offset-2">
       <picture>
+        <source media="(max-width: 767px)" srcSet={img.thumbSrc.replace("/thumb/", "/small/")} type="image/webp" />
         <source srcSet={img.thumbSrc} type="image/webp" />
         <img
           src={img.src}
@@ -43,6 +46,7 @@ function Photo({
           loading="lazy"
         />
       </picture>
+      </button>
       {img.caption && (
         <figcaption className="px-4 py-3 text-xs text-neutral-500 leading-relaxed italic">
           {img.caption}
@@ -77,7 +81,7 @@ function PhotoBlock({
     segment.layout === "trio" ? "grid-cols-3" : "grid-cols-2";
 
   return (
-    <div className={`grid ${cols} gap-3`}>
+    <div className={`grid items-start ${cols} gap-3`}>
       {entries.map(({ idx, img }) => (
         <Photo key={idx} img={img} onClick={() => onOpen(idx)} />
       ))}
@@ -88,6 +92,9 @@ function PhotoBlock({
 export function GalleryViewer({ segments, images }: Props) {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const lightbox = lightboxIdx !== null ? images[lightboxIdx] : null;
+
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(lightbox !== null, dialogRef);
 
   const close = useCallback(() => setLightboxIdx(null), []);
   const step = useCallback(
@@ -137,10 +144,13 @@ export function GalleryViewer({ segments, images }: Props) {
       </div>
 
       {/* Lightbox */}
+      <Portal>
       <AnimatePresence>
         {lightbox && (
           <motion.div
+            ref={dialogRef}
             role="dialog"
+            aria-label={lightbox.alt}
             aria-modal="true"
             className="fixed inset-0 z-[100] flex items-center justify-center cursor-zoom-out"
             style={{ background: "rgba(5, 6, 12, 0.96)" }}
@@ -177,14 +187,14 @@ export function GalleryViewer({ segments, images }: Props) {
 
             {/* Prev / next */}
             <button
-              className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 p-3 text-2xl text-neutral-500 hover:text-white transition-colors cursor-pointer"
+              className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 flex size-11 items-center justify-center text-3xl text-[#e4e4e7] hover:text-[#ffffff] transition-colors cursor-pointer"
               onClick={(e) => { e.stopPropagation(); step(-1); }}
               aria-label="Previous photo"
             >
               ‹
             </button>
             <button
-              className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 p-3 text-2xl text-neutral-500 hover:text-white transition-colors cursor-pointer"
+              className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 flex size-11 items-center justify-center text-3xl text-[#e4e4e7] hover:text-[#ffffff] transition-colors cursor-pointer"
               onClick={(e) => { e.stopPropagation(); step(1); }}
               aria-label="Next photo"
             >
@@ -193,8 +203,9 @@ export function GalleryViewer({ segments, images }: Props) {
 
             {/* Close hint */}
             <button
-              className="absolute top-5 right-5 text-neutral-500 hover:text-white transition-colors text-sm"
+              className="absolute top-3 right-3 flex size-11 items-center justify-center cursor-pointer text-[#e4e4e7] hover:text-[#ffffff] transition-colors text-xl"
               onClick={close}
+              data-autofocus
               aria-label="Close"
             >
               ✕
@@ -202,6 +213,7 @@ export function GalleryViewer({ segments, images }: Props) {
           </motion.div>
         )}
       </AnimatePresence>
+      </Portal>
     </>
   );
 }

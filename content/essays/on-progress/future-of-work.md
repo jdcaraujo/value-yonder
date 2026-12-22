@@ -8,13 +8,13 @@ draft = false
 
 * * *
 
-The future of work is frequently over simplified as a need to equip our workers with new skills. In fact, if we only consider this aspect, we leave out the opportunity to rethink the society in which we live and want to live, and find possibilities where the focus on more producitivity leads to *better* quality of life, not *less*.
+The future of work is frequently over simplified as a need to equip our workers with new skills. In fact, if we only consider this aspect, we leave out the opportunity to rethink the society in which we live and want to live, and find possibilities where the focus on more productivity leads to *better* quality of life, not *less*.
 
-This future implies giving people more options. It implies having leaderships applied by influence intead of authority. It implies that work is thought as a social elevator, not just safety nets for people. For this, governments should continuously tweak the labor market to make sure it remains fair and competitive. Many years ago, I believed that governments should play a passive role in how people work. At acompanies micro level, I still enthusiastically believe in this. However, at a macro level, we should, as a society, *think* of the types of companies we want, and give the markets the tools to build them (instead of having the governments build them themselves.)
+This future implies giving people more options. It implies having leaderships applied by influence instead of authority. It implies that work is thought as a social elevator, not just safety nets for people. For this, governments should continuously tweak the labor market to make sure it remains fair and competitive. Many years ago, I believed that governments should play a passive role in how people work. At a company micro level, I still enthusiastically believe in this. However, at a macro level, we should, as a society, *think* of the types of companies we want, and give the markets the tools to build them (instead of having the governments build them themselves.)
 
 #### So what are the trends for this new decade?
 
-Many companies are already testing a few initiatives: Microsoft Japan l[aunched a pilot with the team](https://www.cnbc.com/2019/11/04/microsoft-japan-4-day-work-week-experiment-sees-productivity-jump-40percent.html) working 4 days a week, which led to a 40% increase in productivity.
+Many companies are already testing a few initiatives: Microsoft Japan [launched a pilot with the team](https://www.cnbc.com/2019/11/04/microsoft-japan-4-day-work-week-experiment-sees-productivity-jump-40percent.html) working 4 days a week, which led to a 40% increase in productivity.
 
 Quality of life is in itself a strong enough reason to try to find new solutions for work, but competitiveness is also at stake. Any business today can hire quality resources for design, programming, marketing and even management positions around the world, often even remotely.
 

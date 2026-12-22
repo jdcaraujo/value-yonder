@@ -18,6 +18,7 @@ export function LangToggle({ className = "" }: { className?: string }) {
 
   const pick = (next: Lang) => {
     document.documentElement.setAttribute("data-lang", next);
+    document.documentElement.setAttribute("lang", next);
     try {
       localStorage.setItem("lang", next);
     } catch {
@@ -34,7 +35,7 @@ export function LangToggle({ className = "" }: { className?: string }) {
           type="button"
           onClick={() => pick(l)}
           aria-pressed={lang === l}
-          className="chip min-w-11 justify-center border-0 px-3 uppercase"
+          className="chip min-w-9 justify-center border-0 px-2 min-[400px]:min-w-11 min-[400px]:px-3 uppercase"
         >
           {l}
         </button>

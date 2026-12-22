@@ -1,10 +1,14 @@
 "use client";
 import Link from "next/link";
 import { T } from "@/components/t";
+import { Portal } from "@/components/portal";
+import { useDialogFocus } from "@/components/use-dialog-focus";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Book, BookYear } from "@/lib/content";
+
+const FORMAT_PT: Record<string, string> = { hardcover: "Capa dura", paperback: "Capa mole", digital: "Digital", audio: "Áudio" };
 
 /* Deterministic book-cloth palette (spine gradient: top → bottom). */
 const CLOTHS: [string, string][] = [
@@ -153,12 +157,12 @@ function BookDialog({
   const reduce = useReducedMotion();
   const { cloth } = useMemo(() => bookDims(book), [book]);
   const [imgFailed, setImgFailed] = useState(false);
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(true, dialogRef);
   const yr = readYear(book, year);
   const hasCover = !!book.cover && !imgFailed;
 
   useEffect(() => {
-    closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -205,6 +209,7 @@ function BookDialog({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
       onClick={onClose}
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={`${book.title} by ${book.author}`}
@@ -219,7 +224,7 @@ function BookDialog({
         onClick={(e) => e.stopPropagation()}
       >
         <button
-          ref={closeRef}
+          data-autofocus
           type="button"
           onClick={onClose}
           aria-label="Close"
@@ -254,19 +259,19 @@ function BookDialog({
             <dl className="text-sm text-neutral-500 space-y-2">
               {yr && (
                 <div className="flex gap-3">
-                  <dt className="uppercase tracking-wider w-20 shrink-0">Read</dt>
+                  <dt className="uppercase tracking-wider w-20 shrink-0"><T en="Read" pt="Lido" /></dt>
                   <dd className="text-neutral-300">{book.dateRead || yr}</dd>
                 </div>
               )}
               {book.format && (
                 <div className="flex gap-3">
-                  <dt className="uppercase tracking-wider w-20 shrink-0">Format</dt>
-                  <dd className="text-neutral-300 capitalize">{book.format}</dd>
+                  <dt className="uppercase tracking-wider w-20 shrink-0"><T en="Format" pt="Formato" /></dt>
+                  <dd className="text-neutral-300 "><T en={<span className="capitalize">{book.format}</span>} pt={FORMAT_PT[book.format] ?? book.format} /></dd>
                 </div>
               )}
               {book.tags?.length > 0 && (
                 <div className="flex gap-3">
-                  <dt className="uppercase tracking-wider w-20 shrink-0">Tags</dt>
+                  <dt className="uppercase tracking-wider w-20 shrink-0"><T en="Tags" pt="Etiquetas" /></dt>
                   <dd className="text-neutral-300">{book.tags.join(", ")}</dd>
                 </div>
               )}
@@ -300,13 +305,13 @@ function BookDialog({
 /* ─── Shelf (one year) ───────────────────────────────────────────────────── */
 
 function Shelf({ year, onOpen }: { year: BookYear; onOpen: (b: Book) => void }) {
-  const label = year.year === "Unknown" ? "Undated" : year.year;
+  const label = year.year === "Unknown" ? <T en="Undated" pt="Sem data" /> : year.year;
   return (
     <div>
       <div className="flex items-center gap-3 mb-1">
         <h2 className="text-lg font-semibold text-white">{label}</h2>
         <div className="flex-1 h-px" style={{ background: "var(--color-border)" }} />
-        <span className="text-xs text-neutral-500">{year.books.length} books</span>
+        <span className="text-xs text-neutral-500"><T en={`${year.books.length} ${year.books.length === 1 ? "book" : "books"}`} pt={`${year.books.length} ${year.books.length === 1 ? "livro" : "livros"}`} /></span>
       </div>
       <div className="shelf-scene">
         <div className="shelf-track">
@@ -343,6 +348,7 @@ export function Bookshelf({ years }: { years: BookYear[] }) {
         <Shelf key={year.year} year={year} onOpen={open(year.year)} />
       ))}
 
+      <Portal>
       <AnimatePresence>
         {selected && (
           <BookDialog
@@ -353,6 +359,7 @@ export function Bookshelf({ years }: { years: BookYear[] }) {
           />
         )}
       </AnimatePresence>
+      </Portal>
     </div>
   );
 }

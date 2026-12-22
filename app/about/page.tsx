@@ -1,6 +1,7 @@
 import { buildMetadata } from "@/lib/seo";
 import { T } from "@/components/t";
 import { LiveClock } from "@/components/live-clock";
+import { EMAIL, MAILTO } from "@/lib/contact";
 
 export const metadata = buildMetadata({
   title: "About — Value Yonder",
@@ -91,6 +92,10 @@ export default function AboutPage() {
                 pt="Este site é onde penso em voz alta — sobre estratégia, produto, desenho organizacional e, de vez em quando, o que aprendi da maneira mais difícil."
               />
             </p>
+            {/* Visible address, for visitors without a mail app set up. */}
+            <a className="inline-flex min-h-11 items-center self-start text-base font-semibold underline underline-offset-4" style={{ color: "var(--color-cyan)" }} href={MAILTO}>
+              {EMAIL}
+            </a>
           </div>
         </section>
 
@@ -149,8 +154,9 @@ export default function AboutPage() {
               pt="Se está a trabalhar nas questões de desenho organizacional que vêm com a IA — ou só quer trocar ideias — fale comigo."
             />
           </p>
+
           <div className="flex flex-wrap gap-2">
-            <a className="btn btn--primary" href="mailto:jdc.araujo@gmail.com">
+            <a className="btn btn--primary" href={MAILTO}>
               <T en="Get in touch" pt="Fale comigo" />
             </a>
             <a className="btn" href="https://www.linkedin.com/in/danielaraujopt/" target="_blank" rel="noopener noreferrer">LinkedIn</a>

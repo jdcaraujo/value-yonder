@@ -3,6 +3,8 @@ import { T } from "@/components/t";
 import { getAllEssays, getEssay, getGalleries, getGallery, ESSAY_SECTIONS } from "@/lib/content";
 import { getQuotes, getReadingStats, bookColor, formatDate, teaser } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
+import { MAILTO } from "@/lib/contact";
+import { Photo } from "@/components/photo";
 
 export const metadata = buildMetadata({
   title: "Value Yonder — Daniel Araújo",
@@ -51,9 +53,9 @@ export default async function HomePage() {
                 <T en="Read the latest essay" pt="Ler o último ensaio" />
               </Link>
             )}
-            <Link href="/about" className="btn">
-              <T en="About me" pt="Sobre mim" />
-            </Link>
+            <a href={MAILTO} className="btn">
+              <T en="Get in touch" pt="Fale comigo" />
+            </a>
           </div>
         </section>
 
@@ -61,8 +63,9 @@ export default async function HomePage() {
         {featured && (
           <Link href={`/seeing/${featured.slug}`} className="tile tile--photo tall-2" style={{ minHeight: 496 }}>
             {slides.map((img, i) => (
-              <img
+              <Photo
                 key={img.thumbSrc}
+                priority={i === 0}
                 src={img.thumbSrc}
                 alt={i === 0 ? featured.title : ""}
                 className={`xf kb ${i === 0 ? "xf--keep" : ""}`}
@@ -159,24 +162,25 @@ export default async function HomePage() {
         {/* Rotating quotes from the essays (verbatim, data/quotes.json). All quotes share one
             grid cell, so the tile grows to fit the longest (no clipping on phones). */}
         {quotes.length > 0 && (
-          <Link href="/thinking" className="tile tile--lg span-2 overflow-hidden" style={{ minHeight: 200, display: "grid" }}>
+          <div className="tile tile--lg xf-group relative span-2 overflow-hidden" style={{ minHeight: 200, display: "grid" }}>
             {quotes.map((q, i) => (
-              <span
+              <Link
                 key={q.href}
-                className={`xf ${i === 0 ? "xf--keep" : ""} flex flex-col justify-between gap-6`}
+                href={q.href}
+                className={`xf ${i === 0 ? "xf--keep" : ""} after:absolute after:inset-0 flex flex-col justify-between gap-6`}
                 style={{ ["--i" as string]: i === 0 ? 0 : quotes.length - i, gridArea: "1 / 1" }}
               >
                 <span className="label">{q.title}</span>
                 <span className="title title--sm" style={{ lineHeight: 1.3 }}>“{q.text}”</span>
-              </span>
+              </Link>
             ))}
-          </Link>
+          </div>
         )}
 
         {/* Second gallery */}
         {second && (
           <Link href={`/seeing/${second.slug}`} className="tile tile--photo span-2" style={{ minHeight: 200 }}>
-            <img src={second.coverImage} alt={second.title} className="kb" loading="lazy" />
+            <Photo src={second.coverImage} alt={second.title} className="kb" loading="lazy" />
             <span className="photo-chip glass">
               <T en="Seeing" pt="Ver" /> · {second.title}
             </span>

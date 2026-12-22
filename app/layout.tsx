@@ -8,6 +8,7 @@ import { Analytics } from "@/components/analytics";
 import { T } from "@/components/t";
 import { LiveClock } from "@/components/live-clock";
 import { withBase } from "@/lib/base-path";
+import { EMAIL, MAILTO } from "@/lib/contact";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -63,7 +64,7 @@ export const viewport: Viewport = {
 
 // Runs before paint to set the theme and UI language (EN/PT), avoiding a flash
 // of the wrong colours or copy. Language: saved choice, else the browser's.
-const themeInit = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','dark');}try{var l=localStorage.getItem('lang');if(l!=='en'&&l!=='pt'){l=(navigator.language||'').toLowerCase().indexOf('pt')===0?'pt':'en';}d.setAttribute('data-lang',l);}catch(e){d.setAttribute('data-lang','en');}})();`;
+const themeInit = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','dark');}try{var l=localStorage.getItem('lang');if(l!=='en'&&l!=='pt'){l=(navigator.language||'').toLowerCase().indexOf('pt')===0?'pt':'en';}d.setAttribute('data-lang',l);d.lang=l;}catch(e){d.setAttribute('data-lang','en');}})();`;
 
 const jsonLdWebSite = {
   "@context": "https://schema.org",
@@ -78,7 +79,7 @@ const jsonLdPerson = {
   "name": "Daniel Araújo",
   "url": "https://valueyonder.com",
   "jobTitle": "Principal Product Manager",
-  "email": "jdc.araujo@gmail.com",
+  "email": EMAIL,
   "knowsAbout": ["AI product management", "product strategy", "org design", "startups"],
   "sameAs": [
     "https://www.linkedin.com/in/danielaraujopt/",
@@ -116,7 +117,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <i className="live" aria-hidden="true" />
               Portugal · <LiveClock />
             </span>
-            <span className="flex items-center gap-4">
+            <span className="flex flex-wrap items-center gap-4">
+              <a href={MAILTO} className="hover:underline"><T en="Get in touch" pt="Fale comigo" /></a>
               <Link href="/about" className="hover:underline"><T en="About" pt="Sobre" /></Link>
               <a href="https://app.thestorygraph.com/profile/danielaraujopt" target="_blank" rel="noopener noreferrer" className="hover:underline">StoryGraph</a>
               <a href="https://www.linkedin.com/in/danielaraujopt/" target="_blank" rel="noopener noreferrer" className="hover:underline">LinkedIn</a>

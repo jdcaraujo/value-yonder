@@ -6,9 +6,8 @@ draft = false
 
 From Chan Kim and Renée Mauborgne (Blue Ocean Strategy)
 
-|     |     |     |
+| Five Dimensions of Strategy | Conventional Logic | Value Innovation Logic |
 | --- | --- | --- |
-| **Five Dimensions of Strategy** | **Conventional Logic** | **Value Innovation Logic** |
 | Industry assumptions | An industry’s conditions are given. | An industry’s condition can be shaped. |
 | Strategic focus | A company should build competitive advantages. | Competition is not a benchmark. A company should pursue a leap in value to dominate. |
 | Customers | A company should retain and expand its customer base through segmentation and customization, focus on what customer value. | A value innovator target the mass of buyers and willingly lets some existing customers go. It focuses on key commodities that customers value. |

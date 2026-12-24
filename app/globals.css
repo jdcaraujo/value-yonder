@@ -338,6 +338,18 @@ nav:not([data-pill]) .nav-tab--phone[data-on] { background: #fafaf9; }
 }
 .prose pre { background: var(--quote-bg); padding: 16px; border-radius: 12px; overflow-x: auto; }
 .prose pre code { background: transparent; padding: 0; }
+.prose .table-scroll { overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.prose th, .prose td {
+  min-width: 144px;
+  padding: 16px 16px 16px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+.prose th { color: var(--color-text); font-weight: 600; }
+/* Markdown tables always need a header row; hide it when it's blank */
+.prose thead:not(:has(th:not(:empty))) { display: none; }
 
 /* ─── Library (/reading) ──────────────────────────────────────────────── */
 .book-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }

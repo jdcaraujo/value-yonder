@@ -3,6 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import * as toml from "toml";
 import { remark } from "remark";
+import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
 import { withBase } from "./base-path";
 
@@ -106,8 +107,12 @@ function estimateReadingTime(content: string): number {
 }
 
 async function markdownToHtml(content: string): Promise<string> {
-  const processed = await remark().use(remarkHtml, { sanitize: false }).process(content);
-  return processed.toString();
+  const processed = await remark().use(remarkGfm).use(remarkHtml, { sanitize: false }).process(content);
+  // Wide tables scroll inside their own box on phones
+  return processed
+    .toString()
+    .replaceAll("<table>", '<div class="table-scroll" tabindex="0"><table>')
+    .replaceAll("</table>", "</table></div>");
 }
 
 // ─── Essays ───────────────────────────────────────────────────────────────────

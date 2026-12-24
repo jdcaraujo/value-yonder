@@ -11,7 +11,7 @@ Like management methods before it, innovation is turning from an art into a scie
 
 ## The wrong measures
 
-It is a mistake to measure innovation by the number of patents issued by a company or the extent to which new technologies are introduced. The most fritle area of innovation today can be found in management.
+It is a mistake to measure innovation by the number of patents issued by a company or the extent to which new technologies are introduced. The most fertile area of innovation today can be found in management.
 
 A lot of innovation is anti-Six Sigma. You want a lot of variance.
 

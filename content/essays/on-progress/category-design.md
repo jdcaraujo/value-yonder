@@ -12,7 +12,7 @@ Define: "D-day" a few months after your PoV is defined. On D-Day, you'll present
 
 ## 1) Category Blueprint: category architecture
 What do we expect the cat leader to deliver?  
-It's not a promise of what the company will do, buy a vision of the category.
+It's not a promise of what the company will do, but a vision of the category.
 
 ## 2) Product Taxonomy: Product description
 Reverse your features and pricing to fit the blueprint. Category leaders lead with language - rename generically. 

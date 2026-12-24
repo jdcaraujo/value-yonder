@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { T } from "@/components/t";
-import { getAllEssays, getEssay, getGalleries, getGallery, ESSAY_SECTIONS } from "@/lib/content";
+import { getAllEssays, getEssay, getGalleries, ESSAY_SECTIONS } from "@/lib/content";
 import { getQuotes, getReadingStats, bookColor, formatDate, teaser } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 import { MAILTO } from "@/lib/contact";
@@ -18,8 +18,6 @@ export default async function HomePage() {
   const latestSection = ESSAY_SECTIONS.find((s) => s.slug === latest?.section)?.label;
 
   const galleries = getGalleries();
-  const featured = galleries[0] ? await getGallery(galleries[0].slug) : null;
-  const slides = featured?.images.slice(0, 3) ?? [];
   const second = galleries[1];
 
   const quotes = getQuotes().slice(0, 3);
@@ -59,26 +57,32 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* Seeing: slow slideshow of the latest gallery */}
-        {featured && (
-          <Link href={`/seeing/${featured.slug}`} className="tile tile--photo tall-2" style={{ minHeight: 496 }}>
-            {slides.map((img, i) => (
-              <Photo
-                key={img.thumbSrc}
-                priority={i === 0}
-                src={img.thumbSrc}
-                alt={i === 0 ? featured.title : ""}
-                className={`xf kb ${i === 0 ? "xf--keep" : ""}`}
-                style={{ ["--i" as string]: slides.length - 1 - i, position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
-              />
+        {/* Seeing: slow slideshow, one slide per gallery (paused on hover/focus) */}
+        {galleries.length > 0 && (
+          <div className="tile tile--photo tall-2 xf-group" style={{ minHeight: 496 }}>
+            {galleries.map((g, i) => (
+              <Link
+                key={g.slug}
+                href={`/seeing/${g.slug}`}
+                className={`absolute inset-0 ${galleries.length > 1 ? "xf" : ""} ${i === 0 ? "xf--keep" : ""}`}
+                style={{
+                  ["--i" as string]: (galleries.length - i) % galleries.length,
+                  animationName: "xf-galleries",
+                  animationDuration: `${galleries.length * 6}s`,
+                }}
+              >
+                <Photo src={g.coverImage} alt="" className="kb absolute inset-0 h-full w-full object-cover" priority={i === 0} />
+                <span className="photo-caption glass">
+                  <span className="label">
+                    <T en="Seeing" pt="Ver" /> · {formatDate(g.date, { month: "short", year: "numeric" })}
+                  </span>
+                  <span className="title title--sm">{g.title}</span>
+                </span>
+              </Link>
             ))}
-            <span className="photo-caption glass">
-              <span className="label">
-                <T en="Seeing" pt="Ver" /> · {formatDate(featured.date, { month: "short", year: "numeric" })}
-              </span>
-              <span className="title title--sm">{featured.title}</span>
-            </span>
-          </Link>
+            {/* Like `xf` in globals.css, timed for however many galleries there are */}
+            <style>{`@keyframes xf-galleries { 0%, ${100 / galleries.length - 5}% { opacity: 1; visibility: visible; } ${100 / galleries.length}%, 95% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }`}</style>
+          </div>
         )}
 
         {/* Latest essay */}

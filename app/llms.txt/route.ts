@@ -22,7 +22,7 @@ export async function GET() {
 
   const body = `# Value Yonder — Daniel Araújo
 
-> Personal site of Daniel Araújo, Group Product Manager at Zendesk specialising in AI product. Essays and thoughts on product strategy, org design, AI, and learning. Photography galleries from Lisbon, Israel, and San Francisco.
+> Personal site of Daniel Araújo, Group Product Manager at Zendesk specialising in AI product. Essays and thoughts on product strategy, org design, AI, and learning. Photography galleries from Lisbon, Israel, San Francisco, and Peru.
 
 ## About
 
@@ -44,7 +44,7 @@ ${thoughts}
 
 ## Other sections
 
-- [Seeing](${SITE_URL}/seeing) — Photography galleries from Lisbon, Israel, and San Francisco
+- [Seeing](${SITE_URL}/seeing) — Photography galleries from Lisbon, Israel, San Francisco, and Peru
 - [Reading](${SITE_URL}/reading) — Books read with ratings and notes
 - [About](${SITE_URL}/about) — Background and career timeline
 

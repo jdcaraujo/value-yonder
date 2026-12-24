@@ -81,6 +81,21 @@ function getSegments(slug: string, data: GalleryWithContent): Segment[] {
     ];
   }
 
+  if (slug === "peru-through-glass") {
+    return [
+      ...(p.length > 0 ? [{ type: "text" as const, paragraphs: p }] : []),
+      { type: "photos", indices: [0, 1], layout: "pair" },
+      { type: "photos", indices: [2, 3], layout: "pair" },
+      { type: "photos", indices: [4, 5], layout: "pair" },
+      { type: "photos", indices: [6], layout: "single" },
+      { type: "photos", indices: [7, 8], layout: "pair" },
+      { type: "photos", indices: [9, 10], layout: "pair" },
+      { type: "photos", indices: [11], layout: "single" },
+      { type: "photos", indices: [12, 13], layout: "pair" },
+      { type: "photos", indices: [14], layout: "single" },
+    ];
+  }
+
   // Default: alternate text → photos evenly
   const segments: Segment[] = [];
   if (p.length > 0) segments.push({ type: "text", paragraphs: p });

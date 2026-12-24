@@ -62,13 +62,13 @@ The build also writes redirect stubs for legacy essay URLs.
 | File | Purpose |
 |------|---------|
 | `lib/content.ts` | All content reading (essays, thoughts, galleries, books) — extend it rather than duplicating logic |
-| `app/layout.tsx` | Root layout: nav, footer (live clock), theme + language pre-paint script |
+| `app/layout.tsx` | Root layout: nav, footer (live clock), theme pre-paint script |
 | `lib/contact.ts` | Contact email (`EMAIL`, `MAILTO`): home, About, essay ends and footer use it |
 | `components/photo.tsx` | Gallery photos at phone/grid sizes. After adding photos run `node scripts/make-photo-sizes.mjs` (makes `small/` and `mini/` from `thumb/`) |
 | `lib/site.ts` | Beliefs, reading stats, Lab list, teaser/heading helpers for the bento pages |
-| `components/t.tsx` | `<T en pt/>` bilingual text; `html[data-lang]` picks which shows (`lang-toggle.tsx`) |
+| `components/t.tsx` | `<T en pt/>` UI copy; renders English only (the site is all English). `pt` is optional and unused |
 | `components/space-background.tsx` | Canvas starfield + shooting stars (only on `/lab/starfield` now) |
-| `components/nav.tsx` | Glass pill nav (desktop), glass bottom bar (phone; no Home, the logo goes there), EN/PT + theme toggles |
+| `components/nav.tsx` | Glass pill nav (desktop), glass bottom bar (phone; no Home, the logo goes there), theme toggle |
 | `components/theme-toggle.tsx` | Light/dark mode, follows the system by default |
 | `components/library.tsx` | `/reading`: chosen covers, searchable list, book panel |
 | `data/featured-books.json` | The chosen books, in order (exact `books.json` titles). After editing run `node scripts/save-covers.mjs`, then look at the new files in `public/covers/` (replace a bad cover by hand; existing files are kept) |
@@ -82,7 +82,7 @@ The build also writes redirect stubs for legacy essay URLs.
 - **Bento Lab** (2026 redesign): pages are grids of tiles (`.bento`, `.tile`, `.span-2/.span-3/.tall-2/.span-all` in `app/globals.css`, inside `@layer components` so Tailwind utilities win). Don't name a class like a Tailwind utility (`row-2` clashed)
 - Light `#ecebe6` / dark `#0f0f10` backgrounds, white/near-black cards, cyan only on primary actions; Bricolage Grotesque titles, Inter body
 - Glass on the nav, photo captions and toggles; quiet CSS motion (stagger rise, Ken Burns, crossfade, live dot), all off under `prefers-reduced-motion`
-- UI copy is always EN + PT via `<T>`; location copy says only "Portugal"
+- The site is all English: no language switcher, and new UI copy needs no PT version (overrides the global EN + PT rule); location copy says only "Portugal"
 
 ## Conventions
 

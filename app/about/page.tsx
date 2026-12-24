@@ -35,8 +35,8 @@ const timeline: { year: Bi; role: Bi; company: string; body: Bi }[] = [
     role: { en: "Co-founder & CEO", pt: "Cofundador e CEO" },
     company: "Attentive",
     body: {
-      en: "Conversational AI assistant for enterprise teams. Raised €1.5M, Techstars Boulder, Top 10 B2B Startups in Europe (Wired, twice). Customers across 4 continents. Shut down in 2020 — not out of money, out of energy.",
-      pt: "Assistente de IA conversacional para equipas empresariais. Levantámos 1,5 M€, Techstars Boulder, Top 10 startups B2B da Europa (Wired, duas vezes). Clientes em 4 continentes. Fechou em 2020 — não por falta de dinheiro, mas de energia.",
+      en: "Conversational AI assistant for enterprise teams. Raised €1.5M, Techstars Boulder, Top 10 B2B Startups in Europe (Wired, twice). Customers across 4 continents.",
+      pt: "Assistente de IA conversacional para equipas empresariais. Levantámos 1,5 M€, Techstars Boulder, Top 10 startups B2B da Europa (Wired, duas vezes). Clientes em 4 continentes.",
     },
   },
   {

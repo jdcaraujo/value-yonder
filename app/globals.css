@@ -150,12 +150,6 @@ body {
   a { color: inherit; text-decoration: none; }
 }
 
-/* ─── Language (EN/PT) ────────────────────────────────────────────────────
-   UI copy is rendered in both languages; the pre-paint script in the root
-   layout sets <html data-lang> and these rules hide the other one. */
-html[data-lang="pt"] .l-en { display: none; }
-html:not([data-lang="pt"]) .l-pt { display: none; }
-
 @layer components {
 /* ─── Bento layout ─────────────────────────────────────────────────────── */
 .page { max-width: 1184px; margin: 0 auto; padding: 0 16px 24px; display: flex; flex-direction: column; gap: 16px; }

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { LangToggle } from "@/components/lang-toggle";
 import { T } from "@/components/t";
 import { withBase } from "@/lib/base-path";
 import { useSlidingPill } from "@/components/sliding-pill";
@@ -66,10 +65,7 @@ export function Nav() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <LangToggle />
-          <ThemeToggle />
-        </div>
+        <ThemeToggle />
       </header>
 
       {/* Phone: section bar pinned to the bottom of the screen */}

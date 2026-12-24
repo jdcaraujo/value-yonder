@@ -62,9 +62,8 @@ export const viewport: Viewport = {
   ],
 };
 
-// Runs before paint to set the theme and UI language (EN/PT), avoiding a flash
-// of the wrong colours or copy. Language: saved choice, else the browser's.
-const themeInit = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','dark');}try{var l=localStorage.getItem('lang');if(l!=='en'&&l!=='pt'){l=(navigator.language||'').toLowerCase().indexOf('pt')===0?'pt':'en';}d.setAttribute('data-lang',l);d.lang=l;}catch(e){d.setAttribute('data-lang','en');}})();`;
+// Runs before paint to set the theme, avoiding a flash of the wrong colours.
+const themeInit = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','dark');}})();`;
 
 const jsonLdWebSite = {
   "@context": "https://schema.org",

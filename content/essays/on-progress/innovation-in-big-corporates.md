@@ -30,7 +30,7 @@ Instead, innovators can ask: *“How much money would you give me without a busi
 
 Akin to venture capitalists, who usually have an “investment thesis” teams should have an “innovation thesis”, with their view of the world and areas of focus, instead of specific projects and budgets. With this thesis, you can move to get an executive sponsor, who will help you navigate across the organization and give you the resources to test and iterate. If this sounds a bit like internal politics, it is. There’s no way around it.
 
-Here’s on example from a credit card company where they used this framework to send regular updates to senior management. In a matrix, have these 4 boxes:
+Here’s one example from a credit card company where they used this framework to send regular updates to senior management. In a matrix, have these 4 boxes:
 
 |     |     |
 | --- | --- |

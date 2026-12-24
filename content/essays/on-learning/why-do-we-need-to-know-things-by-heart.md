@@ -9,7 +9,7 @@ I'm sure you have a horror story about your time at school when you were forced 
 
 So here am I, in an uphill battle to convince you that memorizing things can be very important in your life knowledge quest.
 
-For it, I want to talk about a concept of **mental scaffolding** (inspired by Neil Levy's external scaffolding, via https://www.goodreads.com/en/book/show/34507927).
+For it, I want to talk about a concept of **mental scaffolding** (inspired by Neil Levy's external scaffolding, via https://www.goodreads.com/en/book/show/34507927).  
 Over the course of the day, we stumble upon several bits of relevant insights — you can spot those when your brain does a "uh! that's interesting!". These insights accumulate and your brain slowly fades them away from your mind. It's like a house of fading cards.
 
 This happens simply because your brain needs to attach these insights onto something — a concept you already know, for example — for it to stick.

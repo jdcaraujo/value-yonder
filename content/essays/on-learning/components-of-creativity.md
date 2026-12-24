@@ -41,15 +41,15 @@ Studies have shown that intrinsic motivation enhances creativity and extrinsic r
 
 ## Key to individual creativity
 
-**Knowledge**: balance between breadth and depth of knowledge.
-**Thinking**: ability to create novel ideas by combining disparate ideas.
-**Personal motivation**: appropriate levels of intrinsic motivation.
-**Environment**: Non-controlling climate conducive to idea combination and re-combination.
+**Knowledge**: balance between breadth and depth of knowledge.  
+**Thinking**: ability to create novel ideas by combining disparate ideas.  
+**Personal motivation**: appropriate levels of intrinsic motivation.  
+**Environment**: Non-controlling climate conducive to idea combination and re-combination.  
 **Decision**: Explicit decision to be creative.
 
 ## Education of creativity
 
-Well structured problems: "How do you find the area of a parallelogram?" — there's only one correct answer.
+Well structured problems: "How do you find the area of a parallelogram?" — there's only one correct answer.  
 Ill-structured problems: "How do you succeed in a career of your choice?" — different arguments, ideas from different people.
 
 IQ-based academic intelligence is measured with well structured problems. Real world successful intelligence is the ability to solve ill-structured problems.

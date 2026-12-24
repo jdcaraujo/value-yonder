@@ -4,7 +4,7 @@ date = '2022-05-21T15:36:35Z'
 draft = false
 +++
 
-The author, who was working at Spotify pre-IPO, mentioned that after the IPO the "builders" will leave the company and the "farmers" will come it. Builders value flexibility, creativity and agility - attributes that are key to creating a company out of nothing. 
+The author, who was working at Spotify pre-IPO, mentioned that after the IPO the "builders" will leave the company and the "farmers" will come it. Builders value flexibility, creativity and agility - attributes that are key to creating a company out of nothing.  
 On the other hand, farmers are obsessed with process, predictability and frameworks.
 
 Builders prefer to focus on fewer, bigger problems. Farmers focus on solving more, smaller problems. 

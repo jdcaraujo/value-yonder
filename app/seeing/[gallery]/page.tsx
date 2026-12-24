@@ -137,7 +137,7 @@ export default async function GalleryPage({ params }: Props) {
   ];
 
   return (
-    <div className="page">
+    <div className="page page--wide">
       {jsonLd.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
@@ -154,13 +154,13 @@ export default async function GalleryPage({ params }: Props) {
             <h1 className="h1">{data.title}</h1>
           </div>
         </section>
-        <div className="tile tile--photo span-2" style={{ minHeight: 320 }}>
+        <div className="tile tile--photo span-2" style={{ minHeight: "clamp(320px, 36vh, 480px)" }}>
           <Photo src={data.coverImage} alt="" className="kb" priority />
         </div>
       </div>
 
       {/* Interleaved text and photos; click a photo to open it full-screen */}
-      <div className="tile mx-auto w-full max-w-3xl px-6 py-8 md:px-12" style={{ justifyContent: "flex-start" }}>
+      <div className="tile w-full px-6 py-8 md:px-12" style={{ justifyContent: "flex-start" }}>
         <GalleryViewer segments={segments} images={data.images} />
       </div>
     </div>

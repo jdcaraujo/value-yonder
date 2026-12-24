@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import sharp from "sharp";
 import matter from "gray-matter";
 import * as toml from "toml";
 import { remark } from "remark";
@@ -55,7 +56,7 @@ export interface Gallery {
 }
 
 export interface GalleryWithContent extends Gallery {
-  images: Array<{ src: string; thumbSrc: string; fullSrc: string; alt: string; caption: string }>;
+  images: Array<{ src: string; thumbSrc: string; fullSrc: string; alt: string; caption: string; width: number; height: number }>;
   intro: string;
   introParagraphs: string[];
 }
@@ -267,6 +268,13 @@ function stripHtmlAndShortcodes(content: string): string {
     .trim();
 }
 
+/** Pixel size of a photo's full version, so the page can size it before it loads. */
+async function fullSize(slug: string, fullSrc: string): Promise<{ width: number; height: number }> {
+  const file = path.join(process.cwd(), "public", "seeing", slug, "full", path.basename(fullSrc));
+  const { width, height } = await sharp(file).metadata();
+  return { width, height };
+}
+
 export function getGalleries(): Gallery[] {
   if (!fs.existsSync(SEEING_DIR)) return [];
   return fs.readdirSync(SEEING_DIR)
@@ -320,7 +328,7 @@ export async function getGallery(slug: string): Promise<GalleryWithContent | nul
     description: (data.description as string) || "",
     coverImage: withBase(`/seeing/${slug}/thumb/${coverStem}.webp`),
     imageCount: imageFiles.length,
-    images: finalImages,
+    images: await Promise.all(finalImages.map(async (img) => ({ ...img, ...(await fullSize(slug, img.fullSrc)) }))),
     intro: stripHtmlAndShortcodes(content),
     introParagraphs: stripHtmlAndShortcodes(content)
       .split(/\n\n+/)

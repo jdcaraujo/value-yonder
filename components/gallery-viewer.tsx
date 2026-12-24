@@ -12,6 +12,9 @@ interface ImageData {
   fullSrc: string;
   alt: string;
   caption: string;
+  /** Size of the full version, in pixels */
+  width: number;
+  height: number;
 }
 
 type PhotoSegment = { type: "photos"; indices: number[]; layout: "single" | "pair" | "grid" | "trio" };
@@ -25,9 +28,11 @@ interface Props {
 
 function Photo({
   img,
+  large = false,
   onClick,
 }: {
   img: ImageData;
+  large?: boolean;
   onClick: () => void;
 }) {
   return (
@@ -38,11 +43,14 @@ function Photo({
       <button type="button" onClick={onClick} aria-label={`Open photo: ${img.alt}`} className="block w-full cursor-zoom-in p-0 focus-visible:-outline-offset-2">
       <picture>
         <source media="(max-width: 767px)" srcSet={img.thumbSrc.replace("/thumb/", "/small/")} type="image/webp" />
+        {large && <source media="(min-width: 1280px)" srcSet={img.fullSrc} type="image/webp" />}
         <source srcSet={img.thumbSrc} type="image/webp" />
         <img
           src={img.src}
           alt={img.alt}
-          className="w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+          width={img.width}
+          height={img.height}
+          className="h-auto w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
           loading="lazy"
         />
       </picture>
@@ -69,22 +77,37 @@ function PhotoBlock({
     .map((idx) => ({ idx, img: images[idx] }))
     .filter((e) => Boolean(e.img));
 
-  if (segment.layout === "single") {
-    return (
-      <div className="max-w-3xl mx-auto">
-        <Photo img={entries[0].img} onClick={() => onOpen(entries[0].idx)} />
-      </div>
-    );
+  // Grids are split into rows of two; an odd photo joins the last row.
+  const rows: (typeof entries)[] = [];
+  if (segment.layout === "grid") {
+    for (let i = 0; i < entries.length; i += 2) rows.push(entries.slice(i, i + 2));
+    if (rows.length > 1 && rows[rows.length - 1].length === 1) rows[rows.length - 2].push(...rows.pop()!);
+  } else {
+    rows.push(entries);
   }
-
-  const cols =
-    segment.layout === "trio" ? "grid-cols-3" : "grid-cols-2";
+  const cols = segment.layout === "single" ? "grid-cols-1" : segment.layout === "trio" ? "grid-cols-3" : "grid-cols-2";
 
   return (
-    <div className={`grid items-start ${cols} gap-3`}>
-      {entries.map(({ idx, img }) => (
-        <Photo key={idx} img={img} onClick={() => onOpen(idx)} />
-      ))}
+    <div className="space-y-3">
+      {rows.map((row) => {
+        // From tablets up, widths follow each photo's shape so a row shares one height. The row is
+        // as wide as the page allows, but never taller than the window or bigger than the files.
+        const ratio = row.reduce((sum, { img }) => sum + img.width / img.height, 0);
+        const fileHeight = Math.min(...row.map(({ img }) => img.height));
+        return (
+          <div
+            key={row[0].idx}
+            className={`mx-auto grid items-start gap-3 md:flex ${cols}`}
+            style={{ maxWidth: `min(100%, ${Math.round(ratio * fileHeight)}px, ${(ratio * 80).toFixed(1)}vh)` }}
+          >
+            {row.map(({ idx, img }) => (
+              <div key={idx} className="min-w-0" style={{ flex: `${(img.width / img.height).toFixed(4)} 1 0%` }}>
+                <Photo large={row.length === 1} img={img} onClick={() => onOpen(idx)} />
+              </div>
+            ))}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -129,7 +152,7 @@ export function GalleryViewer({ segments, images }: Props) {
         {segments.map((seg, i) => (
           <FadeIn key={i} delay={0.05}>
             {seg.type === "text" ? (
-              <div className="space-y-4">
+              <div className="mx-auto max-w-3xl space-y-4">
                 {seg.paragraphs.map((para, j) => (
                   <p key={j} className="text-neutral-300 leading-relaxed text-base md:text-lg">
                     {para}

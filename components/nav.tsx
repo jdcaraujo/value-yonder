@@ -40,7 +40,7 @@ export function Nav() {
 
   return (
     <>
-      <header className="sticky top-4 z-50 mx-auto flex max-w-[1280px] items-center justify-between gap-2 px-4 py-2 min-[400px]:gap-4 md:px-12">
+      <header className="sticky top-4 z-50 mx-auto flex max-w-[var(--page-w,1280px)] items-center justify-between gap-2 px-4 py-2 min-[400px]:gap-4 md:px-12">
         {/* Every pinned element sits on glass, so content scrolling underneath never collides with it. */}
         <Link href="/" className="glass flex h-12 shrink-0 items-center rounded-full px-3 min-[400px]:px-5" aria-label="Value Yonder — home">
           <img src={withBase("/logo.svg")} alt="Value Yonder" className="h-[18px] min-[400px]:h-[22px]" style={{ filter: "var(--logo-filter)" }} />

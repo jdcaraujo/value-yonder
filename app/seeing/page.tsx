@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { T } from "@/components/t";
 import { Photo } from "@/components/photo";
+import { LensCaption } from "@/components/lens-caption";
 import { getGalleries, getGallery } from "@/lib/content";
 import { formatDate } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
@@ -44,12 +45,12 @@ export default async function SeeingPage() {
         {first && (
           <Link href={`/seeing/${first.slug}`} className="tile tile--photo span-2 span-3 tall-2" style={{ minHeight: 496 }}>
             <Photo src={first.coverImage} alt={first.title} className="kb" priority />
-            <span className="photo-caption glass" style={{ right: "auto", left: 24, bottom: 24, padding: "16px 24px" }}>
+            <LensCaption className="photo-caption--fit">
               <span className="label">
                 {formatDate(first.date, { month: "short", year: "numeric" })} · <T en={`${first.imageCount} photos`} pt={`${first.imageCount} fotografias`} />
               </span>
               <span className="title title--lg">{first.title}</span>
-            </span>
+            </LensCaption>
           </Link>
         )}
 
@@ -62,12 +63,12 @@ export default async function SeeingPage() {
             style={{ minHeight: 320 }}
           >
             <Photo src={g.coverImage} alt={g.title} className="kb" loading="lazy" />
-            <span className="photo-caption glass" style={{ right: "auto", left: 24, bottom: 24, padding: "16px 24px" }}>
+            <LensCaption className="photo-caption--fit">
               <span className="label">
                 {formatDate(g.date, { month: "short", year: "numeric" })} · <T en={`${g.imageCount} photos`} pt={`${g.imageCount} fotografias`} />
               </span>
               <span className="title title--lg">{g.title}</span>
-            </span>
+            </LensCaption>
           </Link>
         ))}
 

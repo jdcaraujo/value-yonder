@@ -5,6 +5,7 @@ import { getQuotes, getReadingStats, bookColor, formatDate, teaser } from "@/lib
 import { buildMetadata } from "@/lib/seo";
 import { MAILTO } from "@/lib/contact";
 import { Photo } from "@/components/photo";
+import { LensCaption } from "@/components/lens-caption";
 
 export const metadata = buildMetadata({
   title: "Value Yonder — Daniel Araújo",
@@ -72,12 +73,12 @@ export default async function HomePage() {
                 }}
               >
                 <Photo src={g.coverImage} alt="" className="kb absolute inset-0 h-full w-full object-cover" priority={i === 0} />
-                <span className="photo-caption glass">
+                <LensCaption>
                   <span className="label">
                     <T en="Seeing" pt="Ver" /> · {formatDate(g.date, { month: "short", year: "numeric" })}
                   </span>
                   <span className="title title--sm">{g.title}</span>
-                </span>
+                </LensCaption>
               </Link>
             ))}
             {/* Like `xf` in globals.css, timed for however many galleries there are */}
@@ -175,9 +176,9 @@ export default async function HomePage() {
         {second && (
           <Link href={`/seeing/${second.slug}`} className="tile tile--photo span-2" style={{ minHeight: 200 }}>
             <Photo src={second.coverImage} alt={second.title} className="kb" loading="lazy" />
-            <span className="photo-chip glass">
+            <LensCaption className="photo-caption--chip">
               <T en="Seeing" pt="Ver" /> · {second.title}
-            </span>
+            </LensCaption>
           </Link>
         )}
       </div>

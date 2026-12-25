@@ -46,9 +46,8 @@
 
   /* Glass */
   --glass-bg:     rgba(30, 30, 36, 0.42);
-  --glass-border: rgba(255, 255, 255, 0.16);
-  --glass-hi:     rgba(255, 255, 255, 0.22);
-  --glass-sheen:  rgba(255, 255, 255, 0.08);
+  --glass-rim:     rgba(255, 255, 255, 0.50);
+  --glass-rim-dim: rgba(255, 255, 255, 0.12);
   --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   --glass-ink-bg: rgba(24, 24, 27, 0.62);
 
@@ -109,9 +108,8 @@
   --link-hover:     #0e7490;
 
   --glass-bg:     rgba(255, 255, 255, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.90);
-  --glass-hi:     rgba(255, 255, 255, 1);
-  --glass-sheen:  rgba(255, 255, 255, 0.45);
+  --glass-rim:     rgba(255, 255, 255, 0.95);
+  --glass-rim-dim: rgba(255, 255, 255, 0.25);
   --glass-shadow: 0 12px 32px rgba(24, 24, 27, 0.12), 0 1px 3px rgba(24, 24, 27, 0.06);
 
   --surface-hover:  rgba(0, 0, 0, 0.05);
@@ -247,14 +245,38 @@ nav:not([data-pill]) .nav-tab--phone[data-on] { background: #fafaf9; }
   -webkit-backdrop-filter: blur(24px) saturate(200%);
   backdrop-filter: blur(24px) saturate(200%);
 }
-.glass { background: linear-gradient(180deg, var(--glass-sheen), transparent 60%), var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow); }
-.glass-ink { background: var(--glass-ink-bg); border: 1px solid rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 24px rgba(0,0,0,.2); color: #fafaf9; }
-.photo-caption { position: absolute; left: 16px; right: 16px; bottom: 16px; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px; color: var(--color-text); }
-.photo-caption .label { color: var(--color-text); opacity: .85; }
+.glass { position: relative; background: var(--glass-bg); border: 1px solid transparent; box-shadow: var(--glass-shadow); }
+.glass-ink { background: var(--glass-ink-bg); border: 1px solid transparent; box-shadow: 0 8px 24px rgba(0,0,0,.2); color: #fafaf9; }
+/* A 1px rim of light, brightest at the top left, on every pane. */
+.glass { --rim: var(--glass-rim); --rim-dim: var(--glass-rim-dim); }
+.glass-ink { --rim: rgba(255, 255, 255, .5); --rim-dim: rgba(255, 255, 255, .12); }
+.photo-caption { --rim: rgba(255, 255, 255, .95); --rim-dim: rgba(255, 255, 255, .2); }
+.glass::after, .glass-ink::after, .photo-caption::after {
+  content: ""; position: absolute; inset: -1px; padding: 1px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, var(--rim), var(--rim-dim) 35%, var(--rim-dim) 65%, var(--rim));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* Smoked glass with white text, the same in both themes. `--lens` (bends the photo at the edges) comes
+   from components/lens-caption.tsx, in browsers that can; the others get the plain blur. */
+.photo-caption {
+  position: absolute; left: 16px; right: 16px; bottom: 16px; border-radius: 24px; padding: 16px 24px;
+  display: flex; flex-direction: column; gap: 4px; color: #fff; background: rgba(12, 12, 16, .44);
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 0 10px rgba(255, 255, 255, .07);
+  -webkit-backdrop-filter: blur(12px) saturate(170%) brightness(.78);
+  backdrop-filter: blur(12px) saturate(170%) brightness(.78);
+}
+.photo-caption::after { inset: 0; }
+.photo-caption[data-lens] { backdrop-filter: var(--lens) saturate(170%) brightness(.78); }
+@media (prefers-reduced-transparency: reduce) { .photo-caption { background: rgba(12, 12, 16, .92); } }
+/* As wide as its text, with the same 24px inset on both sides when a long title wraps. */
+.photo-caption--fit { left: 24px; right: auto; bottom: 24px; max-width: calc(100% - 48px); padding: 16px 24px; text-wrap: balance; }
+.photo-caption .label { color: #fff; opacity: .92; }
+a.tile:hover .photo-caption .title { color: #fff; }
 .book-link { transition: background-color .15s ease; }
 .book-link:hover { background: var(--chip-border) !important; }
 .book-link__essay { color: var(--color-cyan); font-weight: 600; }
-.photo-chip { position: absolute; left: 16px; bottom: 16px; border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--color-text); }
+.photo-caption--chip { display: block; right: auto; max-width: calc(100% - 32px); border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 600; }
 
 /* ─── Magazine (/thinking) ─────────────────────────────────────────────── */
 /* Four levels, loudest first: cover, feature, story (rule + excerpt), contents row. */

@@ -3,10 +3,153 @@
     "year": "2026",
     "books": [
       {
+        "title": "Livro de Poemas",
+        "author": "António Lobo Antunes",
+        "cover": "https://covers.openlibrary.org/b/isbn/9789722089456-L.jpg",
+        "rating": 4,
+        "dateRead": "2026-11-16",
+        "tags": [],
+        "review": "",
+        "format": "hardcover",
+        "isbn": "9789722089456"
+      },
+      {
+        "title": "A Confissão de Lúcio",
+        "author": "Mário de Sá-Carneiro",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1384955094i/2223699.jpg",
+        "rating": 5,
+        "dateRead": "2026-11-16",
+        "tags": [],
+        "review": "",
+        "format": "paperback",
+        "isbn": "9789721027756"
+      },
+      {
+        "title": "Co-Existence: The Next Phase of AI - From the Bestselling Author of Co-Intelligence",
+        "author": "Ethan Mollick",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1780973897i/245786509.jpg",
+        "rating": 2,
+        "dateRead": "2026-11-14",
+        "tags": [],
+        "review": "",
+        "format": "digital",
+        "isbn": "9780753562376"
+      },
+      {
+        "title": "Thinking in Systems: A Primer",
+        "author": "Donella H. Meadows",
+        "cover": "https://covers.openlibrary.org/b/isbn/9781603580557-L.jpg",
+        "rating": 5,
+        "dateRead": "2026-11-09",
+        "tags": [],
+        "review": "",
+        "format": "paperback",
+        "isbn": "9781603580557"
+      },
+      {
+        "title": "The Long Ships",
+        "author": "Frans G. Bengtsson",
+        "cover": "https://covers.openlibrary.org/b/isbn/9781590173466-L.jpg",
+        "rating": 4,
+        "dateRead": "2026-10-26",
+        "tags": [],
+        "review": "",
+        "format": "paperback",
+        "isbn": "9781590173466"
+      },
+      {
+        "title": "Obras Completas de Mário-Henrique Leiria - Ficção",
+        "author": "Mário-Henrique Leiria",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1642694768i/35529792.jpg",
+        "rating": 4,
+        "dateRead": "2026-08-23",
+        "tags": [],
+        "review": "",
+        "format": "paperback",
+        "isbn": "9789899971523"
+      },
+      {
+        "title": "Livro da Dança",
+        "author": "Gonçalo M. Tavares",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1541468497i/42641566.jpg",
+        "rating": 3,
+        "dateRead": "2026-07-17",
+        "tags": [],
+        "review": "",
+        "format": "paperback",
+        "isbn": ""
+      },
+      {
+        "title": "Boom: Bubbles and the End of Stagnation",
+        "author": "Byrne Hobart",
+        "cover": "https://covers.openlibrary.org/b/isbn/1953953476-L.jpg",
+        "rating": 4,
+        "dateRead": "2026-07-11",
+        "tags": [],
+        "review": "",
+        "format": "digital",
+        "isbn": "1953953476"
+      },
+      {
+        "title": "The Science of Wine: From Vine to Glass",
+        "author": "Jamie Goode",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1381963771i/18668304.jpg",
+        "rating": null,
+        "dateRead": "2026-06-28",
+        "tags": [],
+        "review": "",
+        "format": "hardcover",
+        "isbn": "9780520276895"
+      },
+      {
+        "title": "Maintenance of Everything: Part One",
+        "author": "Stewart Brand",
+        "cover": "https://covers.openlibrary.org/b/isbn/9781953953490-L.jpg",
+        "rating": 5,
+        "dateRead": "2026-05-26",
+        "tags": [],
+        "review": "",
+        "format": "hardcover",
+        "isbn": "9781953953490"
+      },
+      {
+        "title": "A grande história da economia",
+        "author": "Philip Coggan",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1609026935i/56428018.jpg",
+        "rating": 3,
+        "dateRead": "2026-05-08",
+        "tags": [],
+        "review": "",
+        "format": "",
+        "isbn": "9789897245459"
+      },
+      {
+        "title": "Material World: A Substantial Story of Our Past and Future",
+        "author": "Ed Conway",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1679595196i/119305139.jpg",
+        "rating": 3,
+        "dateRead": "2026-04-13",
+        "tags": [],
+        "review": "",
+        "format": "digital",
+        "isbn": "9780753559185"
+      },
+      {
+        "title": "The Art of Doing Science and Engineering: Learning to Learn",
+        "author": "Richard Hamming",
+        "cover": "https://covers.openlibrary.org/b/isbn/9789056995010-L.jpg",
+        "rating": 3,
+        "dateRead": "2026-03-21",
+        "tags": [],
+        "review": "",
+        "format": "paperback",
+        "isbn": "9789056995010"
+      },
+      {
         "title": "American Originality: Essays on Poetry",
         "author": "Louise Glück",
         "cover": "https://books.google.com/books/content?id=KVxhDgAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-        "rating": 3,
+        "rating": 4,
         "dateRead": "2026-02-06",
         "tags": [],
         "review": "",
@@ -66,7 +209,7 @@
         "title": "Governar no Século XXI",
         "author": "António Costa Silva",
         "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1785860057i/256357380.jpg",
-        "rating": 2,
+        "rating": 3,
         "dateRead": "2025-12-11",
         "tags": [],
         "review": "",
@@ -77,7 +220,7 @@
         "title": "Que Filosofar é Aprender a Morrer",
         "author": "Michel de Montaigne",
         "cover": "https://books.google.com/books/content?id=fO4_DwAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-        "rating": 1,
+        "rating": 2,
         "dateRead": "2025-12-11",
         "tags": [],
         "review": "",
@@ -87,7 +230,7 @@
       {
         "title": "William Wordsworth: Selected Poems",
         "author": "William Wordsworth",
-        "cover": "https://covers.openlibrary.org/b/id/13147985-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1311643607i/770430.jpg",
         "rating": 2,
         "dateRead": "2025-11-18",
         "tags": [],
@@ -121,7 +264,7 @@
         "title": "The Empusium",
         "author": "Olga Tokarczuk",
         "cover": "https://books.google.com/books/content?id=kQSL0AEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-        "rating": 3,
+        "rating": 4,
         "dateRead": "2025-11-02",
         "tags": [],
         "review": "",
@@ -131,7 +274,7 @@
       {
         "title": "The Invention of Design",
         "author": "Maggie Gram",
-        "cover": "https://covers.openlibrary.org/b/id/11048715-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1748453661i/220175413.jpg",
         "rating": 2,
         "dateRead": "2025-10-25",
         "tags": [],
@@ -176,7 +319,7 @@
         "title": "Prufrock e Outras Observações",
         "author": "T.S. Eliot",
         "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1459913906i/29808067.jpg",
-        "rating": 2,
+        "rating": 3,
         "dateRead": "2025-09-17",
         "tags": [],
         "review": "",
@@ -198,7 +341,7 @@
         "title": "How to Listen to Jazz",
         "author": "Ted Gioia",
         "cover": "https://covers.openlibrary.org/b/id/14949062-M.jpg",
-        "rating": 3,
+        "rating": 4,
         "dateRead": "2025-09-07",
         "tags": [],
         "review": "",
@@ -231,7 +374,7 @@
         "title": "How the World Eats: A Global Food Philosophy",
         "author": "Julian Baggini",
         "cover": "https://books.google.com/books/content?id=08F50AEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-        "rating": 1,
+        "rating": 2,
         "dateRead": "2025-08-04",
         "tags": [],
         "review": "",
@@ -264,7 +407,7 @@
         "title": "World Builders: Technology and the New Geopolitics",
         "author": "Bruno Maçães",
         "cover": "https://books.google.com/books/content?id=40yO0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-        "rating": 2,
+        "rating": 3,
         "dateRead": "2025-07-28",
         "tags": [],
         "review": "",
@@ -286,7 +429,7 @@
         "title": "How to Feed the World: A Factful Guide",
         "author": "Vaclav Smil",
         "cover": "https://books.google.com/books/content?id=82DzEAAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-        "rating": 3,
+        "rating": 4,
         "dateRead": "2025-07-13",
         "tags": [],
         "review": "",
@@ -295,8 +438,8 @@
       },
       {
         "title": "Obra Poética Completa",
-        "author": "Filipe Abranches",
-        "cover": "",
+        "author": "Edgar Allan Poe",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1742047669i/229172249.jpg",
         "rating": 4,
         "dateRead": "2025-07-13",
         "tags": [],
@@ -341,7 +484,7 @@
         "title": "How Life Works: A User's Guide to the New Biology",
         "author": "Philip Ball",
         "cover": "https://books.google.com/books/content?id=BTfwzwEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-        "rating": 1,
+        "rating": 2,
         "dateRead": "2025-04-30",
         "tags": [],
         "review": "",
@@ -385,7 +528,7 @@
         "title": "Beyond Stoicism: A Guide to the Good Life with Stoics, Skeptics, Epicureans, and Other Ancient Philosophers",
         "author": "Massimo Pigliucci",
         "cover": "https://books.google.com/books/content?id=7eK10AEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-        "rating": 3,
+        "rating": 4,
         "dateRead": "2025-03-06",
         "tags": [],
         "review": "",
@@ -395,7 +538,7 @@
       {
         "title": "Across",
         "author": "Peter Handke",
-        "cover": "https://covers.openlibrary.org/b/id/12802833-M.jpg",
+        "cover": "https://covers.openlibrary.org/b/isbn/9780374527648-L.jpg",
         "rating": 1,
         "dateRead": "2025-02-23",
         "tags": [],
@@ -417,7 +560,7 @@
       {
         "title": "Alexandre O'Neill - Uma Biografia Literária",
         "author": "Maria Antonia Oliveira",
-        "cover": "https://books.google.com/books/content?id=HmUsAQAAMAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1547243223i/34830979.jpg",
         "rating": 3,
         "dateRead": "2025-02-05",
         "tags": [],
@@ -427,7 +570,7 @@
       },
       {
         "title": "O Cânone Ocidental",
-        "author": "Manuel Frias Martins",
+        "author": "Harold Bloom",
         "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1496829607i/12770382.jpg",
         "rating": 4,
         "dateRead": "2025-01-22",
@@ -467,7 +610,7 @@
         "title": "A Rebelião das Massas",
         "author": "José Ortega y Gasset",
         "cover": "https://books.google.com/books/content?id=iwJyEQAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-        "rating": 3,
+        "rating": 4,
         "dateRead": "2024-12-06",
         "tags": [],
         "review": "",
@@ -477,7 +620,7 @@
       {
         "title": "Adrenalina",
         "author": "Filipa Leal",
-        "cover": "https://covers.openlibrary.org/b/id/10524121-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1729091949i/220477546.jpg",
         "rating": 3,
         "dateRead": "2024-11-30",
         "tags": [],
@@ -511,7 +654,7 @@
         "title": "Breve História de Quase Tudo",
         "author": "Bill Bryson",
         "cover": "https://books.google.com/books/content?id=9nzoDwAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-        "rating": 3,
+        "rating": 4,
         "dateRead": "2024-11-01",
         "tags": [],
         "review": "",
@@ -521,7 +664,7 @@
       {
         "title": "Viagens",
         "author": "Olga Tokarczuk",
-        "cover": "https://covers.openlibrary.org/b/id/8499351-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1622459165i/44298771.jpg",
         "rating": 2,
         "dateRead": "2024-10-26",
         "tags": [],
@@ -533,7 +676,7 @@
         "title": "Alguém Falou sobre Nós",
         "author": "Irene Vallejo",
         "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1703507059i/204333857.jpg",
-        "rating": 2,
+        "rating": 3,
         "dateRead": "2024-10-23",
         "tags": [],
         "review": "",
@@ -587,7 +730,7 @@
       {
         "title": "The Picture of Dorian Gray",
         "author": "Oscar Wilde",
-        "cover": "https://covers.openlibrary.org/b/id/14314858-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1454087681i/489732.jpg",
         "rating": 4,
         "dateRead": "2024-08-07",
         "tags": [],
@@ -642,7 +785,7 @@
       {
         "title": "As Evidências",
         "author": "Jorge de Sena",
-        "cover": "",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1656186965i/61351250.jpg",
         "rating": 4,
         "dateRead": "2024-06-09",
         "tags": [],
@@ -664,7 +807,7 @@
       {
         "title": "Unquiet",
         "author": "Linn Ullmann",
-        "cover": "https://covers.openlibrary.org/b/id/418470-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1569289618i/45894053.jpg",
         "rating": 2,
         "dateRead": "2024-05-25",
         "tags": [],
@@ -867,7 +1010,7 @@
       {
         "title": "Invisible Cities",
         "author": "Italo Calvino",
-        "cover": "https://covers.openlibrary.org/b/id/10391260-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1763827551i/9809.jpg",
         "rating": 4,
         "dateRead": "2023-10-05",
         "tags": [],
@@ -944,7 +1087,7 @@
       {
         "title": "Manhã",
         "author": "Adília Lopes",
-        "cover": "https://covers.openlibrary.org/b/id/12370843-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1425025268i/25030678.jpg",
         "rating": 1,
         "dateRead": "2023-07-17",
         "tags": [],
@@ -966,17 +1109,17 @@
       {
         "title": "1",
         "author": "Gonçalo M. Tavares",
-        "cover": "https://covers.openlibrary.org/b/id/116833-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1330781820i/13509217.jpg",
         "rating": 4,
         "dateRead": "2023-07-11",
         "tags": [],
         "review": "",
         "format": "",
-        "isbn": ""
+        "isbn": "9789727088119"
       },
       {
         "title": "Ensaios Sobre Fotografia",
-        "author": "José Afonso Furtado",
+        "author": "Susan Sontag",
         "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1351108043i/16107618.jpg",
         "rating": 3,
         "dateRead": "2023-07-11",
@@ -988,7 +1131,7 @@
       {
         "title": "O Labirinto da Saudade",
         "author": "Eduardo Lourenço",
-        "cover": "https://covers.openlibrary.org/b/id/13970027-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1600267039i/36196252.jpg",
         "rating": 3,
         "dateRead": "2023-07-09",
         "tags": [],
@@ -999,7 +1142,7 @@
       {
         "title": "Contos do Gin-Tonic",
         "author": "Mário Henrique Leiria",
-        "cover": "https://books.google.com/books/content?id=D2QVAQAAMAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1682275693i/139182785.jpg",
         "rating": 3,
         "dateRead": "2023-07-03",
         "tags": [],
@@ -1142,7 +1285,7 @@
       {
         "title": "A Nebulosa",
         "author": "Pier Paolo Pasolini",
-        "cover": "https://covers.openlibrary.org/b/id/6543553-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1455234345i/29075042.jpg",
         "rating": 4,
         "dateRead": "2023-03-26",
         "tags": [],
@@ -1159,12 +1302,12 @@
         "tags": [],
         "review": "",
         "format": "paperback",
-        "isbn": ""
+        "isbn": "9780593133255"
       },
       {
         "title": "O Adeus às Armas",
         "author": "Ernest Hemingway",
-        "cover": "https://covers.openlibrary.org/b/id/14844167-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1475424852i/11514966.jpg",
         "rating": 4,
         "dateRead": "2023-03-05",
         "tags": [],
@@ -1225,7 +1368,7 @@
         "tags": [],
         "review": "",
         "format": "paperback",
-        "isbn": ""
+        "isbn": "9789896652326"
       },
       {
         "title": "Beloved",
@@ -1268,7 +1411,7 @@
       {
         "title": "A Sibila",
         "author": "Agustina Bessa-Luís",
-        "cover": "https://books.google.com/books/content?id=CA4TAQAAMAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1403098633i/3380429.jpg",
         "rating": 3,
         "dateRead": "2022-12-15",
         "tags": [],
@@ -1279,7 +1422,7 @@
       {
         "title": "Antologia Poética",
         "author": "Vinicius de Moraes",
-        "cover": "https://covers.openlibrary.org/b/id/4360803-M.jpg",
+        "cover": "https://covers.openlibrary.org/b/isbn/9788535914085-L.jpg",
         "rating": 4,
         "dateRead": "2022-12-05",
         "tags": [],
@@ -1300,8 +1443,8 @@
       },
       {
         "title": "Biblioteca",
-        "author": "Eduardo Lourenço",
-        "cover": "https://covers.openlibrary.org/b/id/10701377-M.jpg",
+        "author": "Pedro Mexia",
+        "cover": "/covers/biblioteca.webp",
         "rating": 2,
         "dateRead": "2022-11-16",
         "tags": [],
@@ -1345,7 +1488,7 @@
       {
         "title": "O Zen e a Arte da Escrita",
         "author": "Ray Bradbury",
-        "cover": "https://books.google.com/books/content?id=UmIJEAAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1454068548i/18664345.jpg",
         "rating": 3,
         "dateRead": "2022-10-22",
         "tags": [],
@@ -1388,8 +1531,8 @@
       },
       {
         "title": "O Grande Bazar Ferroviário",
-        "author": "José António Freitas e Silva",
-        "cover": "https://books.google.com/books/content?id=ZnuzCgAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "author": "Paul Theroux",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1551877900i/44290391.jpg",
         "rating": 2,
         "dateRead": "2022-09-16",
         "tags": [],
@@ -1421,7 +1564,7 @@
       },
       {
         "title": "Correios",
-        "author": "Gerald Locklin",
+        "author": "Charles Bukowski",
         "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1581034310i/9557060.jpg",
         "rating": 4,
         "dateRead": "2022-08-15",
@@ -1519,6 +1662,17 @@
         "isbn": "9781780748115"
       },
       {
+        "title": "Independent People",
+        "author": "Halldór Laxness",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1761925443i/243413212.jpg",
+        "rating": 4,
+        "dateRead": "2022-06-14",
+        "tags": [],
+        "review": "",
+        "format": "paperback",
+        "isbn": "9780099527121"
+      },
+      {
         "title": "The Journey of Humanity: The Origins of Wealth and Inequality",
         "author": "Oded Galor",
         "cover": "https://books.google.com/books/content?id=wqVPEAAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
@@ -1543,7 +1697,7 @@
       {
         "title": "The Flowers of Evil",
         "author": "Charles Baudelaire",
-        "cover": "https://covers.openlibrary.org/b/id/7622651-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1464302052i/30297900.jpg",
         "rating": 3,
         "dateRead": "2022-04-24",
         "tags": [],
@@ -1565,7 +1719,7 @@
       {
         "title": "Modos de ver",
         "author": "John Berger",
-        "cover": "https://covers.openlibrary.org/b/id/9442514-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1302017410i/353685.jpg",
         "rating": 2,
         "dateRead": "2022-04-22",
         "tags": [],
@@ -1587,7 +1741,7 @@
       {
         "title": "The Power of Geography",
         "author": "Tim Marshall",
-        "cover": "https://covers.openlibrary.org/b/id/4939414-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1776661635i/56696339.jpg",
         "rating": 4,
         "dateRead": "2022-04-11",
         "tags": [],
@@ -1615,7 +1769,7 @@
         "tags": [],
         "review": "",
         "format": "",
-        "isbn": ""
+        "isbn": "9789723707991"
       },
       {
         "title": "Coroa da terra",
@@ -1675,7 +1829,7 @@
       {
         "title": "Sinais de Fogo",
         "author": "Jorge de Sena",
-        "cover": "https://books.google.com/books/content?id=vpgtAQAAIAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1511728271i/9735043.jpg",
         "rating": 4,
         "dateRead": "2022-02-16",
         "tags": [],
@@ -1704,6 +1858,17 @@
         "review": "",
         "format": "paperback",
         "isbn": "9789896716578"
+      },
+      {
+        "title": "Antologia Poética",
+        "author": "Natália Correia",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1390150576i/20577342.jpg",
+        "rating": 2,
+        "dateRead": "2022-01-01",
+        "tags": [],
+        "review": "",
+        "format": "paperback",
+        "isbn": "9789722053280"
       }
     ]
   },
@@ -1713,7 +1878,7 @@
       {
         "title": "Ágora",
         "author": "Ana Luísa Amaral",
-        "cover": "https://covers.openlibrary.org/b/id/12917791-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1578401379i/48759474.jpg",
         "rating": 3,
         "dateRead": "2021-12-28",
         "tags": [],
@@ -1757,7 +1922,7 @@
       {
         "title": "Nome de Guerra",
         "author": "José de Almada Negreiros",
-        "cover": "https://covers.openlibrary.org/b/id/13150140-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1297280889i/7663856.jpg",
         "rating": 3,
         "dateRead": "2021-11-23",
         "tags": [],
@@ -1779,7 +1944,7 @@
       {
         "title": "POESIA DE JOÃO DE DEUS Livro + Cd-Audio",
         "author": "Unknown",
-        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1697994656i/6976556.jpg",
+        "cover": "",
         "rating": 2,
         "dateRead": "2021-11-18",
         "tags": [],
@@ -1801,7 +1966,7 @@
       {
         "title": "A Capital",
         "author": "Eça de Queirós",
-        "cover": "https://covers.openlibrary.org/b/id/8807242-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1432062624i/25565767.jpg",
         "rating": 3,
         "dateRead": "2021-10-28",
         "tags": [],
@@ -1822,8 +1987,8 @@
       },
       {
         "title": "A Queda",
-        "author": "José Terra",
-        "cover": "https://covers.openlibrary.org/b/id/5753421-M.jpg",
+        "author": "Albert Camus",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1446935657i/27568027.jpg",
         "rating": 3,
         "dateRead": "2021-10-12",
         "tags": [],
@@ -1900,7 +2065,7 @@
       {
         "title": "Leonardo Da Vinci",
         "author": "Walter Isaacson",
-        "cover": "https://covers.openlibrary.org/b/id/7139836-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1523543570i/34684622.jpg",
         "rating": 4,
         "dateRead": "2021-08-10",
         "tags": [],
@@ -1999,7 +2164,7 @@
       {
         "title": "Existência",
         "author": "Gastão Cruz",
-        "cover": "https://covers.openlibrary.org/b/id/13703701-M.jpg",
+        "cover": "/covers/existencia.webp",
         "rating": 2,
         "dateRead": "2021-06-07",
         "tags": [],
@@ -2043,7 +2208,7 @@
       {
         "title": "Gilgamesh",
         "author": "N.K. Sandars",
-        "cover": "https://covers.openlibrary.org/b/id/474300-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1425427941i/25065023.jpg",
         "rating": 4,
         "dateRead": "2021-04-03",
         "tags": [],
@@ -2054,7 +2219,7 @@
       {
         "title": "Lá Fora",
         "author": "Pedro Mexia",
-        "cover": "https://covers.openlibrary.org/b/id/3360208-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1573766161i/39785406.jpg",
         "rating": 3,
         "dateRead": "2021-04-01",
         "tags": [],
@@ -2109,7 +2274,7 @@
       {
         "title": "O Ano da Morte de Ricardo Reis",
         "author": "José Saramago",
-        "cover": "https://covers.openlibrary.org/b/id/8526270-M.jpg",
+        "cover": "/covers/o-ano-da-morte-de-ricardo-reis.webp",
         "rating": 4,
         "dateRead": "2021-02-11",
         "tags": [],
@@ -2175,7 +2340,7 @@
       {
         "title": "Dias e Dias",
         "author": "Adília Lopes",
-        "cover": "https://covers.openlibrary.org/b/id/10846172-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1602263185i/55608500.jpg",
         "rating": 4,
         "dateRead": "2021-01-01",
         "tags": [],
@@ -2279,7 +2444,7 @@
       {
         "title": "Humankind: A Hopeful History",
         "author": "Rutger Bregman",
-        "cover": "https://covers.openlibrary.org/b/id/11482298-M.jpg",
+        "cover": "https://covers.openlibrary.org/b/isbn/9780316418539-L.jpg",
         "rating": 3,
         "dateRead": "2020-10-05",
         "tags": [],
@@ -2356,7 +2521,7 @@
       {
         "title": "Flecha",
         "author": "Matilde Campilho",
-        "cover": "https://covers.openlibrary.org/b/id/13989951-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1593891114i/54389674.jpg",
         "rating": 4,
         "dateRead": "2020-08-02",
         "tags": [],
@@ -2367,7 +2532,7 @@
       {
         "title": "The World: A Brief Introduction",
         "author": "Richard Haass",
-        "cover": "https://covers.openlibrary.org/b/id/7479014-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1691336406i/52954717.jpg",
         "rating": 3,
         "dateRead": "2020-07-28",
         "tags": [],
@@ -2422,7 +2587,7 @@
       {
         "title": "Lisboa: O Que O Turista Deve Ver/What the Tourist Should See",
         "author": "Fernando Pessoa",
-        "cover": "https://books.google.com/books/content?id=EZ0vAQAAMAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1329496692i/11365036.jpg",
         "rating": 4,
         "dateRead": "2020-06-17",
         "tags": [],
@@ -2440,6 +2605,17 @@
         "review": "",
         "format": "digital",
         "isbn": "B07MFKQDJM"
+      },
+      {
+        "title": "SPQR: A History of Ancient Rome",
+        "author": "Mary Beard",
+        "cover": "https://covers.openlibrary.org/b/isbn/9781631492228-L.jpg",
+        "rating": 3,
+        "dateRead": "2020-05-01",
+        "tags": [],
+        "review": "",
+        "format": "paperback",
+        "isbn": "9781631492228"
       },
       {
         "title": "Estuário",
@@ -2592,7 +2768,7 @@
       {
         "title": "Utopia for Realists: And How We Can Get There",
         "author": "Rutger Bregman",
-        "cover": "https://covers.openlibrary.org/b/id/11482298-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1512047221i/36690518.jpg",
         "rating": 4,
         "dateRead": "2019-12-09",
         "tags": [],
@@ -2614,7 +2790,7 @@
       {
         "title": "To Explain the World: The Discovery of Modern Science",
         "author": "Steven Weinberg",
-        "cover": "https://books.google.com/books/content?id=0SCGoAEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1410766672i/22328555.jpg",
         "rating": 4,
         "dateRead": "2019-11-10",
         "tags": [],
@@ -2734,7 +2910,7 @@
       },
       {
         "title": "Serotonina",
-        "author": "Liucija Černiuvienė",
+        "author": "Michel Houellebecq",
         "cover": "https://covers.openlibrary.org/b/id/13776538-M.jpg",
         "rating": 4,
         "dateRead": "2019-08-11",
@@ -3164,7 +3340,7 @@
         "tags": [],
         "review": "",
         "format": "digital",
-        "isbn": ""
+        "isbn": "9780698177888"
       },
       {
         "title": "Food: A Cultural Culinary History",
@@ -3235,7 +3411,7 @@
       {
         "title": "The Little Prince",
         "author": "Antoine de Saint-Exupéry",
-        "cover": "https://covers.openlibrary.org/b/id/7605288-M.jpg",
+        "cover": "https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg",
         "rating": 5,
         "dateRead": "2018-01-17",
         "tags": [],
@@ -3268,7 +3444,7 @@
       {
         "title": "Artemis",
         "author": "Andy Weir",
-        "cover": "https://covers.openlibrary.org/b/id/10212689-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1776234222i/34928122.jpg",
         "rating": 4,
         "dateRead": "2018-01-01",
         "tags": [],
@@ -3295,7 +3471,7 @@
       {
         "title": "The Three-Body Problem",
         "author": "Cixin Liu",
-        "cover": "https://covers.openlibrary.org/b/id/7893958-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1438612655i/26030396.jpg",
         "rating": 4,
         "dateRead": "2017-12-14",
         "tags": [],
@@ -3998,7 +4174,7 @@
       {
         "title": "The Martian",
         "author": "Andy Weir",
-        "cover": "https://covers.openlibrary.org/b/id/9346537-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1413706054i/18007564.jpg",
         "rating": 5,
         "dateRead": "2015-11-09",
         "tags": [],
@@ -4064,7 +4240,7 @@
       {
         "title": "The Checklist Manifesto: How to Get Things Right",
         "author": "Atul Gawande",
-        "cover": "https://books.google.com/books/content?id=9T3yxD8UhKoC&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1647403235i/6667514.jpg",
         "rating": 1,
         "dateRead": "2015-05-27",
         "tags": [],
@@ -4300,7 +4476,7 @@
       {
         "title": "Het geheim van de behekste crypte",
         "author": "Eduardo Mendoza",
-        "cover": "https://covers.openlibrary.org/b/id/12787276-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1446246070i/112648.jpg",
         "rating": 3,
         "dateRead": "2014-08-29",
         "tags": [],
@@ -4475,7 +4651,7 @@
       {
         "title": "Capitães da Areia",
         "author": "Jorge Amado",
-        "cover": "https://covers.openlibrary.org/b/id/4178919-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1738270510i/723456.jpg",
         "rating": 5,
         "dateRead": "",
         "tags": [],
@@ -4508,7 +4684,7 @@
       {
         "title": "Creio Que Foi o Sorriso",
         "author": "Jorge-Reis Sá",
-        "cover": "",
+        "cover": "/covers/creio-que-foi-o-sorriso.webp",
         "rating": 4,
         "dateRead": "",
         "tags": [],
@@ -4629,7 +4805,7 @@
       {
         "title": "Gatecrash",
         "author": "Doug Beyer",
-        "cover": "https://covers.openlibrary.org/b/id/6857459-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1363716612i/16071978.jpg",
         "rating": 3,
         "dateRead": "",
         "tags": [],
@@ -4662,7 +4838,7 @@
       {
         "title": "Hard Times",
         "author": "Charles Dickens",
-        "cover": "https://covers.openlibrary.org/b/id/8236916-M.jpg",
+        "cover": "https://covers.openlibrary.org/b/isbn/9780321107213-L.jpg",
         "rating": 4,
         "dateRead": "",
         "tags": [],
@@ -4706,7 +4882,7 @@
       {
         "title": "How to Win Friends and Influence People",
         "author": "Dale Carnegie",
-        "cover": "https://covers.openlibrary.org/b/id/13314878-M.jpg",
+        "cover": "https://covers.openlibrary.org/b/isbn/9788190646604-L.jpg",
         "rating": 4,
         "dateRead": "",
         "tags": [],
@@ -4903,7 +5079,7 @@
       },
       {
         "title": "Poetry, Language, Thought",
-        "author": "Albert Hofstadter",
+        "author": "Martin Heidegger",
         "cover": "https://covers.openlibrary.org/b/id/39663-M.jpg",
         "rating": 1,
         "dateRead": "",
@@ -4969,7 +5145,7 @@
       },
       {
         "title": "Sartoriai",
-        "author": "Lilija Vanagienė",
+        "author": "William Faulkner",
         "cover": "https://books.google.com/books/content?id=MdR_PwAACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
         "rating": null,
         "dateRead": "",
@@ -5124,7 +5300,7 @@
       {
         "title": "The Element: How Finding Your Passion Changes Everything",
         "author": "Ken Robinson",
-        "cover": "https://books.google.com/books/content?id=fb2YEz-oeKoC&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1347351470i/4224060.jpg",
         "rating": 4,
         "dateRead": "",
         "tags": [],
@@ -5212,7 +5388,7 @@
       {
         "title": "The Lean Startup: How Today's Entrepreneurs Use Continuous Innovation to Create Radically Successful Businesses",
         "author": "Eric Ries",
-        "cover": "https://covers.openlibrary.org/b/id/13513762-M.jpg",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1629999184i/10127019.jpg",
         "rating": 5,
         "dateRead": "",
         "tags": [],
@@ -5300,7 +5476,7 @@
       {
         "title": "The Unbearable Lightness of Being",
         "author": "Milan Kundera",
-        "cover": "https://covers.openlibrary.org/b/id/7492771-M.jpg",
+        "cover": "https://covers.openlibrary.org/b/isbn/9780571224388-L.jpg",
         "rating": 5,
         "dateRead": "",
         "tags": [],
@@ -5420,8 +5596,8 @@
       },
       {
         "title": "Winning",
-        "author": "Suzy Welch",
-        "cover": "https://covers.openlibrary.org/b/id/13314878-M.jpg",
+        "author": "Jack Welch",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1366775828i/866222.jpg",
         "rating": 4,
         "dateRead": "",
         "tags": [],
@@ -5439,6 +5615,17 @@
         "review": "",
         "format": "digital",
         "isbn": ""
+      },
+      {
+        "title": "Arte de música",
+        "author": "Jorge de Sena",
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1726448114i/219212915.jpg",
+        "rating": 3,
+        "dateRead": "",
+        "tags": [],
+        "review": "",
+        "format": "",
+        "isbn": "9789723723960"
       }
     ]
   }

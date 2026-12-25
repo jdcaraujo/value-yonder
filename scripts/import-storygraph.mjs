@@ -46,7 +46,8 @@ function parseCsv(text) {
 const norm = (s) =>
   (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 const mainTitle = (t) => norm((t || "").split(/\s*[:(–—]\s*/)[0]);
-const surname = (a) => norm((a || "").split(",")[0]).split(" ").pop() || "";
+// "Various authors" (StoryGraph) and "Various" are the same author.
+const surname = (a) => norm((a || "").split(",")[0]).replace(/^various authors$/, "various").split(" ").pop() || "";
 const key = (title, author) => `${mainTitle(title)}|${surname(author)}`;
 const isbnOf = (s) => {
   const d = (s || "").replace(/[^0-9X]/gi, "");
@@ -80,7 +81,9 @@ for (const r of rows) {
   const stars = parseFloat(r["Star Rating"]);
   const rating = Number.isFinite(stars) ? Math.round(stars) : null;
 
-  const existing = (isbn && byIsbn.get(isbn)) || byKey.get(key(title, author));
+  // StoryGraph sometimes lists a translator or editor first, so try every author.
+  const authors = (r.Authors || "").split(",");
+  const existing = (isbn && byIsbn.get(isbn)) || authors.map((a) => byKey.get(key(title, a))).find(Boolean);
   if (existing) {
     if (rating !== null && existing.rating !== rating) { existing.rating = rating; updated++; }
     if (dateRead && existing.dateRead !== dateRead) { existing.dateRead = dateRead; updated++; }

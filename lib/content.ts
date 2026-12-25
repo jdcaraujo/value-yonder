@@ -348,6 +348,8 @@ export function getBooks(): BookYear[] {
   const filePath = path.join(DATA_DIR, "books.json");
   if (!fs.existsSync(filePath)) return [];
   const raw = JSON.parse(fs.readFileSync(filePath, "utf-8")) as BookYear[];
+  // A cover is a remote URL, or a local file in public/covers/ ("/covers/x.webp").
+  for (const b of raw.flatMap((y) => y.books)) if (b.cover?.startsWith("/")) b.cover = withBase(b.cover);
   return raw.sort((a, b) => Number(b.year) - Number(a.year));
 }
 

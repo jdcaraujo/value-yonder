@@ -81,11 +81,12 @@ export function bookColor(title: string): string {
 
 // ─── Lab ──────────────────────────────────────────────────────────────────────
 
-// Real, shipped experiments only. Titles and tech are facts; no invented blurbs.
+// Real, shipped experiments only. Descriptions: one or two plain sentences, facts or Daniel's own words.
 export interface LabItem {
   id: string;
   title: { en: string; pt: string };
   tech: string;
+  description: string;
   href: string;
   /** Another site: opens in a new tab. */
   offsite?: boolean;
@@ -94,9 +95,9 @@ export interface LabItem {
 }
 
 export const LAB: LabItem[] = [
-  { id: "wine-radar", title: { en: "Wine Radar", pt: "Wine Radar" }, tech: "Django · HTMX", href: "https://radar.wine", offsite: true },
-  { id: "ask", title: { en: "Ask my essays", pt: "Pergunta aos meus ensaios" }, tech: "Word vectors", href: "/lab#ask", inline: "ask" },
-  { id: "drum-coach", title: { en: "Drum Coach", pt: "Drum Coach" }, tech: "React · Web Audio", href: "https://jdcaraujo.github.io/drum-coach/", offsite: true, inline: "drum" },
+  { id: "wine-radar", title: { en: "Wine Radar", pt: "Wine Radar" }, tech: "Django · HTMX", description: "Discover new wines and, through them, the people who make them, the territory and the history behind each bottle.", href: "https://radar.wine", offsite: true },
+  { id: "ask", title: { en: "Ask my essays", pt: "Pergunta aos meus ensaios" }, tech: "Word vectors", description: "Ask a question and get passages from my essays, word for word. The search runs in your browser, so your question isn’t sent anywhere.", href: "/lab#ask", inline: "ask" },
+  { id: "drum-coach", title: { en: "Drum Coach", pt: "Drum Coach" }, tech: "React · Web Audio", description: "A practice app for rudiments, limb independence and timing. It uses spaced repetition to pick what to practise next.", href: "https://jdcaraujo.github.io/drum-coach/", offsite: true, inline: "drum" },
 ];
 
 // ─── Article helpers ──────────────────────────────────────────────────────────

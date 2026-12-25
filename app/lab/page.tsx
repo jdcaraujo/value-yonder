@@ -28,14 +28,10 @@ function PlayTile({ item, n }: { item: LabItem; n: number }) {
           <span>{item.tech}</span>
         </span>
         <h2 id={`lab-${item.id}`} className="title title--lg">{item.title.en}</h2>
-        {item.inline === "ask" && (
-          <p className="muted m-0">
-            Passages from the essays, word for word. The search runs in your browser, so your question isn’t sent anywhere.
-          </p>
-        )}
+        <p className="muted m-0">{item.description}</p>
         {item.inline === "drum" && (
           <p className="muted m-0">
-            R is the right hand, L is the left. Press Play, then tap the pads in time with the pattern
+            To try it: R is the right hand, L is the left. Press Play, then tap the pads in time with the pattern
             <span className="drum-keys">, or use F and J on the keyboard</span>.
           </p>
         )}
@@ -59,13 +55,16 @@ function Card({ item, n }: { item: LabItem; n: number }) {
         <span>{item.tech}</span>
       </span>
       {item.id === "wine-radar" && (
-        // radar.wine's header logo (white); --logo-filter turns it dark in light mode
+        // radar.wine's icon
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={withBase("/lab/wine-radar.webp")} alt="" width={197} height={72} className="h-[72px] w-auto self-start" style={{ filter: "var(--logo-filter)" }} />
+        <img src={withBase("/lab/wine-radar.svg")} alt="" width={72} height={72} className="self-start" />
       )}
-      <span className="title title--lg">
-        <T en={item.title.en} pt={item.title.pt} />
-        {item.offsite && <span aria-hidden="true"> ↗</span>}
+      <span className="flex flex-col gap-2">
+        <span className="title title--lg">
+          <T en={item.title.en} pt={item.title.pt} />
+          {item.offsite && <span aria-hidden="true"> ↗</span>}
+        </span>
+        <span className="muted max-w-[52ch]">{item.description}</span>
       </span>
     </>
   );

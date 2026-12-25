@@ -20,9 +20,10 @@ const settled = (s: Spring) => Math.abs(s.x - s.t) < 0.3 && Math.abs(s.v) < 0.3;
 
 /**
  * Moves `pillRef` under the `index`-th `[data-tab]` child of `containerRef`.
+ * `rows`: the tabs can wrap, so the pill also follows the tab's row and height.
  * index -1 hides the pill (a page that isn't in the menu, e.g. /about).
  */
-export function useSlidingPill(containerRef: RefObject<HTMLElement | null>, pillRef: RefObject<HTMLElement | null>, index: number) {
+export function useSlidingPill(containerRef: RefObject<HTMLElement | null>, pillRef: RefObject<HTMLElement | null>, index: number, rows = false) {
   const st = useRef({ a: spring(0), b: spring(0), cur: -1, idx: index, raf: 0, last: 0, ready: false });
   st.current.idx = index;
 
@@ -30,6 +31,10 @@ export function useSlidingPill(containerRef: RefObject<HTMLElement | null>, pill
   const target = () => {
     const tabs = containerRef.current?.querySelectorAll<HTMLElement>("[data-tab]");
     const el = tabs?.[st.current.idx];
+    if (rows && el && pillRef.current) {
+      pillRef.current.style.top = `${el.offsetTop}px`;
+      pillRef.current.style.height = `${el.offsetHeight}px`;
+    }
     return el ? { left: el.offsetLeft, right: el.offsetLeft + el.offsetWidth } : null;
   };
 

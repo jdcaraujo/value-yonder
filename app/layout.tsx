@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Inter, Newsreader, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
+import { PageFade } from "@/components/page-fade";
 import { SiteStars } from "@/components/site-stars";
 import { Analytics } from "@/components/analytics";
 import { T } from "@/components/t";
@@ -89,7 +90,7 @@ const jsonLdPerson = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${newsreader.variable} ${bricolage.variable}`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${newsreader.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <body>
         <script
           // Runs synchronously as the first thing in <body>, before any content
@@ -108,7 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <SiteStars />
         <Nav />
-        <main className="pt-4">{children}</main>
+        <main className="pt-4"><PageFade>{children}</PageFade></main>
         {/* Bottom padding clears the phone's fixed nav bar; desktop keeps it tight so Home fits one screen. */}
         <footer className="page muted small pb-28 md:pb-6">
           <div className="flex flex-wrap items-center justify-between gap-4">

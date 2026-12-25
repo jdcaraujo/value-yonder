@@ -71,6 +71,7 @@ The build also writes redirect stubs for legacy essay URLs.
 | `data/thinking-spreads.json` | Picks each section's feature essay and pull quotes (quotes must be in `data/quotes.json`, verbatim). New essays appear on their own: the newest is the cover. After changing a feature run `node scripts/save-covers.mjs` for its book cover |
 | `components/space-background.tsx` | Canvas starfield + shooting stars (only on `/lab/starfield` now) |
 | `components/nav.tsx` | Glass pill nav (desktop), glass bottom bar (phone; no Home, the logo goes there), theme toggle |
+| `components/page-fade.tsx` | Fades each new page in after a link click (in the root layout; off under reduced motion) |
 | `components/theme-toggle.tsx` | Light/dark mode, follows the system by default |
 | `components/library.tsx` | `/reading`: chosen covers, searchable list, book panel |
 | `data/featured-books.json` | The chosen books, in order (exact `books.json` titles). After editing run `node scripts/save-covers.mjs`, then look at the new files in `public/covers/` (replace a bad cover by hand; existing files are kept) |

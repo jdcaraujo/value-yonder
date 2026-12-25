@@ -259,6 +259,18 @@ nav:not([data-pill]) .nav-tab--phone[data-on] { background: #fafaf9; }
 /* ─── Magazine (/thinking) ─────────────────────────────────────────────── */
 /* Four levels, loudest first: cover, feature, story (rule + excerpt), contents row. */
 .mag { gap: 32px; padding-bottom: 64px; }
+/* Filter chips: the nav's sliding pill moves under the active one. */
+.mag-filters { position: relative; display: flex; flex-wrap: wrap; gap: 8px; }
+.mag-filters .nav-pill { bottom: auto; transition: opacity .2s ease, top .25s ease; }
+.mag-filters .chip { position: relative; z-index: 1; transition: color .25s ease, border-color .25s ease; }
+.mag-filters .chip:hover { border-color: var(--color-muted); }
+.mag-filters .chip[aria-pressed="true"] { border-color: transparent; }
+.mag-filters[data-pill] .chip[aria-pressed="true"] { background: transparent; }
+/* Changing section: the old spread fades out, the new one rises in. */
+.mag-body { display: flex; flex-direction: column; gap: 32px; transition: opacity .14s ease; }
+.mag-body[data-leaving] { opacity: 0; }
+.mag-body > * { animation: rise .4s cubic-bezier(.2,.7,.2,1) backwards; }
+.mag-body > :nth-child(n+2) { animation-delay: .06s; }
 .mag-masthead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: 32px; }
 .mag-section { display: flex; flex-direction: column; gap: 32px; padding-top: 48px; }
 .mag-head { display: flex; flex-direction: column; gap: 16px; padding-top: 16px; border-top: 2px solid var(--color-text); }
@@ -267,7 +279,7 @@ nav:not([data-pill]) .nav-tab--phone[data-on] { background: #fafaf9; }
 .mag-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 16px; }
 @media (min-width: 900px) {
   .mag-section { padding-top: 64px; }
-  .mag-masthead + .mag-section { padding-top: 16px; }
+  .mag-body > .mag-section:first-child { padding-top: 16px; }
   .mag-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 32px; }
   .c-4 { grid-column: span 4; } .c-5 { grid-column: span 5; } .c-7 { grid-column: span 7; }
   .c-left { grid-column: 1 / 5; grid-row: 1; } .c-right { grid-column: 5 / -1; grid-row: 1; }

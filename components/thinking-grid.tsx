@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useSlidingPill } from "@/components/sliding-pill";
 import { withBase } from "@/lib/base-path";
 
 export interface ThinkingItem {
@@ -47,6 +48,9 @@ const subscribe = (cb: () => void) => {
     window.removeEventListener("popstate", cb);
   };
 };
+/** How long the old spread takes to fade out (.mag-body[data-leaving] in globals.css). */
+const LEAVE_MS = 140;
+
 function setSection(section: string | null) {
   window.history.replaceState(null, "", window.location.pathname + (section ? `?section=${section}` : ""));
   window.dispatchEvent(new Event(CHANGE));
@@ -183,20 +187,43 @@ export function ThinkingGrid({
     ...sections.map((s) => ({ id: s.id, label: s.label, count: items.filter((i) => i.group === s.id).length })),
   ];
 
+  // A click moves the pill at once; the spread fades out, then the URL (and the content) changes.
+  const [next, setNext] = useState<string | null>(null);
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const active = next ?? current;
+  const go = (id: string) => {
+    if (id === active) return;
+    window.clearTimeout(timer.current);
+    if (id === current) return setNext(null); // back to the spread that is still leaving
+    setNext(id);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    timer.current = window.setTimeout(() => {
+      setSection(id === initial ? null : id);
+      setNext(null);
+    }, still ? 0 : LEAVE_MS);
+  };
+
+  const chips = useRef<HTMLDivElement>(null);
+  const pill = useRef<HTMLSpanElement>(null);
+  useSlidingPill(chips, pill, filters.findIndex((f) => f.id === active), true);
+
   return (
     <>
       <header className="mag-masthead">
         <h1 className="display">Thinking</h1>
         <p className="muted m-0 max-w-[560px] text-base leading-normal">{intro}</p>
         <div className="flex w-full flex-wrap items-center justify-between gap-4">
-          <div role="group" aria-label="Filter by section" className="flex flex-wrap gap-2">
+          <div ref={chips} role="group" aria-label="Filter by section" className="mag-filters">
+            <span ref={pill} aria-hidden="true" className="nav-pill" />
             {filters.map((f) => (
               <button
                 key={f.id}
                 type="button"
+                data-tab
                 className="chip"
-                aria-pressed={current === f.id}
-                onClick={() => setSection(f.id === initial ? null : f.id)}
+                aria-pressed={active === f.id}
+                onClick={() => go(f.id)}
               >
                 {f.label} {f.count}
               </button>
@@ -208,23 +235,25 @@ export function ThinkingGrid({
         </div>
       </header>
 
-      {cover && (
-        <div className="mag-grid">
-          <Link href={cover.href} className="tile tile--lg mag-cover c-8">
-            <span className="label">Latest · {cover.groupLabel}</span>
-            <span className="flex flex-col gap-6">
-              <h2 className="display title mag-cover__title">{cover.title}</h2>
-              <p className="lead max-w-[560px]">{cover.excerpt}</p>
-            </span>
-            <span className="muted small">{cover.dateLabel}</span>
-          </Link>
-          <PullQuote quote={coverQuote} className="tile tile--lg tile--inv c-4" />
-        </div>
-      )}
+      <div key={current} className="mag-body" data-leaving={next ? "" : undefined}>
+        {cover && (
+          <div className="mag-grid">
+            <Link href={cover.href} className="tile tile--lg mag-cover c-8">
+              <span className="label">Latest · {cover.groupLabel}</span>
+              <span className="flex flex-col gap-6">
+                <h2 className="display title mag-cover__title">{cover.title}</h2>
+                <p className="lead max-w-[560px]">{cover.excerpt}</p>
+              </span>
+              <span className="muted small">{cover.dateLabel}</span>
+            </Link>
+            <PullQuote quote={coverQuote} className="tile tile--lg tile--inv c-4" />
+          </div>
+        )}
 
-      {shown.map((s) => (
-        <Spread key={s.id} section={s} items={items.filter((i) => i.group === s.id && i !== cover)} />
-      ))}
+        {shown.map((s) => (
+          <Spread key={s.id} section={s} items={items.filter((i) => i.group === s.id && i !== cover)} />
+        ))}
+      </div>
     </>
   );
 }

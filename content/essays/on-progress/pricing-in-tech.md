@@ -14,7 +14,7 @@ From my years studying business, this is exactly how we were taught. Since manag
 
 ... then, the Internet happened: distribution channels for digital products are fragmented and marginally free, products are very cheap to create, which means that it is not indexed to the cost of production anymore. Not too dissimilar to the [fall of the gold standard](https://en.wikipedia.org/wiki/Gold_standard).
 
-### So how to you find the right price for your product?
+### So how do you find the right price for your product?
 
 In software startups, the price is calculated the other way around - you only take into account what the market is willing to pay, and since your distribution channels are virtually free, you can test pricing before you even have the product available. This way, the price is set ***outside-in:*** the market tells you what your price is, it's not decided internally.
 

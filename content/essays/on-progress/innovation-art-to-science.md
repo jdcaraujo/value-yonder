@@ -15,7 +15,7 @@ It is a mistake to measure innovation by the number of patents issued by a compa
 
 A lot of innovation is anti-Six Sigma. You want a lot of variance.
 
-Creativity is manybe 2% of the innovation process. It’s the part you can acquire from the outside of the firm.
+Creativity is maybe 2% of the innovation process. It’s the part you can acquire from the outside of the firm.
 
 THe process of innovation is like playing Jazz, there is no fixed score in any given improvisation, but that does not mean there are no underlying principles either. You need creativity and execution.
 

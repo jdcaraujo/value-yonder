@@ -3,6 +3,7 @@ import { AskEssays } from "@/components/ask-essays";
 import { DrumPads } from "@/components/drum-pads";
 import { T } from "@/components/t";
 import { LAB, type LabItem } from "@/lib/site";
+import { withBase } from "@/lib/base-path";
 import { buildMetadata } from "@/lib/seo";
 
 // Daniel's own words for what the Lab is (from his redesign brief).
@@ -58,16 +59,9 @@ function Card({ item, n }: { item: LabItem; n: number }) {
         <span>{item.tech}</span>
       </span>
       {item.id === "wine-radar" && (
-        // A radar scope: rings, a sweep and a few blips.
-        <svg aria-hidden="true" viewBox="0 0 96 96" className="h-24 w-24" fill="none" stroke="currentColor" style={{ color: "var(--color-muted)" }}>
-          <circle cx="48" cy="48" r="46" strokeWidth="1.5" />
-          <circle cx="48" cy="48" r="30" strokeWidth="1" opacity=".6" />
-          <circle cx="48" cy="48" r="14" strokeWidth="1" opacity=".6" />
-          <path d="M48 48 L80 15" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="66" cy="34" r="3.5" fill="#7a2e22" stroke="none" />
-          <circle cx="30" cy="62" r="3" fill="#c9a24a" stroke="none" />
-          <circle cx="62" cy="70" r="2.5" fill="#7a2e22" stroke="none" />
-        </svg>
+        // radar.wine's header logo (white); --logo-filter turns it dark in light mode
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={withBase("/lab/wine-radar.webp")} alt="" width={197} height={72} className="h-[72px] w-auto self-start" style={{ filter: "var(--logo-filter)" }} />
       )}
       <span className="title title--lg">
         <T en={item.title.en} pt={item.title.pt} />

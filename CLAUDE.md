@@ -74,6 +74,7 @@ The build also writes redirect stubs for legacy essay URLs.
 | `components/drum-pads.tsx` | Drum Coach tile: a small cut of the `drum-coach` repo's rudiments and sounds (`lib/drum.ts`) |
 | `components/space-background.tsx` | Canvas starfield + shooting stars, behind every page in dark mode (`site-stars.tsx`) |
 | `components/lens-caption.tsx` | Smoked-glass photo captions (Home, Seeing). Chromium bends the photo at the edges with an SVG filter; Safari/Firefox get a plain blur. Use it for any text over a photo |
+| `components/gallery-viewer.tsx` | Gallery layout and the full-screen viewer: swipe (touch), arrows and keys slide between photos; pinch zooms, and one finger then pans |
 | `components/nav.tsx` | Glass pill nav (desktop), glass bottom bar (phone; no Home, the logo goes there), theme toggle |
 | `components/page-fade.tsx` | Fades each new page in after a link click (in the root layout; off under reduced motion) |
 | `components/theme-toggle.tsx` | Light/dark mode, follows the system by default |

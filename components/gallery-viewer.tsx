@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, animate, AnimatePresence, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { FadeIn } from "@/components/fade-in";
 import { Portal } from "@/components/portal";
 import { useDialogFocus } from "@/components/use-dialog-focus";
@@ -113,24 +113,92 @@ function PhotoBlock({
 }
 
 export function GalleryViewer({ segments, images }: Props) {
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-  const lightbox = lightboxIdx !== null ? images[lightboxIdx] : null;
+  // The open photo's place on an endless strip (it can run past either end, and wraps around).
+  const [pos, setPos] = useState<number | null>(null);
+  const at = (p: number) => ((p % images.length) + images.length) % images.length;
+  const lightbox = pos !== null ? images[at(pos)] : null;
 
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialogFocus(lightbox !== null, dialogRef);
 
-  const close = useCallback(() => setLightboxIdx(null), []);
-  const step = useCallback(
-    (delta: number) =>
-      setLightboxIdx((idx) =>
-        idx === null ? idx : (idx + delta + images.length) % images.length
-      ),
-    [images.length]
+  // Where the strip is now, counted in photos: 2.5 is halfway between the third and the fourth.
+  const strip = useMotionValue(0);
+  const stripX = useTransform(strip, (v) => `${-v * 100}%`);
+  const reduceMotion = useReducedMotion();
+
+  const open = (idx: number) => { strip.jump(idx); setPos(idx); };
+  const close = useCallback(() => setPos(null), []);
+  const goTo = useCallback(
+    (target: number, velocity = 0) => {
+      setPos(target);
+      if (reduceMotion) strip.jump(target);
+      else animate(strip, target, { type: "spring", stiffness: 320, damping: 36, velocity });
+    },
+    [reduceMotion, strip]
   );
+  const step = useCallback((delta: number) => { if (pos !== null) goTo(pos + delta); }, [pos, goTo]);
+
+  // Once pinch-zoomed, one finger moves around the photo, so the browser gets the touches back.
+  const [zoomed, setZoomed] = useState(false);
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const update = () => setZoomed(viewport.scale > 1.01);
+    viewport.addEventListener("resize", update);
+    return () => viewport.removeEventListener("resize", update);
+  }, []);
+
+  // Swipe: the strip follows the finger, then settles on the next photo or springs back.
+  const swipe = useRef<{ id: number; x: number; y: number; from: number; on: boolean; lastX: number; lastT: number; speed: number } | null>(null);
+  const swiped = useRef(false); // a swipe must not also count as the tap that closes the photo
+  const onPointerDown = (e: React.PointerEvent) => {
+    swiped.current = false;
+    if (swipe.current) {
+      // A second finger is a pinch, not a swipe.
+      if (swipe.current.on && pos !== null) goTo(pos);
+      swipe.current = null;
+      return;
+    }
+    // Mouse users have the arrows.
+    if (e.pointerType === "mouse" || !e.isPrimary || zoomed) return;
+    swipe.current = { id: e.pointerId, x: e.clientX, y: e.clientY, from: strip.get(), on: false, lastX: e.clientX, lastT: e.timeStamp, speed: 0 };
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const s = swipe.current;
+    if (!s || s.id !== e.pointerId) return;
+    const dx = e.clientX - s.x;
+    if (!s.on) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - s.y)) return;
+      s.on = true;
+      swiped.current = true;
+      strip.stop();
+      s.from = strip.get();
+      s.x = e.clientX; // start from here, so the photo doesn't jump
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    const dt = e.timeStamp - s.lastT;
+    if (dt > 0) { s.speed = (e.clientX - s.lastX) / dt; s.lastX = e.clientX; s.lastT = e.timeStamp; }
+    strip.set(s.from - (e.clientX - s.x) / e.currentTarget.clientWidth);
+  };
+  const onPointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    const s = swipe.current;
+    if (!s || s.id !== e.pointerId) return;
+    swipe.current = null;
+    if (!s.on || pos === null) return;
+    const speed = e.timeStamp - s.lastT > 80 ? 0 : s.speed; // px per ms; a finger that rested has none
+    const moved = strip.get() - pos;
+    let delta = 0;
+    if (e.type !== "pointercancel") {
+      if (Math.abs(speed) > 0.3) delta = -Math.sign(speed);
+      else if (Math.abs(moved) > 0.3) delta = Math.sign(moved);
+      if (delta * moved < 0) delta = 0; // flicked back towards the photo they started on
+    }
+    goTo(pos + delta, (-speed * 1000) / e.currentTarget.clientWidth);
+  };
 
   // Keyboard: Escape closes, arrows navigate
   useEffect(() => {
-    if (lightboxIdx === null) return;
+    if (pos === null) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowRight") step(1);
@@ -138,7 +206,7 @@ export function GalleryViewer({ segments, images }: Props) {
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [lightboxIdx, close, step]);
+  }, [pos, close, step]);
 
   // Prevent body scroll when open
   useEffect(() => {
@@ -160,7 +228,7 @@ export function GalleryViewer({ segments, images }: Props) {
                 ))}
               </div>
             ) : (
-              <PhotoBlock segment={seg} images={images} onOpen={setLightboxIdx} />
+              <PhotoBlock segment={seg} images={images} onOpen={open} />
             )}
           </FadeIn>
         ))}
@@ -175,37 +243,55 @@ export function GalleryViewer({ segments, images }: Props) {
             role="dialog"
             aria-label={lightbox.alt}
             aria-modal="true"
-            className="fixed inset-0 z-[100] flex items-center justify-center cursor-zoom-out"
-            style={{ background: "rgba(5, 6, 12, 0.96)" }}
+            className="fixed inset-0 z-[100] overflow-hidden cursor-zoom-out"
+            style={{ background: "rgba(5, 6, 12, 0.96)", touchAction: zoomed ? "auto" : "pinch-zoom" }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            onClick={close}
+            onClick={() => { if (!swiped.current) close(); }}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerEnd}
+            onPointerCancel={onPointerEnd}
           >
             <motion.div
-              className="relative max-w-[92vw] max-h-[92vh] flex flex-col items-center"
+              className="h-full"
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
             >
-              <picture>
-                <source srcSet={lightbox.fullSrc} type="image/webp" />
-                <img
-                  src={lightbox.src}
-                  alt={lightbox.alt}
-                  className="max-w-[92vw] max-h-[85vh] object-contain rounded-xl"
-                  style={{ boxShadow: "0 24px 80px rgba(0,0,0,0.7)" }}
-                  onClick={close}
-                />
-              </picture>
-              {lightbox.caption && (
-                <p className="mt-4 text-sm text-neutral-400 text-center max-w-lg px-4 italic leading-relaxed">
-                  {lightbox.caption}
-                </p>
-              )}
+              {/* The open photo and its two neighbours, side by side */}
+              <motion.div className="relative h-full" style={{ x: stripX }}>
+                {[pos! - 1, pos!, pos! + 1].map((p) => {
+                  const img = images[at(p)];
+                  return (
+                    <div
+                      key={p}
+                      className="absolute inset-y-0 flex w-full flex-col items-center justify-center"
+                      style={{ left: `${p * 100}%` }}
+                      aria-hidden={p !== pos}
+                    >
+                      <picture>
+                        <source srcSet={img.fullSrc} type="image/webp" />
+                        <img
+                          src={img.src}
+                          alt={img.alt}
+                          draggable={false}
+                          className="max-w-[92vw] max-h-[85vh] object-contain rounded-xl"
+                          style={{ boxShadow: "0 24px 80px rgba(0,0,0,0.7)" }}
+                        />
+                      </picture>
+                      {img.caption && (
+                        <p className="mt-4 text-sm text-neutral-400 text-center max-w-lg px-4 italic leading-relaxed" onClick={(e) => e.stopPropagation()}>
+                          {img.caption}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </motion.div>
             </motion.div>
 
             {/* Prev / next */}

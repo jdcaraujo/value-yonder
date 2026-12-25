@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { AskEssays } from "@/components/ask-essays";
+import { DrumPads } from "@/components/drum-pads";
 import { T } from "@/components/t";
 import { LAB, type LabItem } from "@/lib/site";
-import { withBase } from "@/lib/base-path";
 import { buildMetadata } from "@/lib/seo";
 
 // Daniel's own words for what the Lab is (from his redesign brief).
@@ -16,9 +17,40 @@ export const metadata = buildMetadata({
   path: "/lab",
 });
 
-function Card({ item, n, wide }: { item: LabItem; n: number; wide?: boolean }) {
-  // An odd last tile spans the row, like on Seeing.
-  const cls = `tile ${wide ? "span-all" : "span-2"}`;
+/** A full-width tile the visitor can use on the spot. */
+function PlayTile({ item, n }: { item: LabItem; n: number }) {
+  return (
+    <section id={item.id} aria-labelledby={`lab-${item.id}`} className="tile tile--lg span-all lab-play scroll-mt-28">
+      <div className="lab-play__head">
+        <span className="label flex w-full justify-between gap-4">
+          <span>{String(n).padStart(2, "0")}</span>
+          <span>{item.tech}</span>
+        </span>
+        <h2 id={`lab-${item.id}`} className="title title--lg">{item.title.en}</h2>
+        {item.inline === "ask" && (
+          <p className="muted m-0">
+            Passages from the essays, word for word. The search runs in your browser, so your question isn’t sent anywhere.
+          </p>
+        )}
+        {item.inline === "drum" && (
+          <p className="muted m-0">
+            R is the right hand, L is the left. Press Play, then tap the pads in time with the pattern
+            <span className="drum-keys">, or use F and J on the keyboard</span>.
+          </p>
+        )}
+      </div>
+      {item.inline === "ask" ? <AskEssays /> : <DrumPads />}
+      {item.offsite && (
+        <a href={item.href} target="_blank" rel="noopener noreferrer" className="btn lab-play__link">
+          Open the app <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </section>
+  );
+}
+
+function Card({ item, n }: { item: LabItem; n: number }) {
+  const cls = "tile span-2";
   const inner = (
     <>
       <span className="label flex justify-between gap-4">
@@ -50,7 +82,6 @@ function Card({ item, n, wide }: { item: LabItem; n: number; wide?: boolean }) {
         {inner}
       </a>
     );
-  if (item.external) return <a href={withBase(item.href)} className={cls}>{inner}</a>;
   return <Link href={item.href} className={cls}>{inner}</Link>;
 }
 
@@ -65,9 +96,9 @@ export default function LabPage() {
           </p>
         </section>
 
-        {LAB.map((item, i) => (
-          <Card key={item.id} item={item} n={i + 1} wide={i === LAB.length - 1 && LAB.length % 2 === 0} />
-        ))}
+        {LAB.map((item, i) =>
+          item.inline ? <PlayTile key={item.id} item={item} n={i + 1} /> : <Card key={item.id} item={item} n={i + 1} />,
+        )}
       </div>
     </div>
   );

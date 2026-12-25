@@ -52,7 +52,7 @@ FileStation API. If `.venv` is missing: `python3 -m venv .venv && .venv/bin/pip 
 | `/thoughts`, `/thoughts/[slug]` | Thoughts |
 | `/seeing`, `/seeing/[gallery]` | Photo galleries |
 | `/reading` | Chosen books as large covers + searchable list of every book (`data/books.json`) |
-| `/lab`, `/lab/starfield` | AI experiments (list in `lib/site.ts` `LAB`); the old starfield background |
+| `/lab` | AI experiments (list in `lib/site.ts` `LAB`), with Ask my essays and Drum Coach usable in their tiles |
 | `/about` | About + career timeline |
 
 The build also writes redirect stubs for legacy essay URLs.
@@ -69,7 +69,9 @@ The build also writes redirect stubs for legacy essay URLs.
 | `components/t.tsx` | `<T en pt/>` UI copy; renders English only (the site is all English). `pt` is optional and unused |
 | `components/thinking-grid.tsx` | `/thinking` layout: cover, then per section a feature, stories with excerpts, pull quotes and a contents list. Each section has its own arrangement |
 | `data/thinking-spreads.json` | Picks each section's feature essay and pull quotes (quotes must be in `data/quotes.json`, verbatim). New essays appear on their own: the newest is the cover. After changing a feature run `node scripts/save-covers.mjs` for its book cover |
-| `components/space-background.tsx` | Canvas starfield + shooting stars (only on `/lab/starfield` now) |
+| `components/ask-essays.tsx` | Ask my essays: search in the visitor's browser, no AI service. `lib/ask-search.ts` ranks passages, `lib/ask-index.ts` indexes all essays and thoughts at build time (`/lab/essays.json`), word vectors in `public/ask/` come from `scripts/make-ask-model.mjs`. Shows only verbatim text; keep questions out of analytics (`ph-no-capture`) |
+| `components/drum-pads.tsx` | Drum Coach tile: a small cut of the `drum-coach` repo's rudiments and sounds (`lib/drum.ts`) |
+| `components/space-background.tsx` | Canvas starfield + shooting stars, behind every page in dark mode (`site-stars.tsx`) |
 | `components/nav.tsx` | Glass pill nav (desktop), glass bottom bar (phone; no Home, the logo goes there), theme toggle |
 | `components/page-fade.tsx` | Fades each new page in after a link click (in the root layout; off under reduced motion) |
 | `components/theme-toggle.tsx` | Light/dark mode, follows the system by default |

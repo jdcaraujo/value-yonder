@@ -87,16 +87,16 @@ export interface LabItem {
   title: { en: string; pt: string };
   tech: string;
   href: string;
-  /** Plain <a> for files in public/ (not a Next route). */
-  external?: boolean;
   /** Another site: opens in a new tab. */
   offsite?: boolean;
+  /** Played with inside its own tile (app/lab/page.tsx) instead of only linking out. */
+  inline?: "ask" | "drum";
 }
 
 export const LAB: LabItem[] = [
-  { id: "starfield", title: { en: "Starfield", pt: "Céu estrelado" }, tech: "Canvas", href: "/lab/starfield" },
-  { id: "kit", title: { en: "UI kit", pt: "Kit de interface" }, tech: "CSS", href: "/kit/", external: true },
   { id: "wine-radar", title: { en: "Wine Radar", pt: "Wine Radar" }, tech: "Django · HTMX", href: "https://radar.wine", offsite: true },
+  { id: "ask", title: { en: "Ask my essays", pt: "Pergunta aos meus ensaios" }, tech: "Word vectors", href: "/lab#ask", inline: "ask" },
+  { id: "drum-coach", title: { en: "Drum Coach", pt: "Drum Coach" }, tech: "React · Web Audio", href: "https://jdcaraujo.github.io/drum-coach/", offsite: true, inline: "drum" },
 ];
 
 // ─── Article helpers ──────────────────────────────────────────────────────────

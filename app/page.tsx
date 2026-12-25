@@ -98,17 +98,13 @@ export default async function HomePage() {
         )}
 
         {/* Lab */}
-        <Link href="/lab/starfield" className="tile tile--inv">
-          <span className="label">Lab · 01</span>
-          <svg aria-hidden="true" viewBox="0 0 96 48" className="h-12 w-24" fill="currentColor">
-            {[[8, 34, 1.5], [22, 12, 2], [36, 28, 1], [50, 8, 1.5], [60, 38, 2], [76, 20, 1], [88, 36, 1.5]].map(([cx, cy, r]) => (
-              <circle key={cx} cx={cx} cy={cy} r={r} />
-            ))}
-            <path d="M58 24 L84 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <Link href="/lab#ask" className="tile tile--inv">
+          <span className="label">Lab</span>
+          <svg aria-hidden="true" viewBox="0 0 48 48" className="h-12 w-12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+            <circle cx="21" cy="21" r="15" />
+            <path d="M32 32 L44 44" />
           </svg>
-          <span className="title">
-            <T en="Starfield" pt="Céu estrelado" />
-          </span>
+          <span className="title">Ask my essays</span>
         </Link>
 
         {/* Latest read */}

@@ -321,6 +321,54 @@ nav:not([data-pill]) .nav-tab--phone[data-on] { background: #fafaf9; }
 .mag-contents a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; height: 100%; padding: 16px 0; border-top: 1px solid var(--chip-border); }
 
 
+/* ─── Lab: Ask my essays, Drum Coach ───────────────────────────────────── */
+.lab-play { gap: 32px; }
+@media (min-width: 900px) { .lab-play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: auto 1fr; gap: 24px 48px; } }
+.lab-play__head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.lab-play__link { align-self: flex-start; }
+@media (min-width: 900px) {
+  .lab-play > .ask, .lab-play > .drum { grid-column: 2; grid-row: 1 / -1; }
+  .lab-play__link { grid-column: 1; grid-row: 2; align-self: end; justify-self: start; }
+}
+
+.ask { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+@media (max-width: 639px) { .ask[data-answered] .ask-examples { order: 1; } }
+.ask-form { display: flex; gap: 8px; }
+.ask-form input { flex: 1; min-width: 0; height: 48px; padding: 0 24px; border: 1px solid var(--chip-border); border-radius: 999px; background: transparent; color: var(--color-text); font: inherit; font-size: 16px; }
+.ask-form input::placeholder { color: var(--color-muted); opacity: 1; }
+.ask-form input:focus-visible { border-radius: 999px; outline-offset: 2px; }
+.ask-form .btn { min-height: 48px; }
+.ask-results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ask-hit { display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-top: 1px solid var(--chip-border); }
+.ask-hit:last-child { padding-bottom: 0; }
+.ask-hit__essay { align-self: flex-start; color: var(--color-cyan); font-weight: 600; }
+.ask-hit__essay:hover { text-decoration: underline; }
+.ask-hit__text { margin: 0; max-width: 68ch; line-height: 1.6; color: var(--color-muted); overflow-wrap: anywhere; }
+.ask-hit__text mark { background: none; color: var(--color-text); font-weight: 500; }
+.ask-bone { display: block; height: 16px; border-radius: 4px; background: var(--quote-bg); }
+
+.drum { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.drum-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (min-width: 640px) { .drum-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.drum-beat { display: flex; gap: 4px; }
+.drum-step { flex: 1; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: var(--quote-bg); color: var(--color-muted); font-weight: 600; position: relative; margin-bottom: 24px; }
+.drum-step[data-hand="R"] { color: var(--color-text); }
+.drum-step[data-mark]::after { position: absolute; top: 100%; left: 0; right: 0; height: 24px; line-height: 24px; text-align: center; font-size: 16px; color: var(--color-text); }
+.drum-step[data-mark="hit"]::after { content: "✓"; }
+.drum-step[data-mark="miss"]::after { content: "✕"; }
+.drum-step[data-on] { background: var(--tile-inv-bg); color: var(--tile-inv-text); }
+.drum-pads { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.drum-pad { min-height: 112px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--chip-border); border-radius: 16px; background: transparent; color: var(--color-text); font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.drum-pad[data-down] { background: var(--quote-bg); border-color: var(--color-text); }
+.drum-pad kbd { font: inherit; font-size: 12.8px; color: var(--color-muted); padding: 0 8px; border: 1px solid var(--chip-border); border-radius: 4px; }
+@media (hover: none) { .drum-pad kbd, .drum-keys { display: none; } }
+.drum-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.drum-play { min-width: 96px; }
+.drum-tempo { display: flex; align-items: center; gap: 16px; min-height: 44px; }
+.drum-tempo input { width: 144px; accent-color: var(--color-text); }
+.drum-status { margin: 0; height: 32px; display: flex; align-items: center; gap: 8px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.drum-count { font-size: 31.25px; font-weight: 600; line-height: 1; }
+
 }
 /* ─── Motion (all off under reduced motion) ───────────────────────────── */
 .stagger > * { animation: rise .5s cubic-bezier(.2,.7,.2,1) backwards; }

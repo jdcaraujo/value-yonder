@@ -1,19 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
-import { T } from "@/components/t";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { withBase } from "@/lib/base-path";
 
 export interface ThinkingItem {
-  kind: "essay" | "thought";
   href: string;
+  slug: string;
   title: string;
   date: string;
   dateLabel: string;
-  group: string; // section slug, or "thoughts"
+  group: string; // section id
   groupLabel: string;
-  excerpt?: string;
+  /** Month and year, for the contents lists. */
+  monthLabel: string;
+  excerpt: string;
+  /** A longer excerpt, for the feature. */
+  opening: string;
+  /** Cover of the book the essay comes from. */
+  cover?: string;
 }
 
 export interface Quote {
@@ -22,18 +27,17 @@ export interface Quote {
   href: string;
 }
 
-export interface Filter {
-  id: string;
-  en: string;
-  pt: string;
-  count: number;
-  /** Daniel's own intro line for this filter. */
-  intro: { en: string; pt: string };
+export interface Section {
+  id: "on-learning" | "on-progress" | "on-prosperity" | "thoughts";
+  label: string;
+  /** Daniel's own line for the section, e.g. "How do we learn?" */
+  question: string;
+  /** Slug of the essay that leads the spread. */
+  feature: string;
+  quotes: Quote[];
 }
 
-const PAGE = 11;
-
-// The filter lives in the URL (?section=…&all=1), so Back from an essay restores it.
+// The section lives in the URL (?section=…), so Back from an essay restores it.
 const CHANGE = "vy-thinking-filter";
 const subscribe = (cb: () => void) => {
   window.addEventListener(CHANGE, cb);
@@ -43,118 +47,183 @@ const subscribe = (cb: () => void) => {
     window.removeEventListener("popstate", cb);
   };
 };
-function setQuery(section: string | null, all: boolean) {
-  const q = new URLSearchParams();
-  if (section) q.set("section", section);
-  if (all) q.set("all", "1");
-  const s = q.toString();
-  window.history.replaceState(null, "", window.location.pathname + (s ? `?${s}` : ""));
+function setSection(section: string | null) {
+  window.history.replaceState(null, "", window.location.pathname + (section ? `?section=${section}` : ""));
   window.dispatchEvent(new Event(CHANGE));
+}
+
+// ─── Pieces, from loudest to quietest ─────────────────────────────────────────
+
+function Feature({ item, className = "" }: { item: ThinkingItem; className?: string }) {
+  return (
+    <Link href={item.href} className={`tile tile--lg mag-feature ${className}`}>
+      <span className="mag-feature__text">
+        <h3 className="title mag-feature__title">{item.title}</h3>
+        <p className="lead">{item.opening}</p>
+        <span className="muted small">{item.dateLabel}</span>
+      </span>
+      {item.cover && <img src={item.cover} alt="" loading="lazy" className="mag-feature__cover" />}
+    </Link>
+  );
+}
+
+function PullQuote({ quote, className = "" }: { quote: Quote; className?: string }) {
+  return (
+    <Link href={quote.href} className={`mag-quote ${className}`}>
+      <span className="title mag-quote__text">“{quote.text}”</span>
+      <span className="label">{quote.title}</span>
+    </Link>
+  );
+}
+
+function Story({ item }: { item: ThinkingItem }) {
+  return (
+    <Link href={item.href} className="mag-story">
+      <h3 className="title">{item.title}</h3>
+      <p className="muted m-0 text-base leading-normal">{item.excerpt}</p>
+      <span className="muted small">{item.dateLabel}</span>
+    </Link>
+  );
+}
+
+function Contents({ items, className = "" }: { items: ThinkingItem[]; className?: string }) {
+  if (items.length === 0) return null;
+  return (
+    <ul className={`mag-contents ${className}`}>
+      {items.map((i) => (
+        <li key={i.href}>
+          <Link href={i.href}>
+            <h3 className="title title--sm">{i.title}</h3>
+            <span className="muted small">{i.monthLabel}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// ─── One spread per section, each with its own layout ─────────────────────────
+
+function Spread({ section, items }: { section: Section; items: ThinkingItem[] }) {
+  const feature = items.find((i) => i.slug === section.feature) ?? items[0];
+  if (!feature) return null;
+  const others = items.filter((i) => i !== feature);
+  const [q1, q2] = section.quotes;
+  const stories = (n: number) => others.slice(0, n).map((i) => <Story key={i.href} item={i} />);
+
+  const layouts: Record<Section["id"], () => ReactNode> = {
+    "on-learning": () => (
+      <>
+        <Feature item={feature} className="c-8" />
+        <div className="c-4 mag-stack">{stories(3)}</div>
+        {q1 && <PullQuote quote={q1} className="mag-quote--ruled c-5" />}
+        <Contents items={others.slice(3)} className="c-7" />
+      </>
+    ),
+    "on-progress": () => (
+      <>
+        <Feature item={feature} className="c-right" />
+        <div className="c-left mag-stack">{stories(3)}</div>
+        {q1 && <PullQuote quote={q1} className="mag-quote--open c-12" />}
+        <Contents items={others.slice(3)} className="c-8 mag-contents--2" />
+        {q2 && <PullQuote quote={q2} className="mag-quote--ruled c-4" />}
+      </>
+    ),
+    "on-prosperity": () => (
+      <>
+        <Feature item={feature} className="tile--inv c-12" />
+        <div className="c-7 mag-pair">{stories(2)}</div>
+        {q1 && <PullQuote quote={q1} className="mag-quote--ruled c-5" />}
+        <Contents items={others.slice(2)} className="c-12 mag-contents--2" />
+      </>
+    ),
+    thoughts: () => (
+      <>
+        <Feature item={feature} className="c-7" />
+        <div className="c-5 mag-stack">{stories(2)}</div>
+        <Contents items={others.slice(2)} className="c-12 mag-contents--2" />
+      </>
+    ),
+  };
+
+  return (
+    <section className="mag-section" aria-labelledby={`mag-${section.id}`}>
+      <header className="mag-head">
+        <span className="label">{section.label}</span>
+        <h2 id={`mag-${section.id}`} className="title mag-head__question">{section.question}</h2>
+      </header>
+      <div className="mag-grid">{layouts[section.id]()}</div>
+    </section>
+  );
 }
 
 export function ThinkingGrid({
   items,
-  quotes,
-  filters,
+  intro,
+  coverQuote,
+  sections,
   initial = "all",
 }: {
   items: ThinkingItem[];
-  quotes: Quote[];
-  filters: Filter[];
+  intro: string;
+  coverQuote: Quote;
+  sections: Section[];
   initial?: string;
 }) {
   const query = new URLSearchParams(useSyncExternalStore(subscribe, () => window.location.search, () => ""));
   const wanted = query.get("section");
-  const filter = filters.some((f) => f.id === wanted) ? wanted! : initial;
-  const showAll = query.get("all") === "1";
+  const current = wanted === "all" || sections.some((s) => s.id === wanted) ? wanted! : initial;
 
-  const filtered = filter === "all" ? items : items.filter((i) => i.group === filter);
-  const visible = showAll ? filtered : filtered.slice(0, PAGE);
-  const [lead, ...rest] = visible;
-
-  const active = filters.find((f) => f.id === filter) ?? filters[0];
-
-  // Interleave a couple of quotes from the essays into the "All" view.
-  const cells: Array<{ type: "item"; item: ThinkingItem } | { type: "quote"; quote: Quote; inv: boolean }> = [];
-  rest.forEach((item, i) => {
-    cells.push({ type: "item", item });
-    if (filter === "all" && (i === 0 || i === 4) && quotes[i === 0 ? 0 : 1]) {
-      cells.push({ type: "quote", quote: quotes[i === 0 ? 0 : 1], inv: i === 0 });
-    }
-  });
+  // The latest piece is the cover, so its own section doesn't repeat it.
+  const cover = current === "all" ? items[0] : undefined;
+  const shown = current === "all" ? sections : sections.filter((s) => s.id === current);
+  const filters = [
+    { id: "all", label: "All", count: items.length },
+    ...sections.map((s) => ({ id: s.id, label: s.label, count: items.filter((i) => i.group === s.id).length })),
+  ];
 
   return (
     <>
-      <section className="tile tile--lg" style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "flex-end" }}>
-        <div className="flex max-w-xl flex-col gap-2">
-          <h1 className="h1">
-            <T en="Thinking" pt="Pensar" />
-          </h1>
-          <p className="muted m-0 text-base leading-normal">
-            <T en={active.intro.en} pt={active.intro.pt} />
-          </p>
-        </div>
+      <header className="mag-masthead">
+        <h1 className="display">Thinking</h1>
+        <p className="muted m-0 max-w-[560px] text-base leading-normal">{intro}</p>
         <div className="flex w-full flex-wrap items-center justify-between gap-4">
           <div role="group" aria-label="Filter by section" className="flex flex-wrap gap-2">
-          {filters.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              className="chip"
-              aria-pressed={filter === f.id}
-              onClick={() => setQuery(f.id === initial ? null : f.id, false)}
-            >
-              <T en={f.en} pt={f.pt} /> {f.count}
-            </button>
-          ))}
+            {filters.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                className="chip"
+                aria-pressed={current === f.id}
+                onClick={() => setSection(f.id === initial ? null : f.id)}
+              >
+                {f.label} {f.count}
+              </button>
+            ))}
           </div>
           <a className="btn" href={withBase("/index.xml")}>
-            <T en="Follow via RSS" pt="Seguir por RSS" />
+            Follow via RSS
           </a>
         </div>
-      </section>
+      </header>
 
-      <div className="bento" key={filter}>
-        {lead && (
-          <Link href={lead.href} lang="en" className="tile tile--lg span-2 tall-2">
-            <span className="label">
-              <T en="Latest" pt="Mais recente" /> · {lead.groupLabel}
+      {cover && (
+        <div className="mag-grid">
+          <Link href={cover.href} className="tile tile--lg mag-cover c-8">
+            <span className="label">Latest · {cover.groupLabel}</span>
+            <span className="flex flex-col gap-6">
+              <h2 className="display title mag-cover__title">{cover.title}</h2>
+              <p className="lead max-w-[560px]">{cover.excerpt}</p>
             </span>
-            <span className="flex flex-col gap-4">
-              <span className="display title" style={{ fontSize: "clamp(48px, 6vw, 72px)" }}>{lead.title}</span>
-              {lead.excerpt && <span className="lead max-w-[520px]">{lead.excerpt}</span>}
-            </span>
-            <span className="flex flex-wrap items-center justify-between gap-4">
-              <span className="muted small">{lead.dateLabel}</span>
-              <span className="text-[15px] font-semibold" style={{ color: "var(--color-cyan)" }}>
-                <T en={lead.kind === "essay" ? "Read essay →" : "Read thought →"} pt={lead.kind === "essay" ? "Ler ensaio →" : "Ler pensamento →"} />
-              </span>
-            </span>
+            <span className="muted small">{cover.dateLabel}</span>
           </Link>
-        )}
-        {cells.map((c) =>
-          c.type === "item" ? (
-            <Link key={c.item.href} href={c.item.href} lang="en" className="tile">
-              <span className="label">{c.item.groupLabel}</span>
-              <span className="title">{c.item.title}</span>
-              <span className="muted small">{c.item.dateLabel}</span>
-            </Link>
-          ) : (
-            <Link key={`q-${c.quote.href}`} href={c.quote.href} lang="en" className={`tile ${c.inv ? "tile--inv" : ""}`}>
-              <span className="label">{c.quote.title}</span>
-              <span className="title title--sm" style={{ lineHeight: 1.3 }}>“{c.quote.text}”</span>
-            </Link>
-          ),
-        )}
-      </div>
-
-      {!showAll && filtered.length > PAGE && (
-        <div className="flex justify-center pt-4">
-          <button type="button" className="btn btn--card" onClick={() => setQuery(filter === initial ? null : filter, true)}>
-            <T en={`Show ${filtered.length - PAGE} more`} pt={`Mostrar mais ${filtered.length - PAGE}`} />
-          </button>
+          <PullQuote quote={coverQuote} className="tile tile--lg tile--inv c-4" />
         </div>
       )}
+
+      {shown.map((s) => (
+        <Spread key={s.id} section={s} items={items.filter((i) => i.group === s.id && i !== cover)} />
+      ))}
     </>
   );
 }

@@ -45,7 +45,7 @@ FileStation API. If `.venv` is missing: `python3 -m venv .venv && .venv/bin/pip 
 | Route | Page |
 |-------|------|
 | `/` | Homepage (hero + recent essays) |
-| `/thinking` | Thinking index: essays + thoughts with filters (`/essays`, `/essays/[section]`, `/thoughts` render the same index) |
+| `/thinking` | Thinking as a magazine: latest essay as the cover, then one spread per section, with section filters (`/essays`, `/essays/[section]`, `/thoughts` render the same index) |
 | `/essays` | Essays (On Learning, On Progress, On Prosperity) |
 | `/essays/[section]` | One section |
 | `/essays/[section]/[slug]` | Essay |
@@ -67,6 +67,8 @@ The build also writes redirect stubs for legacy essay URLs.
 | `components/photo.tsx` | Gallery photos at phone/grid sizes. After adding photos run `node scripts/make-photo-sizes.mjs` (makes `small/` and `mini/` from `thumb/`) |
 | `lib/site.ts` | Beliefs, reading stats, Lab list, teaser/heading helpers for the bento pages |
 | `components/t.tsx` | `<T en pt/>` UI copy; renders English only (the site is all English). `pt` is optional and unused |
+| `components/thinking-grid.tsx` | `/thinking` layout: cover, then per section a feature, stories with excerpts, pull quotes and a contents list. Each section has its own arrangement |
+| `data/thinking-spreads.json` | Picks each section's feature essay and pull quotes (quotes must be in `data/quotes.json`, verbatim). New essays appear on their own: the newest is the cover. After changing a feature run `node scripts/save-covers.mjs` for its book cover |
 | `components/space-background.tsx` | Canvas starfield + shooting stars (only on `/lab/starfield` now) |
 | `components/nav.tsx` | Glass pill nav (desktop), glass bottom bar (phone; no Home, the logo goes there), theme toggle |
 | `components/theme-toggle.tsx` | Light/dark mode, follows the system by default |

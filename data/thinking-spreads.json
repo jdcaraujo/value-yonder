@@ -1,0 +1,8 @@
+{
+  "_comment": "The /thinking magazine. cover.quote sits beside the latest essay. Each section has one feature essay and pull quotes (essays that have a line in quotes.json). A slug that doesn't exist fails the build. If a feature is also the latest essay, the section's next newest leads instead.",
+  "cover": { "quote": "on-learning/importance-of-libraries" },
+  "on-learning": { "feature": "why-do-we-need-to-know-things-by-heart", "quotes": ["on-learning/genius-myth"] },
+  "on-progress": { "feature": "innovation-in-big-corporates", "quotes": ["on-progress/builders-and-farmers", "on-progress/future-of-work"] },
+  "on-prosperity": { "feature": "industrialists-and-education", "quotes": ["on-prosperity/pricing-power"] },
+  "thoughts": { "feature": "how-to-start-reading-poetry", "quotes": [] }
+}

@@ -1,14 +1,11 @@
 import fs from "fs";
 import path from "path";
-import { getAllEssays, getThoughts, ESSAY_SECTIONS } from "@/lib/content";
-import { getQuotes, formatDate } from "@/lib/site";
-import { ThinkingGrid, type ThinkingItem, type Filter } from "@/components/thinking-grid";
-
-const SECTION_PT: Record<string, string> = {
-  "on-learning": "Sobre aprender",
-  "on-progress": "Sobre o progresso",
-  "on-prosperity": "Sobre a prosperidade",
-};
+import { getAllEssays, getBookForEssay, getEssay, getThought, getThoughts, ESSAY_SECTIONS } from "@/lib/content";
+import { getQuotes, formatDate, teaser } from "@/lib/site";
+import { ThinkingGrid, type Section, type ThinkingItem } from "@/components/thinking-grid";
+import { withBase } from "@/lib/base-path";
+import { coverSlug } from "@/lib/cover-slug.mjs";
+import spreads from "@/data/thinking-spreads.json";
 
 /** The `description` Daniel wrote in a section's _index.md (e.g. "How do we learn?"). */
 function sectionDescription(dir: string): string {
@@ -17,67 +14,85 @@ function sectionDescription(dir: string): string {
   return /^description\s*=\s*"(.*)"\s*$/m.exec(fs.readFileSync(file, "utf-8"))?.[1] ?? "";
 }
 
-// PT versions of Daniel's section descriptions; keep in sync with the _index.md files.
-const INTRO_PT: Record<string, string> = {
-  "How do we learn?": "Como aprendemos?",
-  "How to improve the human condition?": "Como melhorar a condição humana?",
-  "How to best organise societies?": "Como organizar melhor as sociedades?",
-  "Random thoughts, clustered by themes instead of dates.": "Pensamentos soltos, agrupados por temas em vez de datas.",
-};
+/** The sharp copy in public/covers (scripts/save-covers.mjs); the thumbnails in books.json are too small here. */
+function localCover(title: string): string | undefined {
+  const file = `/covers/${coverSlug(title)}.webp`;
+  return fs.existsSync(path.join(process.cwd(), "public", file)) ? withBase(file) : undefined;
+}
 
 // Daniel's own intro to the essays (from his "Value Yonder" note in Reveries).
-const ALL_INTRO = {
-  en: "Organized around a question, these are notes I took along the years - some fully original others citing learnings from books - as I try to have a definitive answer for them.",
-  pt: "Organizadas em torno de uma pergunta, são notas que fui tomando ao longo dos anos — algumas totalmente originais, outras com aprendizagens de livros — enquanto tento encontrar uma resposta definitiva para elas.",
-};
+const INTRO =
+  "Organized around a question, these are notes I took along the years - some fully original others citing learnings from books - as I try to have a definitive answer for them.";
 
-/** Essays and thoughts in one bento index. `initial` pre-selects a filter. */
-export function ThinkingIndex({ initial = "all" }: { initial?: string }) {
-  const essays = getAllEssays();
-  const thoughts = getThoughts();
+const monthYear = (date: string) => formatDate(date, { month: "short", year: "numeric" });
 
-  const items: ThinkingItem[] = [
-    ...essays.map((e) => ({
-      kind: "essay" as const,
-      href: `/essays/${e.section}/${e.slug}`,
-      title: e.title,
-      date: e.date,
-      dateLabel: `${formatDate(e.date)} · ${e.readingTime} min`,
-      group: e.section,
-      groupLabel: ESSAY_SECTIONS.find((s) => s.slug === e.section)?.label ?? e.section,
-      excerpt: e.description,
-    })),
-    ...thoughts.map((t) => ({
-      kind: "thought" as const,
-      href: `/thoughts/${t.slug}`,
-      title: t.title,
-      date: t.date,
-      dateLabel: `${formatDate(t.date)} · ${t.readingTime} min`,
-      group: "thoughts",
-      groupLabel: "Thought",
-    })),
-  ].sort((a, b) => (a.date < b.date ? 1 : -1));
+/** Essays and thoughts as a magazine: a cover, then one spread per section. `initial` pre-selects a section. */
+export async function ThinkingIndex({ initial = "all" }: { initial?: string }) {
+  const essays: ThinkingItem[] = await Promise.all(
+    getAllEssays().map(async (e) => {
+      const book = getBookForEssay(e.slug);
+      const full = await getEssay(e.section, e.slug);
+      return {
+        href: `/essays/${e.section}/${e.slug}`,
+        slug: e.slug,
+        title: e.title,
+        date: e.date,
+        dateLabel: `${formatDate(e.date)} · ${e.readingTime} min`,
+        group: e.section,
+        groupLabel: ESSAY_SECTIONS.find((s) => s.slug === e.section)?.label ?? e.section,
+        monthLabel: monthYear(e.date),
+        excerpt: e.description || teaser(full?.contentHtml ?? "", 170),
+        opening: e.description || teaser(full?.contentHtml ?? "", 320),
+        cover: book ? localCover(book.title) : undefined,
+      };
+    }),
+  );
+  const thoughts: ThinkingItem[] = await Promise.all(
+    getThoughts().map(async (t) => {
+      const html = (await getThought(t.slug))?.contentHtml ?? "";
+      return {
+        href: `/thoughts/${t.slug}`,
+        slug: t.slug,
+        title: t.title,
+        date: t.date,
+        dateLabel: `${formatDate(t.date)} · ${t.readingTime} min`,
+        group: "thoughts",
+        groupLabel: "Thoughts",
+        monthLabel: monthYear(t.date),
+        excerpt: teaser(html, 170),
+        opening: teaser(html, 320),
+      };
+    }),
+  );
+  const items = [...essays, ...thoughts].sort((a, b) => (a.date < b.date ? 1 : -1));
 
-  const intro = (dir: string) => {
-    const en = sectionDescription(dir);
-    return { en, pt: INTRO_PT[en] ?? en };
+  const allQuotes = getQuotes();
+  const quote = (essay: string) => {
+    const q = allQuotes.find((x) => x.href === `/essays/${essay}`);
+    if (!q) throw new Error(`thinking-spreads.json: no quote from "${essay}" in quotes.json`);
+    return q;
   };
 
-  const filters: Filter[] = [
-    { id: "all", en: "All", pt: "Tudo", count: items.length, intro: ALL_INTRO },
-    ...ESSAY_SECTIONS.map((s) => ({
-      id: s.slug,
-      en: s.label,
-      pt: SECTION_PT[s.slug] ?? s.label,
-      count: items.filter((i) => i.group === s.slug).length,
-      intro: intro(`essays/${s.slug}`),
-    })),
-    { id: "thoughts", en: "Thoughts", pt: "Pensamentos", count: thoughts.length, intro: intro("thoughts") },
-  ];
+  const section = (id: keyof typeof spreads & Section["id"], label: string, dir: string): Section => {
+    const { feature, quotes } = spreads[id];
+    if (!items.some((i) => i.group === id && i.slug === feature)) {
+      throw new Error(`thinking-spreads.json: no "${feature}" in ${id}`);
+    }
+    return { id, label, question: sectionDescription(dir), feature, quotes: quotes.map(quote) };
+  };
 
   return (
-    <div className="page">
-      <ThinkingGrid items={items} quotes={getQuotes()} filters={filters} initial={initial} />
+    <div className="page mag">
+      <ThinkingGrid
+        items={items}
+        intro={INTRO}
+        coverQuote={quote(spreads.cover.quote)}
+        sections={[
+          ...ESSAY_SECTIONS.map((s) => section(s.slug, s.label, `essays/${s.slug}`)),
+          section("thoughts", "Thoughts", "thoughts"),
+        ]}
+        initial={initial}
+      />
     </div>
   );
 }

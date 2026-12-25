@@ -1,4 +1,5 @@
-// Saves a sharp local cover for every book in data/featured-books.json, as
+// Saves a sharp local cover for every book in data/featured-books.json, and for the books
+// behind the feature essays in data/thinking-spreads.json, as
 // public/covers/<slug>.webp. Tries several sources by ISBN and keeps the largest.
 // Existing files are kept, so a cover can be replaced by hand:
 //   node scripts/save-covers.mjs [--force]
@@ -34,10 +35,14 @@ async function load(url) {
   }
 }
 
+const essayBooks = read("essay-books.json");
+const featureBooks = Object.values(read("thinking-spreads.json")).map((s) => essayBooks[s.feature]).filter(Boolean);
+const titles = [...new Set([...read("featured-books.json"), ...featureBooks])];
+
 await Promise.all(
-  read("featured-books.json").map(async (title) => {
+  titles.map(async (title) => {
     const book = books.find((b) => b.title === title);
-    if (!book) throw new Error(`featured-books.json: "${title}" is not in books.json`);
+    if (!book) throw new Error(`"${title}" is not in books.json`);
     const file = path.join(OUT, `${coverSlug(title)}.webp`);
     if (fs.existsSync(file) && !force) return;
     const id = /[?&]id=([^&]+)/.exec(book.cover)?.[1];

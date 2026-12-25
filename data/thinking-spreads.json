@@ -3,6 +3,6 @@
   "cover": { "quote": "on-learning/importance-of-libraries" },
   "on-learning": { "feature": "why-do-we-need-to-know-things-by-heart", "quotes": ["on-learning/genius-myth"] },
   "on-progress": { "feature": "innovation-in-big-corporates", "quotes": ["on-progress/builders-and-farmers", "on-progress/future-of-work"] },
-  "on-prosperity": { "feature": "industrialists-and-education", "quotes": [] },
+  "on-prosperity": { "feature": "industrialists-and-education", "quotes": ["on-prosperity/on-rawls"] },
   "thoughts": { "feature": "how-to-start-reading-poetry", "quotes": ["thoughts/pricing-power"] }
 }

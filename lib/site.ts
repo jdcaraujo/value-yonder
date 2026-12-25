@@ -3,7 +3,7 @@ import path from "path";
 import { getBooks, type Book } from "./content";
 
 // ─── Quotes (data/quotes.json) ────────────────────────────────────────────────
-// Verbatim lines from Daniel's own essays. The site never shows copy he didn't write,
+// Verbatim lines from Daniel's own essays ("<section>/<slug>") and thoughts ("thoughts/<slug>"). The site never shows copy he didn't write,
 // so the build fails if a quote isn't found word for word in its essay.
 
 export interface Quote {
@@ -17,13 +17,14 @@ export function getQuotes(): Quote[] {
   if (!fs.existsSync(filePath)) return [];
   const raw = JSON.parse(fs.readFileSync(filePath, "utf-8")) as Array<{ essay: string; text: string }>;
   return raw.map(({ essay, text }) => {
-    const src = path.join(process.cwd(), "content", "essays", `${essay}.md`);
-    if (!fs.existsSync(src)) throw new Error(`quotes.json: no essay at content/essays/${essay}.md`);
+    const page = essay.startsWith("thoughts/") ? essay : `essays/${essay}`;
+    const src = path.join(process.cwd(), "content", `${page}.md`);
+    if (!fs.existsSync(src)) throw new Error(`quotes.json: nothing at content/${page}.md`);
     const body = fs.readFileSync(src, "utf-8");
     const needle = text.replace(/^…|…$/g, "");
     if (!body.includes(needle)) throw new Error(`quotes.json: quote not found verbatim in ${essay}: "${text.slice(0, 60)}…"`);
     const title = /^title\s*=\s*["'](.*)["']\s*$/m.exec(body)?.[1] ?? essay;
-    return { text, title, href: `/essays/${essay}` };
+    return { text, title, href: `/${page}` };
   });
 }
 

@@ -134,14 +134,15 @@ function Spread({ section, items }: { section: Section; items: ThinkingItem[] })
         <Feature item={feature} className="tile--inv c-12" />
         <div className="c-7 mag-pair">{stories(2)}</div>
         {q1 && <PullQuote quote={q1} className="mag-quote--ruled c-5" />}
-        <Contents items={others.slice(2)} className="c-12 mag-contents--2" />
+        <Contents items={others.slice(2)} className={q1 ? "c-12 mag-contents--2" : "c-5"} />
       </>
     ),
     thoughts: () => (
       <>
         <Feature item={feature} className="c-7" />
         <div className="c-5 mag-stack">{stories(2)}</div>
-        <Contents items={others.slice(2)} className="c-12 mag-contents--2" />
+        {q1 && <PullQuote quote={q1} className="mag-quote--ruled c-5" />}
+        <Contents items={others.slice(2)} className={q1 ? "c-7" : "c-12 mag-contents--2"} />
       </>
     ),
   };

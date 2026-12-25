@@ -6,7 +6,11 @@ draft = false
 
 Link: [Importance of Libraries](/essays/on-learning/importance-of-libraries/)
 
-For several years, there has been a multitude of doom sayers about the future of universities. That fear, as been, mostly, [overstated](https://monitor.icef.com/2018/10/study-projects-dramatic-growth-global-higher-education-2040/). In this Bloomberg Article, Tyler Cowen gives an initial proposal for what an University designed today would look like: 
+For several years, there has been a multitude of doom sayers about the future of universities. That fear, as been, mostly, [overstated](https://monitor.icef.com/2018/10/study-projects-dramatic-growth-global-higher-education-2040/).
+
+## Tyler Cowen's proposal
+
+In this [Bloomberg Article](https://www.bloomberg.com/opinion/articles/2021-07-05/what-would-your-fantasy-university-look-like), Tyler Cowen gives an initial proposal for what an University designed today would look like: 
 
 It would have two modes, face to face and online. Face to face would include living in campus, although not mandatory. Online would be available worldwide, and the application would simply be a 3 month free online course. If needed, online students would be required to come to campus once a year for exams.
 
@@ -20,7 +24,7 @@ Teachers do **not** design their tests or grade students, this way, there would 
 
 This Future University would be cheaper to students and pay teachers more. 
 
--- 
+## What I would add
 
 On top of these ideas, I would like to add the importance of study groups, critical thinking and debate, presentation skills, and computer science skills. 
 

@@ -68,7 +68,8 @@ export async function ThinkingIndex({ initial = "all" }: { initial?: string }) {
 
   const allQuotes = getQuotes();
   const quote = (essay: string) => {
-    const q = allQuotes.find((x) => x.href === `/essays/${essay}`);
+    const href = essay.startsWith("thoughts/") ? `/${essay}` : `/essays/${essay}`;
+    const q = allQuotes.find((x) => x.href === href);
     if (!q) throw new Error(`thinking-spreads.json: no quote from "${essay}" in quotes.json`);
     return q;
   };

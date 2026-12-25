@@ -17,21 +17,15 @@ if (!fs.existsSync(OUT_DIR)) {
 }
 
 let count = 0;
-for (const section of fs.readdirSync(ESSAYS_DIR)) {
-  const sectionDir = path.join(ESSAYS_DIR, section);
-  if (!fs.statSync(sectionDir).isDirectory()) continue;
-  for (const file of fs.readdirSync(sectionDir)) {
-    if (!file.endsWith(".md") || file === "_index.md") continue;
-    const slug = file.replace(/\.md$/, "");
-    const newPath = `/essays/${section}/${slug}/`;
-    const canonicalUrl = `${SITE_URL}${newPath}`;
-    const newUrl = BASE_PATH ? `${BASE_PATH}${newPath}` : canonicalUrl;
-    const stubDir = path.join(OUT_DIR, "essays", slug);
-    if (fs.existsSync(path.join(stubDir, "index.html"))) continue; // never clobber a real page
-    fs.mkdirSync(stubDir, { recursive: true });
-    fs.writeFileSync(
-      path.join(stubDir, "index.html"),
-      `<!doctype html>
+function writeStub(oldPath, newPath) {
+  const canonicalUrl = `${SITE_URL}${newPath}`;
+  const newUrl = BASE_PATH ? `${BASE_PATH}${newPath}` : canonicalUrl;
+  const stubDir = path.join(OUT_DIR, oldPath);
+  if (fs.existsSync(path.join(stubDir, "index.html"))) return; // never clobber a real page
+  fs.mkdirSync(stubDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(stubDir, "index.html"),
+    `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -40,11 +34,31 @@ for (const section of fs.readdirSync(ESSAYS_DIR)) {
 <meta http-equiv="refresh" content="0; url=${newUrl}">
 <meta name="robots" content="noindex">
 </head>
-<body><p>This essay moved to <a href="${newUrl}">${newUrl}</a>.</p></body>
+<body><p>This page moved to <a href="${newUrl}">${newUrl}</a>.</p></body>
 </html>
 `
-    );
-    count++;
+  );
+  count++;
+}
+
+for (const section of fs.readdirSync(ESSAYS_DIR)) {
+  const sectionDir = path.join(ESSAYS_DIR, section);
+  if (!fs.statSync(sectionDir).isDirectory()) continue;
+  for (const file of fs.readdirSync(sectionDir)) {
+    if (!file.endsWith(".md") || file === "_index.md") continue;
+    const slug = file.replace(/\.md$/, "");
+    writeStub(`essays/${slug}`, `/essays/${section}/${slug}/`);
   }
 }
-console.log(`redirect-stubs: wrote ${count} legacy essay redirects`);
+
+// Essays that became thoughts: old section and slug, now at /thoughts/<slug>/.
+const MOVED_TO_THOUGHTS = [
+  ["on-prosperity", "pricing-power"],
+  ["on-progress", "rent-dissipation"],
+];
+for (const [section, slug] of MOVED_TO_THOUGHTS) {
+  writeStub(`essays/${section}/${slug}`, `/thoughts/${slug}/`);
+  writeStub(`essays/${slug}`, `/thoughts/${slug}/`);
+}
+
+console.log(`redirect-stubs: wrote ${count} redirects`);

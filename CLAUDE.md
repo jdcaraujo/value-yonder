@@ -70,6 +70,7 @@ The build also writes redirect stubs for legacy essay URLs.
 | `components/thinking-grid.tsx` | `/thinking` layout: cover, then per section a feature, stories with excerpts, pull quotes and a contents list. Each section has its own arrangement |
 | `data/thinking-spreads.json` | Picks each section's feature essay and pull quotes (quotes must be in `data/quotes.json`, verbatim). New essays appear on their own: the newest is the cover. After changing a feature run `node scripts/save-covers.mjs` for its book cover |
 | `components/ask-essays.tsx` | Ask my essays: search in the visitor's browser, no AI service. `lib/ask-search.ts` ranks passages, `lib/ask-index.ts` indexes all essays and thoughts at build time (`/lab/essays.json`), word vectors in `public/ask/` come from `scripts/make-ask-model.mjs`. Shows only verbatim text; keep questions out of analytics (`ph-no-capture`) |
+| `components/analytics.tsx`, `lib/track.ts` | PostHog (org and project "Value Yonder", 345567), cookieless: no cookies or storage. Custom event `essays asked` (`results`, `found`, `example`); never send what a visitor typed |
 | `components/drum-pads.tsx` | Drum Coach tile: a small cut of the `drum-coach` repo's rudiments and sounds (`lib/drum.ts`) |
 | `components/space-background.tsx` | Canvas starfield + shooting stars, behind every page in dark mode (`site-stars.tsx`) |
 | `components/nav.tsx` | Glass pill nav (desktop), glass bottom bar (phone; no Home, the logo goes there), theme toggle |

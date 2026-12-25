@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { withBase } from "@/lib/base-path";
+import { track } from "@/lib/track";
 import { AskSearch, type AskHit, type AskIndex } from "@/lib/ask-search";
 
 const EXAMPLES = ["How do we learn?", "What are economists for?", "How should I price my product?"];
@@ -46,14 +47,18 @@ export function AskEssays() {
   const [state, setState] = useState<State>({ status: "idle" });
   const latest = useRef(0);
 
-  async function ask(text: string) {
+  async function ask(text: string, example = false) {
     const q = text.trim();
     if (!q) return;
     const id = ++latest.current;
     setState((s) => (s.status === "done" ? s : { status: "loading" }));
     try {
       const { search, index } = await load();
-      if (id === latest.current) setState({ status: "done", question: q, hits: search.search(q), index });
+      if (id !== latest.current) return;
+      const hits = search.search(q);
+      setState({ status: "done", question: q, hits, index });
+      // That a question was asked and how many essays matched; never the question or the essays
+      track("essays asked", { results: hits.length, found: hits.length > 0, example });
     } catch {
       if (id === latest.current) setState({ status: "failed" });
     }
@@ -96,7 +101,7 @@ export function AskEssays() {
             onPointerEnter={warmUp}
             onClick={() => {
               setQuestion(q);
-              void ask(q);
+              void ask(q, true);
             }}
           >
             {q}

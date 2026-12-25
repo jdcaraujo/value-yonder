@@ -136,7 +136,7 @@ function Spread({ section, items }: { section: Section; items: ThinkingItem[] })
     "on-prosperity": () => (
       <>
         <Feature item={feature} className="tile--inv c-12" />
-        <div className="c-7 mag-pair">{stories(2)}</div>
+        <div className={`mag-pair ${q1 || others.length > 2 ? "c-7" : "c-12"}`}>{stories(2)}</div>
         {q1 && <PullQuote quote={q1} className="mag-quote--ruled c-5" />}
         <Contents items={others.slice(2)} className={q1 ? "c-12 mag-contents--2" : "c-5"} />
       </>

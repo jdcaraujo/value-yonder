@@ -14,7 +14,3 @@ Mandatory education was enacted during this period, but industrialists were *alr
 With these examples, I'm trying to make the point that sometimes we only see change happening in societies from big ideas, big visions of the future, but more often than not it comes from the ground up — with technology as the catalyst.
 
 Source: *Journey of Humanity: The Origins of Wealth and Inequality*, Oded Galor
-
-* * *
-
-A taxa de iliteracia em Portugal no início do século XX era de 70% (em Lisboa e Porto, era de 40%). Pode parecer que fosse normal na época, mas nos EUA era de 8% e em Inglaterra de 2%.
